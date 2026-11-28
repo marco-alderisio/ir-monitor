@@ -497,7 +497,8 @@ def main():
     # History loaded in bulk (bootstraps, first run of a source, old items in a feed) is not news: a signal first seen
     # more than 45 days after its event date is dated by its event, so it does not flood the latest-detections view.
     for x in byid.values():
-        if x.get('t') and x.get('seen') and x['seen'][:10] > (dt.datetime.fromisoformat(x['t'][:10]) + dt.timedelta(days=45)).strftime('%Y-%m-%d'):
+        late = 7 if x.get('type') in ('news', 'advisory') else 45   # press found more than a week after publication: dated by its publication
+        if x.get('t') and x.get('seen') and x['seen'][:10] > (dt.datetime.fromisoformat(x['t'][:10]) + dt.timedelta(days=late)).strftime('%Y-%m-%d'):
             x['seen'] = x['t']
     cut = (NOW - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     allr = [x for x in byid.values() if (x.get('t') or x.get('seen', '')) >= cut]
