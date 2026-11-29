@@ -63,6 +63,9 @@ RSS = [
   ('justfood',  'Just Food',             'trade', 'en', 'https://www.just-food.com/feed/'),
   ('dairyrep',  'DairyReporter',         'trade', 'en', 'https://www.dairyreporter.com/arc/outboundfeeds/rss/'),
   ('foodnav',   'FoodNavigator',         'trade', 'en', 'https://www.foodnavigator.com/arc/outboundfeeds/rss/'),
+  ('grocerydive','Grocery Dive',         'trade', 'en', 'https://www.grocerydive.com/feeds/news/'),
+  ('foodsafety','Food Safety News',      'trade', 'en', 'https://www.foodsafetynews.com/feed/'),
+  ('ransomfeed','Ransomfeed (leak-site claims, Italy)', 'press', 'en', 'https://ransomfeed.it/rss-complete.php'),
   # Government CERTs
   ('cisa',      'CISA advisories',       'gov',   'en', 'https://www.cisa.gov/cybersecurity-advisories/all.xml'),
   ('certfr',    'CERT-FR alertes',       'gov',   'fr', 'https://www.cert.ssi.gouv.fr/alerte/feed/'),
@@ -72,6 +75,12 @@ RSS = [
   ('acn',       'CSIRT Italia (ACN)',    'gov',   'it', 'https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192'),
   ('incibe',    'INCIBE-CERT (Spain)',   'gov',   'es', 'https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed'),
   ('certpl',    'CERT Polska',           'gov',   'en', 'https://cert.pl/en/rss.xml'),
+  ('ncsc_ch',   'NCSC Switzerland',      'gov',   'en', 'https://www.ncsc.admin.ch/ncsc/en/home/aktuell/im-fokus.rss.xml'),
+  ('bsi',       'BSI Germany',           'gov',   'de', 'https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed.xml'),
+  ('ncsc_nl',   'NCSC Netherlands',      'gov',   'nl', 'https://advisories.ncsc.nl/rss/advisories'),
+  ('ccb',       'CCB Belgium',           'gov',   'en', 'https://ccb.belgium.be/en/rss.xml'),
+  ('acsc',      'ACSC Australia',        'gov',   'en', 'https://www.cyber.gov.au/rss/alerts'),
+  ('ic3',       'FBI IC3 advisories',    'gov',   'en', 'https://www.ic3.gov/PSA/RSS'),
 ]
 # Google News searches: the fastest general aggregator. One query per language/edition.
 GNEWS = [
@@ -90,6 +99,8 @@ GNEWS = [
   ('gn_indcyber', 'en', 'US', '(cyberattack OR ransomware OR breach OR hackers OR attack OR OT OR ICS) site:industrialcyber.co'),
   ('gn_rhc', 'it', 'IT', '(attacco OR ransomware OR "data breach" OR violazione) site:redhotcyber.com'),
   ('gn_de', 'de', 'DE', '(Cyberangriff OR Ransomware OR Hackerangriff) (Molkerei OR Käserei OR Lebensmittel OR Milch)'),
+  ('gn_trade_en2', 'en', 'GB', '(cyberattack OR ransomware OR "cyber attack" OR "data breach" OR hackers OR "IT outage") (site:thegrocer.co.uk OR site:foodbusinessnews.net OR site:grocerydive.com OR site:progressivegrocer.com OR site:foodsafetynews.com OR site:meatpoultry.com OR site:foodengineeringmag.com OR site:dairyreporter.com OR site:agriland.ie OR site:farmersweekly.co.uk)'),
+  ('gn_trade_de', 'de', 'DE', '(Cyberangriff OR Hackerangriff OR Ransomware OR IT-Angriff OR Datenleck) (site:lebensmittelzeitung.net OR site:agrarheute.com OR site:lebensmittelpraxis.de OR site:moproweb.de OR site:food-service.de OR site:topagrar.com)'),
   # more Lactalis footprint countries, in their own language
   ('gn_ca', 'en', 'CA', '(cyberattack OR ransomware OR "cyber attack" OR "data breach") (dairy OR cheese OR milk OR "food company" OR "food processor" OR grocery)'),
   ('gn_cafr', 'fr', 'CA', '(cyberattaque OR rançongiciel OR ransomware OR "attaque informatique") (laitier OR fromagerie OR lait OR alimentaire OR épicerie)'),
@@ -440,7 +451,7 @@ def main():
         jobs[key] = (name, cat, (lambda k=key, n=name, c=cat, l=lang, u=url: news_items(k, n, c, l, u)))
     for key, lang, gl, q in GNEWS:
         label = {'gn_indcyber': 'Industrial Cyber (via Google News)', 'gn_cybernews': 'Cybernews (via Google News)', 'gn_rhc': 'Red Hot Cyber (via Google News)',
-                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
+                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
         jobs[key] = (label, 'trade' if key.startswith('gn_trade') else 'press' if key in ('gn_indcyber', 'gn_cybernews', 'gn_rhc') else 'aggregator', (lambda k=key, l=lang, g=gl, q=q: news_items(k, 'Google News', 'aggregator', l, gnews_url(q, l, g), True)))
     status = {'sources': {}, 'built_utc': ''}
     def run(item):
