@@ -58,6 +58,12 @@ RSS = [
   ('cs360',     'Cybersecurity360',      'press', 'it', 'https://www.cybersecurity360.it/feed/'),
   ('heise',     'heise Security',        'press', 'de', 'https://www.heise.de/security/rss/news-atom.xml'),
   ('unaaldia',  'Una al día',            'press', 'es', 'https://unaaldia.hispasec.com/feed'),
+  ('securitynl','Security.NL',           'press', 'nl', 'https://www.security.nl/rss/headlines.xml'),
+  ('sekurak',   'Sekurak',               'press', 'pl', 'https://sekurak.pl/feed/'),
+  ('niebezp',   'Niebezpiecznik',        'press', 'pl', 'https://niebezpiecznik.pl/feed/'),
+  ('cisoadv',   'CISO Advisor',          'press', 'pt', 'https://www.cisoadvisor.com.br/feed/'),
+  ('infosecmag','Infosecurity Magazine', 'press', 'en', 'https://www.infosecurity-magazine.com/rss/news/'),
+  ('helpnet',   'Help Net Security',     'press', 'en', 'https://www.helpnetsecurity.com/feed/'),
   # Food & dairy trade press (incidents are often reported here first)
   ('fooddive',  'Food Dive',             'trade', 'en', 'https://www.fooddive.com/feeds/news/'),
   ('justfood',  'Just Food',             'trade', 'en', 'https://www.just-food.com/feed/'),
