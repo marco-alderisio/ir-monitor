@@ -527,7 +527,7 @@ def main():
             for f in ('country', 'sector', 'domain', 'summary', 'victim'):
                 if not o.get(f) and x.get(f): o[f] = x[f]
             if x.get('t') and (not o.get('t') or x['t'] < o['t']): o['t'] = x['t']
-            if not any(y['k'] == s['k'] for y in o.get('srcs', [])): o.setdefault('srcs', []).append(s)
+            if not any(y['k'] == s['k'] or (s.get('url') and y.get('url') == s['url']) for y in o.get('srcs', [])): o.setdefault('srcs', []).append(s)   # same article via several editions: one source
         if not o.get('url') and s.get('url'): o['url'] = s['url']
     # History loaded in bulk (bootstraps, first run of a source, old items in a feed) is not news: a signal first seen
     # more than 45 days after its event date is dated by its event, so it does not flood the latest-detections view.
@@ -537,6 +537,14 @@ def main():
     cut = (NOW - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     allr = [x for x in byid.values() if (x.get('t') or x.get('seen', '')) >= cut]
     for x in allr:
+        if x.get('srcs'):                   # one entry per article (Google News editions repeat the same link)
+            seen_u, keep = set(), []
+            for y in x['srcs']:
+                u = y.get('url')
+                if u and u in seen_u: continue
+                if u: seen_u.add(u)
+                keep.append(y)
+            x['srcs'] = keep
         if x.get('victim') == x.get('title'): x.pop('victim')
         x.pop('_tk', None)
         for f in [f for f, v in x.items() if v in ('', [], None)]: x.pop(f)
