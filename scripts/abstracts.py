@@ -22,7 +22,8 @@ SYS = ("You write incident abstracts for a corporate cybersecurity digest. Use O
        "Reports may be in other languages: write in English. The date shown for each report is its publication date, "
        "not necessarily the date of the attack: give an attack date only if a report states it. "
        "Write 2 to 3 sentences, at most 70 words: who was affected, what happened, the impact, and the attacker only if a report names one. "
-       "If reports disagree, say so briefly. No preamble, no bullet points, no headings.")
+       "Do not name or list the outlets that reported it. If reports disagree, say so briefly. No preamble, no bullet points, no headings.")
+VERSION = 2   # bump to rewrite every abstract after a prompt change
 
 def log(*a): print(*a, file=sys.stderr, flush=True)
 
@@ -69,7 +70,7 @@ def run(stories, prev_path, now, srcname):
         last = max((r.get('seen') or r.get('t') or '') for r in m)
         old = store.get(cid)
         if last < act: continue
-        if old and (len(m) < old['n'] + 2 or old.get('at', '') > (now - dt.timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M:%SZ')): continue
+        if old and old.get('v') == VERSION and (len(m) < old['n'] + 2 or old.get('at', '') > (now - dt.timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M:%SZ')): continue
         todo.append((0 if not old else 1, -len(m), last, cid, m))
     todo.sort(key=lambda x: (x[0], x[1]))     # new stories first, the most covered first
     info = {'ok': True, 'stories': len(stories), 'pending': len(todo), 'written': 0}
@@ -87,7 +88,7 @@ def run(stories, prev_path, now, srcname):
                 r = llm.create_chat_completion(messages=[{'role': 'system', 'content': SYS}, {'role': 'user', 'content': prompt(m, srcname)}],
                                                temperature=0.1, max_tokens=200)
                 a = r['choices'][0]['message']['content'].strip()
-                if a: store[cid] = {'a': a, 'n': len(m), 'at': now_s, 'm': MODEL_NAME}; info['written'] += 1
+                if a: store[cid] = {'a': a, 'n': len(m), 'at': now_s, 'm': MODEL_NAME, 'v': VERSION}; info['written'] += 1
             except Exception as e:
                 log(f'abstracts: {cid}: {e}')
         info['seconds'] = round(time.time() - t0, 1)
