@@ -61,18 +61,23 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: models
-          key: argos-models-v1
+          key: argos-models-v2
 
       - name: Download translation models (first run only)
         if: steps.guard.outputs.skip == '0' && steps.models.outputs.cache-hit != 'true'
         run: cd scripts && IR_MODELS=../models python3 -c "import translate; translate.ensure_models(translate.CORE)" || true
 
-      - name: Keep translation models
+      - name: Check translation models
+        id: mcount
         if: steps.guard.outputs.skip == '0' && steps.models.outputs.cache-hit != 'true'
+        run: echo "n=$(ls models 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep translation models
+        if: steps.guard.outputs.skip == '0' && steps.models.outputs.cache-hit != 'true' && steps.mcount.outputs.n != '0'
         uses: actions/cache/save@v4
         with:
           path: models
-          key: argos-models-v1
+          key: argos-models-v2
 
       - name: Collect every 15 minutes
         id: loop

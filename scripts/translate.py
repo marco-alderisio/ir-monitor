@@ -11,6 +11,7 @@ the translator built into Chrome, when present).
 import io, json, os, re, sys, time, urllib.request, zipfile
 
 MODELS = os.environ.get('IR_MODELS', 'models')
+GATEWAY = 'https://ipfs.io/ipfs/'
 INDEX = 'https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json'
 LANGS = ['fr', 'it', 'es', 'pt', 'de', 'nl', 'pl', 'id', 'tr', 'ar', 'ja', 'ko', 'zh', 'ru', 'uk', 'cs', 'sk', 'sl',
          'ro', 'hu', 'el', 'sv', 'da', 'nb', 'fi', 'he', 'vi', 'th', 'hi', 'ms', 'bg', 'ca', 'lt', 'lv', 'et', 'hr']
@@ -27,6 +28,11 @@ DAYS = 120
 def log(*a): print(*a, file=sys.stderr, flush=True)
 
 _engine = {}
+ERRORS = {}
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) ir-monitor-collector/1.0'}
+
+def _get(url, timeout):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r: return r.read()
 _det = None
 
 def detector():
@@ -50,24 +56,30 @@ def lang_of(x):
     return l if l != 'en' and p >= 0.9 else 'en'
 
 def _index():
-    with urllib.request.urlopen(INDEX, timeout=60) as r: return json.load(r)
+    return json.loads(_get(INDEX, 60))
 
 def ensure_models(langs):
     """download the missing language models (once; the folder is cached between runs)"""
     os.makedirs(MODELS, exist_ok=True)
     miss = [l for l in langs if not os.path.isdir(os.path.join(MODELS, l))]
     if not miss: return
-    idx = {p['from_code']: p for p in _index() if p.get('to_code') == 'en'}
+    try: idx = {p['from_code']: p for p in _index() if p.get('to_code') == 'en'}
+    except Exception as e:
+        ERRORS['index'] = f'{type(e).__name__}: {str(e)[:120]}'; log(f'translate: index failed: {e}'); return
     for l in miss:
         p = idx.get(l)
         if not p: log(f'translate: no model for {l}'); continue
-        url = next((u for u in p['links'] if u.startswith('http')), None)
+        urls = [u for u in p['links'] if u.startswith('http')] + [GATEWAY + u[7:] for u in p['links'] if u.startswith('ipfs://')]
         try:
-            t0 = time.time()
-            with urllib.request.urlopen(url, timeout=300) as r: data = r.read()
+            t0 = time.time(); data = None
+            for url in urls:
+                try: data = _get(url, 300); break
+                except Exception as e: ERRORS[l] = f'{url.split("/")[2]}: {type(e).__name__}: {str(e)[:100]}'
+            if data is None: raise RuntimeError(ERRORS.get(l, 'no link'))
             tmp = os.path.join(MODELS, f'.{l}')
             zipfile.ZipFile(io.BytesIO(data)).extractall(tmp)
             os.replace(tmp, os.path.join(MODELS, l))
+            ERRORS.pop(l, None)
             log(f'translate: model {l} {len(data) // 1048576} MB in {time.time() - t0:.0f}s')
         except Exception as e:
             log(f'translate: model {l} failed: {type(e).__name__}: {e}')
@@ -134,4 +146,6 @@ def run(records, now):
         by[l] = len(xs)
     sec = time.time() - t0
     log(f'translate: {n} headlines in {sec:.0f}s ' + ' '.join(f'{k}:{v}' for k, v in sorted(by.items())))
-    return {'ok': True, 'rows': n, 'seconds': round(sec, 1), 'langs': by}
+    out = {'ok': True, 'rows': n, 'seconds': round(sec, 1), 'langs': by}
+    if ERRORS: out['errors'] = dict(list(ERRORS.items())[:8])
+    return out
