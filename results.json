@@ -1,0 +1,269 @@
+{
+ "runner": 4,
+ "models": [
+  {
+   "name": "Qwen3-4B-Instruct-2507 (Apache 2.0)",
+   "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+   "results": [
+    {
+     "cluster": "sap investigates",
+     "abstract": "SAP confirmed cyberattack activity on GitHub on 27 November 2026, with suspicious access to source code allegedly due to stolen employee authentication tokens. Attackers may have copied and altered source code, but no unauthorized access to customer data was found. The incident is under investigation and raises concerns about software supply chain security.",
+     "seconds": 46.7,
+     "prompt_tokens": 892,
+     "completion_tokens": 67
+    },
+    {
+     "cluster": "fifa targeted",
+     "abstract": "FIFA confirmed a cyberattack on 2026-11-20, resulting in the access and theft of a limited set of personal and business information. Reports state that hackers obtained personal and professional data, with one report specifying over 12 gigabytes stolen, including documents on Infantino. The attacker is not named in any report.",
+     "seconds": 38.8,
+     "prompt_tokens": 803,
+     "completion_tokens": 72
+    },
+    {
+     "cluster": "ipsos",
+     "abstract": "Ipsos experienced a cybersecurity incident in November 2026, with ransomware group Qilin claiming to have hacked its systems and stolen sensitive commercial documents. The group published excerpts of files mentioning Roblox, KPMG, and Ferrero. Ipsos acknowledged an intrusion into one of its internal systems but reported no disruption to operations.",
+     "seconds": 27.5,
+     "prompt_tokens": 540,
+     "completion_tokens": 70
+    },
+    {
+     "cluster": "deichmann online",
+     "abstract": "On 2026-11-25, Deichmann and other online retailers, including VanHaren and Snipes, were affected by a cyberattack resulting in unauthorized data access. The incident involved multiple online stores, with Deichmann reporting unauthorized data access. No attacker is named in the reports.",
+     "seconds": 14.4,
+     "prompt_tokens": 259,
+     "completion_tokens": 65
+    },
+    {
+     "cluster": "afp news agency",
+     "abstract": "Agence France-Presse's AFP Forum platform was shut down on 26 November 2026 following a cyberattack. The incident forced the agency to suspend access to the platform, with alternative solutions implemented for clients. The identity of the attackers is unknown, and the extent of the incident remains unclear.",
+     "seconds": 34.7,
+     "prompt_tokens": 722,
+     "completion_tokens": 63
+    },
+    {
+     "cluster": "lalig",
+     "abstract": "Personal data of LaLiga fans and clubs was extracted during a cyberattack between November 14 and 16, 2026. The incident was confirmed by LaLiga, which reported it to Spain's data protection agency and national police. No attacker was identified in the reports.",
+     "seconds": 25.8,
+     "prompt_tokens": 530,
+     "completion_tokens": 61
+    },
+    {
+     "cluster": "kepco",
+     "abstract": "KEPCO confirmed a data breach on 2026-11-23 affecting roughly 1.5 million people, with hackers accessing customer, employee, and contractor data from internal systems, including the customer portal and supplier relationship management platform. The attacker is not named in the reports.",
+     "seconds": 16.5,
+     "prompt_tokens": 326,
+     "completion_tokens": 61
+    },
+    {
+     "cluster": "slovenia cold chain",
+     "abstract": "A hacker tampered with a refrigerator containing 250,000 euros worth of salumi on November 28, 2026. The terminal displayed a photo of Salvini. The incident involved a physical device, not a digital system, and no attacker is named.",
+     "seconds": 11.1,
+     "prompt_tokens": 206,
+     "completion_tokens": 60
+    }
+   ],
+   "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "download_s": 18,
+   "size_mb": 2381,
+   "load_s": 1.8
+  },
+  {
+   "name": "Phi-4-mini-instruct (MIT)",
+   "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+   "results": [
+    {
+     "cluster": "sap investigates",
+     "abstract": "SAP confirmed a cybersecurity incident on November 27, 2026, after detecting suspicious activity in its IT environment, including potential access to its source code on GitHub. The incident, referred to internally as \"Project Granite,\" is under investigation, with no evidence found of unauthorized access to customer data. The breach raises concerns about the security of software supply chains.",
+     "seconds": 36.4,
+     "prompt_tokens": 780,
+     "completion_tokens": 72
+    },
+    {
+     "cluster": "fifa targeted",
+     "abstract": "On November 26, 2026, FIFA experienced a cyberattack resulting in the theft of a limited set of personal and business information. The Switzerland-based soccer governing body confirmed the breach and is collaborating with authorities and law enforcement. The attackers remain unidentified.",
+     "seconds": 27.5,
+     "prompt_tokens": 708,
+     "completion_tokens": 51
+    },
+    {
+     "cluster": "ipsos",
+     "abstract": "Qilin ransomware group claims to have hacked Ipsos, a market research firm, exposing sensitive brand strategy files and documents belonging to companies like Roblox, KPMG, and Ferrero. The breach was acknowledged by Ipsos a few days earlier, though no disruption to its activities was reported. The incident occurred between November 17 and November 25, 2026.",
+     "seconds": 21.3,
+     "prompt_tokens": 460,
+     "completion_tokens": 73
+    },
+    {
+     "cluster": "deichmann online",
+     "abstract": "On November 25, 2026, Deichmann's online shoe shop was hacked, resulting in unauthorized data access. The incident also affected VanHaren and Snipes' online stores. The reports do not specify the attacker.",
+     "seconds": 10.1,
+     "prompt_tokens": 233,
+     "completion_tokens": 47
+    },
+    {
+     "cluster": "afp news agency",
+     "abstract": "AFP's global news distribution platform was taken offline due to a cyberattack on November 27, 2026. The incident forced the France-based international news agency to temporarily suspend access to AFP Forum, a platform used by clients to consult and download content. The identity of the attackers and the extent of the incident remain unknown. AFP is investigating the circumstances and has offered alternative solutions to its subscribers.",
+     "seconds": 29.2,
+     "prompt_tokens": 638,
+     "completion_tokens": 79
+    },
+    {
+     "cluster": "lalig",
+     "abstract": "Between November 14 and 16, 2026, LaLiga suffered a cyberattack resulting in the extraction of personal data from its platforms, affecting fans and club information. The breach was reported to Spain's Data Protection Agency and National Police. LaLiga became aware of the attack on November 16 and increased monitoring of its digital services. The Mossos d'Esquadra alerted fans about the cyberattack on November 26.",
+     "seconds": 22.5,
+     "prompt_tokens": 450,
+     "completion_tokens": 87
+    },
+    {
+     "cluster": "kepco",
+     "abstract": "On November 23, 2026, KEPCO confirmed a data breach affecting approximately 1.5 million people. Hackers accessed two systems containing customer, employee, and contractor data. The breach was reported by BleepingComputer, SecurityWeek, and Mezha.net on November 24, 2026.",
+     "seconds": 14.9,
+     "prompt_tokens": 300,
+     "completion_tokens": 65
+    },
+    {
+     "cluster": "slovenia cold chain",
+     "abstract": "On November 28, 2026, hackers tampered with a refrigerator containing 250,000 euros worth of meats. The incident occurred at a terminal where the photo of Salvini was displayed. The attacker is unnamed.",
+     "seconds": 8.4,
+     "prompt_tokens": 186,
+     "completion_tokens": 45
+    }
+   ],
+   "file": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+   "download_s": 16,
+   "size_mb": 2376,
+   "load_s": 1.5
+  },
+  {
+   "name": "Llama-3.2-3B-Instruct (Llama licence)",
+   "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+   "results": [
+    {
+     "cluster": "sap investigates",
+     "abstract": "SAP has detected suspicious activity in its IT environment, with reports suggesting hackers used stolen employee tokens to copy and alter source code on GitHub. The incident, known as \"Project Granite\", is under investigation. No customer data breach has been found.",
+     "seconds": 31.9,
+     "prompt_tokens": 878,
+     "completion_tokens": 49
+    },
+    {
+     "cluster": "fifa targeted",
+     "abstract": "FIFA, the Switzerland-based international governing body for soccer, was the victim of a cyberattack that accessed a \"limited set of personal and business information\". The attackers accessed more than 12 gigabytes of data, including documents on Infantino. The attackers were identified as the \"handsome boy hacking club\".",
+     "seconds": 27.0,
+     "prompt_tokens": 794,
+     "completion_tokens": 62
+    },
+    {
+     "cluster": "ipsos",
+     "abstract": "Ipsos, a market research company, was affected by a cybersecurity incident. The incident occurred on November 17, 2026, and was discovered by Ipsos on November 23, 2026. An external specialist was brought in to investigate the cause and scope of the incident.",
+     "seconds": 18.6,
+     "prompt_tokens": 536,
+     "completion_tokens": 59
+    },
+    {
+     "cluster": "deichmann online",
+     "abstract": "Deichmann, VanHaren, and Snipes online stores were affected by a cyberattack on November 25, 2026. The attackers gained unauthorized access to Deichmann's online shop. The incident occurred on the same day.",
+     "seconds": 9.2,
+     "prompt_tokens": 272,
+     "completion_tokens": 49
+    },
+    {
+     "cluster": "afp news agency",
+     "abstract": "Agence France-Presse (AFP) was hit by a cyberattack, forcing it to take offline its AFP Forum content platform, which distributes news content to media organizations worldwide. The incident occurred on November 25-26, 2026. The AFP management is currently investigating the circumstances of the cyberattack.",
+     "seconds": 24.1,
+     "prompt_tokens": 707,
+     "completion_tokens": 62
+    },
+    {
+     "cluster": "lalig",
+     "abstract": "LaLiga's website was targeted in a cyberattack, resulting in the extraction of personal data from fans and club information between November 14 and 16. The incident was reported to the Spanish Data Protection Agency and the Police National. The attacker was not identified.",
+     "seconds": 17.7,
+     "prompt_tokens": 528,
+     "completion_tokens": 53
+    },
+    {
+     "cluster": "kepco",
+     "abstract": "KEPCO, a South Korean power giant, was affected by a data breach on November 23, 2026. The breach impacted approximately 1.5 million people, with hackers accessing two systems containing customer, employee, and contractor data. The attackers were not named.",
+     "seconds": 11.6,
+     "prompt_tokens": 334,
+     "completion_tokens": 56
+    },
+    {
+     "cluster": "slovenia cold chain",
+     "abstract": "A hacker tampered with a refrigerator in a store in Italy, causing an estimated €250,000 worth of damage to the meat products. The incident occurred on November 28, 2026. The attacker was not identified.",
+     "seconds": 7.1,
+     "prompt_tokens": 219,
+     "completion_tokens": 46
+    }
+   ],
+   "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+   "download_s": 14,
+   "size_mb": 1925,
+   "load_s": 1.5
+  },
+  {
+   "name": "Gemma-3-4B-it (Gemma terms)",
+   "repo": "unsloth/gemma-3-4b-it-GGUF",
+   "results": [
+    {
+     "cluster": "sap investigates",
+     "abstract": "On November 27, 2026, SAP confirmed suspicious activity on GitHub, where attackers reportedly used stolen employee tokens to copy and alter source code. Investigations, designated “Project Granite,” are ongoing, and SAP stated that no unauthorized access to customer data was found. The incident raises concerns about the security of the software supply chain.",
+     "seconds": 35.5,
+     "prompt_tokens": 825,
+     "completion_tokens": 69
+    },
+    {
+     "cluster": "fifa targeted",
+     "abstract": "FIFA was the victim of a cyberattack on November 20, 2026. Hackers accessed a limited set of personal and business information, including over 12 gigabytes of data. FIFA is working with authorities to investigate the breach, and some documents relating to a controversial project were reportedly stolen.",
+     "seconds": 29.3,
+     "prompt_tokens": 762,
+     "completion_tokens": 64
+    },
+    {
+     "cluster": "ipsos",
+     "abstract": "Ipsos experienced a cybersecurity incident on November 17, 2026, when an external specialist was brought in to investigate. A ransomware group, Qilin, claimed responsibility for hacking Ipsos’ systems and stealing sensitive data, including documents related to Roblox, KPMG, and Ferrero. Ipsos had previously acknowledged an intrusion into one of its internal systems without reporting service disruption.",
+     "seconds": 22.3,
+     "prompt_tokens": 494,
+     "completion_tokens": 79
+    },
+    {
+     "cluster": "deichmann online",
+     "abstract": "On November 25, 2026, Deichmann’s online shop was targeted by a cyberattack resulting in unauthorized data access. RetailDetail reports that VanHaren and Snipes were also affected by the same cyberattack. The reports indicate that an unspecified cyberattack occurred against these online stores.",
+     "seconds": 12.6,
+     "prompt_tokens": 252,
+     "completion_tokens": 64
+    },
+    {
+     "cluster": "afp news agency",
+     "abstract": "On November 25-26, 2026, Agence France-Presse (AFP) experienced a cyberattack that forced the temporary offline status of its AFP Forum platform. The platform, used by clients to access news content, was suspended while AFP investigates the incident with external experts. The identity of the attackers and the full extent of the attack remain unknown.",
+     "seconds": 29.3,
+     "prompt_tokens": 695,
+     "completion_tokens": 77
+    },
+    {
+     "cluster": "lalig",
+     "abstract": "Between November 14th and 16th, LaLiga’s digital platform experienced a cyberattack. The attack resulted in the extraction of personal data from supporters and information related to clubs. LaLiga reported the incident to the Spanish Data Protection Agency and national police, and subsequently strengthened digital service monitoring.",
+     "seconds": 20.2,
+     "prompt_tokens": 492,
+     "completion_tokens": 62
+    },
+    {
+     "cluster": "kepco",
+     "abstract": "Korea Electric Power Corporation (KEPCO) confirmed a data breach affecting approximately 1.5 million customers, employees, and contractors. Hackers accessed systems including a customer portal and supplier relationship management platform, resulting in the theft of personal information. The breach occurred on November 23, 2026, according to KEPCO’s statement.",
+     "seconds": 16.0,
+     "prompt_tokens": 321,
+     "completion_tokens": 73
+    },
+    {
+     "cluster": "slovenia cold chain",
+     "abstract": "On November 28, 2026, a hacker tampered with a refrigerator containing 250,000 euros of meats. A photograph of Italian politician Matteo Salvini appeared on a terminal connected to the refrigerator. The incident involved a refrigerator and a terminal.",
+     "seconds": 10.3,
+     "prompt_tokens": 200,
+     "completion_tokens": 58
+    }
+   ],
+   "file": "gemma-3-4b-it-Q4_K_M.gguf",
+   "download_s": 16,
+   "size_mb": 2374,
+   "load_s": 1.7
+  }
+ ]
+}
