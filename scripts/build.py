@@ -61,7 +61,6 @@ RSS = [
   ('securitynl','Security.NL',           'press', 'nl', 'https://www.security.nl/rss/headlines.xml'),
   ('sekurak',   'Sekurak',               'press', 'pl', 'https://sekurak.pl/feed/'),
   ('niebezp',   'Niebezpiecznik',        'press', 'pl', 'https://niebezpiecznik.pl/feed/'),
-  ('cisoadv',   'CISO Advisor',          'press', 'pt', 'https://www.cisoadvisor.com.br/feed/'),
   ('infosecmag','Infosecurity Magazine', 'press', 'en', 'https://www.infosecurity-magazine.com/rss/news/'),
   ('helpnet',   'Help Net Security',     'press', 'en', 'https://www.helpnetsecurity.com/feed/'),
   # Food & dairy trade press (incidents are often reported here first)
@@ -102,6 +101,7 @@ GNEWS = [
   ('gn_de', 'de', 'DE', '(Cyberangriff OR Ransomware OR Hackerangriff) (Molkerei OR Käserei OR Lebensmittel OR Milch)'),
   ('gn_trade_en2', 'en', 'GB', '(cyberattack OR ransomware OR "cyber attack" OR "data breach" OR hackers OR "IT outage") (site:thegrocer.co.uk OR site:foodbusinessnews.net OR site:grocerydive.com OR site:progressivegrocer.com OR site:foodsafetynews.com OR site:meatpoultry.com OR site:foodengineeringmag.com OR site:dairyreporter.com OR site:agriland.ie OR site:farmersweekly.co.uk)'),
   ('gn_gov', 'en', 'US', '(cyberattack OR ransomware OR "cyber attack" OR warning OR alert OR Cyberangriff OR cyberattaque) (site:ncsc.admin.ch OR site:bacs.admin.ch OR site:bsi.bund.de OR site:ccb.belgium.be OR site:safeonweb.be OR site:cyber.gov.au)'),
+  ('gn_cisoadv', 'pt', 'BR', '(ataque OR ransomware OR vazamento OR hacker OR incidente) site:cisoadvisor.com.br'),
   ('gn_trade_de', 'de', 'DE', '(Cyberangriff OR Hackerangriff OR Ransomware OR IT-Angriff OR Datenleck) (site:lebensmittelzeitung.net OR site:agrarheute.com OR site:lebensmittelpraxis.de OR site:moproweb.de OR site:food-service.de OR site:topagrar.com)'),
   # more Lactalis footprint countries, in their own language
   ('gn_ca', 'en', 'CA', '(cyberattack OR ransomware OR "cyber attack" OR "data breach") (dairy OR cheese OR milk OR "food company" OR "food processor" OR grocery)'),
@@ -474,8 +474,8 @@ def main():
         jobs[key] = (name, cat, (lambda k=key, n=name, c=cat, l=lang, u=url: news_items(k, n, c, l, u)))
     for key, lang, gl, q in GNEWS:
         label = {'gn_indcyber': 'Industrial Cyber (via Google News)', 'gn_cybernews': 'Cybernews (via Google News)', 'gn_rhc': 'Red Hot Cyber (via Google News)',
-                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_gov': 'NCSC Switzerland, BSI Germany, CCB Belgium, ACSC Australia (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
-        jobs[key] = (label, 'trade' if key.startswith('gn_trade') else 'press' if key in ('gn_indcyber', 'gn_cybernews', 'gn_rhc') else 'aggregator', (lambda k=key, l=lang, g=gl, q=q: news_items(k, 'Google News', 'aggregator', l, gnews_url(q, l, g), True)))
+                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_cisoadv': 'CISO Advisor (via Google News)', 'gn_gov': 'NCSC Switzerland, BSI Germany, CCB Belgium, ACSC Australia (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
+        jobs[key] = (label, 'trade' if key.startswith('gn_trade') else 'press' if key in ('gn_indcyber', 'gn_cybernews', 'gn_rhc', 'gn_cisoadv') else 'aggregator', (lambda k=key, l=lang, g=gl, q=q: news_items(k, 'Google News', 'aggregator', l, gnews_url(q, l, g), True)))
     status = {'sources': {}, 'built_utc': ''}
     def run(item):
         key, (name, cat, fn) = item
