@@ -93,7 +93,8 @@ def engine(l):
     for d, _, files in os.walk(root):
         if 'sentencepiece.model' in files: sp = os.path.join(d, 'sentencepiece.model')
         if 'model.bin' in files: mdir = d
-    if not (sp and mdir): log(f'translate: model {l} has an unsupported layout'); return None
+    if not (sp and mdir):
+        ERRORS[l] = 'layout: ' + ','.join(sorted({f for _, _, fs in os.walk(root) for f in fs})[:12]); log(f'translate: model {l} has an unsupported layout'); return None
     import ctranslate2, sentencepiece
     _engine[l] = (ctranslate2.Translator(mdir, device='cpu', compute_type='int8', inter_threads=2, intra_threads=2),
                   sentencepiece.SentencePieceProcessor(model_file=sp))
@@ -139,7 +140,7 @@ def run(records, now):
     for l, xs in todo.items():
         try: outs = translate_batch(l, [x['title'] for x in xs])
         except Exception as e:
-            log(f'translate: {l} failed: {type(e).__name__}: {e}'); continue
+            ERRORS[l] = f'{type(e).__name__}: {str(e)[:120]}'; log(f'translate: {l} failed: {type(e).__name__}: {e}'); continue
         for x, en in zip(xs, outs):
             if not en: continue
             x['title_en'] = en; x['tl'] = l; n += 1
@@ -147,5 +148,5 @@ def run(records, now):
     sec = time.time() - t0
     log(f'translate: {n} headlines in {sec:.0f}s ' + ' '.join(f'{k}:{v}' for k, v in sorted(by.items())))
     out = {'ok': True, 'rows': n, 'seconds': round(sec, 1), 'langs': by}
-    if ERRORS: out['errors'] = dict(list(ERRORS.items())[:8])
+    if ERRORS: out['errors'] = dict(list(ERRORS.items())[:12])
     return out
