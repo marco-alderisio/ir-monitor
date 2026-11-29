@@ -65,7 +65,6 @@ RSS = [
   ('foodnav',   'FoodNavigator',         'trade', 'en', 'https://www.foodnavigator.com/arc/outboundfeeds/rss/'),
   ('grocerydive','Grocery Dive',         'trade', 'en', 'https://www.grocerydive.com/feeds/news/'),
   ('foodsafety','Food Safety News',      'trade', 'en', 'https://www.foodsafetynews.com/feed/'),
-  ('ransomfeed','Ransomfeed (leak-site claims, Italy)', 'press', 'en', 'https://ransomfeed.it/rss-complete.php'),
   # Government CERTs
   ('cisa',      'CISA advisories',       'gov',   'en', 'https://www.cisa.gov/cybersecurity-advisories/all.xml'),
   ('certfr',    'CERT-FR alertes',       'gov',   'fr', 'https://www.cert.ssi.gouv.fr/alerte/feed/'),
@@ -75,11 +74,10 @@ RSS = [
   ('acn',       'CSIRT Italia (ACN)',    'gov',   'it', 'https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192'),
   ('incibe',    'INCIBE-CERT (Spain)',   'gov',   'es', 'https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed'),
   ('certpl',    'CERT Polska',           'gov',   'en', 'https://cert.pl/en/rss.xml'),
-  ('ncsc_ch',   'NCSC Switzerland',      'gov',   'en', 'https://www.ncsc.admin.ch/ncsc/en/home/aktuell/im-fokus.rss.xml'),
-  ('bsi',       'BSI Germany',           'gov',   'de', 'https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed.xml'),
+  ('bsi',       'BSI Germany',           'gov',   'de', 'https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/ACS_RSSNewsfeed.xml'),
   ('ncsc_nl',   'NCSC Netherlands',      'gov',   'nl', 'https://advisories.ncsc.nl/rss/advisories'),
-  ('ccb',       'CCB Belgium',           'gov',   'en', 'https://ccb.belgium.be/en/rss.xml'),
-  ('acsc',      'ACSC Australia',        'gov',   'en', 'https://www.cyber.gov.au/rss/alerts'),
+  ('ccb',       'CCB Belgium',           'gov',   'en', 'https://ccb.belgium.be/rss.xml'),
+  ('acsc',      'ACSC Australia',        'gov',   'en', 'https://www.cyber.gov.au/acsc/view-all-content/advisories/rss'),
   ('ic3',       'FBI IC3 advisories',    'gov',   'en', 'https://www.ic3.gov/PSA/RSS'),
 ]
 # Google News searches: the fastest general aggregator. One query per language/edition.
@@ -100,6 +98,7 @@ GNEWS = [
   ('gn_rhc', 'it', 'IT', '(attacco OR ransomware OR "data breach" OR violazione) site:redhotcyber.com'),
   ('gn_de', 'de', 'DE', '(Cyberangriff OR Ransomware OR Hackerangriff) (Molkerei OR Käserei OR Lebensmittel OR Milch)'),
   ('gn_trade_en2', 'en', 'GB', '(cyberattack OR ransomware OR "cyber attack" OR "data breach" OR hackers OR "IT outage") (site:thegrocer.co.uk OR site:foodbusinessnews.net OR site:grocerydive.com OR site:progressivegrocer.com OR site:foodsafetynews.com OR site:meatpoultry.com OR site:foodengineeringmag.com OR site:dairyreporter.com OR site:agriland.ie OR site:farmersweekly.co.uk)'),
+  ('gn_ncsc_ch', 'de', 'CH', '(Cyberangriff OR Ransomware OR Datenabfluss OR Hackerangriff OR cyberattaque) (site:ncsc.admin.ch OR site:bacs.admin.ch)'),
   ('gn_trade_de', 'de', 'DE', '(Cyberangriff OR Hackerangriff OR Ransomware OR IT-Angriff OR Datenleck) (site:lebensmittelzeitung.net OR site:agrarheute.com OR site:lebensmittelpraxis.de OR site:moproweb.de OR site:food-service.de OR site:topagrar.com)'),
   # more Lactalis footprint countries, in their own language
   ('gn_ca', 'en', 'CA', '(cyberattack OR ransomware OR "cyber attack" OR "data breach") (dairy OR cheese OR milk OR "food company" OR "food processor" OR grocery)'),
@@ -307,6 +306,26 @@ def src_rlook():
                   'https://www.ransomlook.io/group/' + urllib.parse.quote(str(x.get('group_name') or '')), 'rlook')
             for x in data if str(x.get('private')).lower() != 'true']
 
+# ---------------------------------------------------------------- Ransomfeed (third independent leak-site tracker, Italy)
+RF_CC = {'usa': 'US', 'united states': 'US', 'canada': 'CA', 'mexico': 'MX', 'brazil': 'BR', 'argentina': 'AR', 'chile': 'CL', 'colombia': 'CO', 'peru': 'PE',
+         'venezuela': 'VE', 'ecuador': 'EC', 'uruguay': 'UY', 'italy': 'IT', 'france': 'FR', 'spain': 'ES', 'portugal': 'PT', 'germany': 'DE', 'austria': 'AT',
+         'switzerland': 'CH', 'belgium': 'BE', 'netherlands': 'NL', 'luxembourg': 'LU', 'united kingdom': 'GB', 'uk': 'GB', 'ireland': 'IE', 'poland': 'PL',
+         'czech republic': 'CZ', 'czechia': 'CZ', 'slovakia': 'SK', 'hungary': 'HU', 'romania': 'RO', 'bulgaria': 'BG', 'greece': 'GR', 'croatia': 'HR',
+         'slovenia': 'SI', 'serbia': 'RS', 'sweden': 'SE', 'norway': 'NO', 'denmark': 'DK', 'finland': 'FI', 'russia': 'RU', 'ukraine': 'UA', 'turkey': 'TR',
+         'türkiye': 'TR', 'israel': 'IL', 'egypt': 'EG', 'morocco': 'MA', 'algeria': 'DZ', 'tunisia': 'TN', 'south africa': 'ZA', 'nigeria': 'NG', 'kenya': 'KE',
+         'saudi arabia': 'SA', 'united arab emirates': 'AE', 'uae': 'AE', 'qatar': 'QA', 'kuwait': 'KW', 'india': 'IN', 'pakistan': 'PK', 'indonesia': 'ID',
+         'malaysia': 'MY', 'singapore': 'SG', 'thailand': 'TH', 'vietnam': 'VN', 'philippines': 'PH', 'china': 'CN', 'hong kong': 'HK', 'taiwan': 'TW',
+         'japan': 'JP', 'south korea': 'KR', 'korea': 'KR', 'australia': 'AU', 'new zealand': 'NZ', 'kazakhstan': 'KZ'}
+def src_ransomfeed():
+    out = []
+    for x in parse_feed(fetch('https://ransomfeed.it/rss-complete.php')):
+        d = text(x['desc'])
+        m = re.search(r'group called (.+?) claims attack for (.+?)\s*\.\s*The target comes from (.+?)\s*\.', d)
+        if not m: continue
+        group, victim, country = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
+        out.append(claim(victim, group, x['date'], RF_CC.get(country.lower(), ''), '', '', '', safe_url(x['link']), 'ransomfeed'))
+    return out
+
 # ---------------------------------------------------------------- official breach notices
 def src_hibp():   # Have I Been Pwned: confirmed data breaches, dated when publicly listed
     data = json.loads(fetch('https://haveibeenpwned.com/api/v3/breaches', timeout=90))
@@ -438,6 +457,7 @@ def main():
             'tc': ('ThreatCluster Ransomware-Intel (GitHub)', 'claims', src_tc),
             'sec': ('SEC EDGAR — Form 8-K cyber disclosures', 'regulatory', src_sec),
             'rlook': ('RansomLook — leak-site claims (independent tracker)', 'claims', src_rlook),
+            'ransomfeed': ('Ransomfeed — leak-site claims (independent tracker, Italy)', 'claims', src_ransomfeed),
             'hibp': ('Have I Been Pwned — confirmed data breaches', 'regulatory', src_hibp),
             'ca_ag': ('California Attorney General — breach notices', 'regulatory', src_ca_ag),
             'wa_ag': ('Washington Attorney General — breach notices', 'regulatory', src_wa_ag)}
@@ -451,7 +471,7 @@ def main():
         jobs[key] = (name, cat, (lambda k=key, n=name, c=cat, l=lang, u=url: news_items(k, n, c, l, u)))
     for key, lang, gl, q in GNEWS:
         label = {'gn_indcyber': 'Industrial Cyber (via Google News)', 'gn_cybernews': 'Cybernews (via Google News)', 'gn_rhc': 'Red Hot Cyber (via Google News)',
-                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
+                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_ncsc_ch': 'NCSC / BACS Switzerland (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
         jobs[key] = (label, 'trade' if key.startswith('gn_trade') else 'press' if key in ('gn_indcyber', 'gn_cybernews', 'gn_rhc') else 'aggregator', (lambda k=key, l=lang, g=gl, q=q: news_items(k, 'Google News', 'aggregator', l, gnews_url(q, l, g), True)))
     status = {'sources': {}, 'built_utc': ''}
     def run(item):
@@ -486,6 +506,7 @@ def main():
         if x.get('type') in ('news', 'attack') and (x.get('t') or '') >= lim: story_add(x)
     # merge: earliest detection ("seen") is kept; sources are accumulated
     now_s = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
+    prev = [x for x in prev if not (x.get('type') == 'news' and x.get('srcs') and all(y.get('k') == 'ransomfeed' for y in x['srcs']))]   # Ransomfeed is now read as claims
     byid = {x['id']: x for x in prev if x.get('id')}
     for x in fresh:
         s = {'k': x.pop('src'), 't': x.get('t', '')}
