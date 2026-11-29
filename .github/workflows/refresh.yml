@@ -79,6 +79,29 @@ jobs:
           path: models
           key: argos-models-v2
 
+      - name: Install the abstract writer
+        if: steps.guard.outputs.skip == '0'
+        run: pip install -q huggingface_hub && pip install -q llama-cpp-python --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu || echo "::warning::abstract writer not installed"
+
+      - name: Restore the abstract model
+        id: llm
+        if: steps.guard.outputs.skip == '0'
+        uses: actions/cache/restore@v4
+        with:
+          path: llm
+          key: phi4mini-q4km-v1
+
+      - name: Download the abstract model (first run only)
+        if: steps.guard.outputs.skip == '0' && steps.llm.outputs.cache-hit != 'true'
+        run: cd scripts && IR_LLM=../llm python3 -c "import abstracts; print(abstracts.fetch_model())" || true
+
+      - name: Keep the abstract model
+        if: steps.guard.outputs.skip == '0' && steps.llm.outputs.cache-hit != 'true' && hashFiles('llm/*.gguf') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: llm
+          key: phi4mini-q4km-v1
+
       - name: Collect every 15 minutes
         id: loop
         if: steps.guard.outputs.skip == '0'
@@ -86,6 +109,7 @@ jobs:
           IR_OUT: out
           IR_PREV: cache/incidents.json
           IR_MODELS: models
+          IR_LLM: llm
           IR_UA: ${{ vars.IR_UA }}            # optional: "<name>/1.0 (contact: you@yourdomain)" — SEC EDGAR asks for a contact
           RL_BASE: ${{ vars.RL_BASE }}        # optional: ransomware.live API base
           RL_HEADER: ${{ secrets.RL_HEADER }} # optional: "Header-Name: token" for a ransomware.live token

@@ -547,6 +547,16 @@ def main():
         status['translation'] = translate.run(allr, NOW)
     except Exception as e:
         log(f'translate: {type(e).__name__}: {e}'); status['translation'] = {'ok': False, 'error': f'{type(e).__name__}: {str(e)[:160]}'}
+    stories_pub = {}
+    try:                                    # incidents reported by several sources: one story, with an abstract
+        import stories, abstracts
+        st = stories.assign(allr, NOW)
+        names = {k: v.get('name', k) for k, v in status['sources'].items()}
+        store, status['abstracts'] = abstracts.run(st, PREV, NOW, names)
+        live = {x.get('cid') for x in allr if x.get('cid')}
+        stories_pub = {k: v for k, v in store.items() if k in live}
+    except Exception as e:
+        log(f'stories: {type(e).__name__}: {e}'); status['abstracts'] = {'ok': False, 'error': f'{type(e).__name__}: {str(e)[:160]}'}
     status['built_utc'] = now_s
     sf = os.path.join(os.path.dirname(PREV) or '.', 'started.txt')   # first run of the collector: press/SEC/CERT coverage starts here
     try: status['since'] = open(sf).read().strip()
@@ -570,7 +580,7 @@ def main():
         with open(os.path.join(cdir, f'm-{m}.json'), 'w') as f: f.write(body)
         chunks.append({'id': m, 'file': f'chunks/m-{m}.json', 'n': len(months[m]), 'h': h, 'bytes': len(body.encode())})
     with open(os.path.join(OUT, 'manifest.json'), 'w') as f:
-        json.dump({'format': 2, 'built_utc': status['built_utc'], 'count': len(allr), 'chunks': chunks, 'status': status}, f, separators=(',', ':'))
+        json.dump({'format': 2, 'built_utc': status['built_utc'], 'count': len(allr), 'chunks': chunks, 'status': status, 'stories': stories_pub}, f, separators=(',', ':'), ensure_ascii=False)
     with open(os.path.join(OUT, 'status.json'), 'w') as f:
         json.dump(status, f, indent=1)
     if need_history and status['sources'].get('pt', {}).get('history_rows'):
