@@ -1,6 +1,6 @@
 """English headlines for non-English signals, translated on the collector (GitHub runner), offline.
 
-Engine: Argos Translate models (open source, CTranslate2 + SentencePiece), run locally on the runner. Nothing is
+Engine: Argos Translate models (open source, CTranslate2 + SentencePiece or BPE), run locally on the runner. Nothing is
 sent to a translation service. Each headline is translated once; the result is stored in the record
 ("title_en", with "tl" = source language) and carried over by the history merge.
 
@@ -89,26 +89,49 @@ def engine(l):
     _engine[l] = None
     root = os.path.join(MODELS, l)
     if not os.path.isdir(root): return None
-    sp = mdir = None
+    sp = bpe = mdir = None
     for d, _, files in os.walk(root):
         if 'sentencepiece.model' in files: sp = os.path.join(d, 'sentencepiece.model')
+        if 'bpe.model' in files: bpe = os.path.join(d, 'bpe.model')
         if 'model.bin' in files: mdir = d
-    if not (sp and mdir):
+    if not ((sp or bpe) and mdir):
         ERRORS[l] = 'layout: ' + ','.join(sorted({f for _, _, fs in os.walk(root) for f in fs})[:12]); log(f'translate: model {l} has an unsupported layout'); return None
-    import ctranslate2, sentencepiece
-    _engine[l] = (ctranslate2.Translator(mdir, device='cpu', compute_type='int8', inter_threads=2, intra_threads=2),
-                  sentencepiece.SentencePieceProcessor(model_file=sp))
+    import ctranslate2
+    tr = ctranslate2.Translator(mdir, device='cpu', compute_type='int8', inter_threads=2, intra_threads=2)
+    if sp:
+        import sentencepiece
+        tok = SPTok(sentencepiece.SentencePieceProcessor(model_file=sp))
+    else:
+        tok = BPETok(bpe, l)
+    _engine[l] = (tr, tok)
     return _engine[l]
+
+class SPTok:          # SentencePiece models
+    def __init__(self, sp): self.sp = sp
+    def encode(self, t): return self.sp.encode(t, out_type=str)
+    def decode(self, toks): return self.sp.decode(toks).replace('\u2581', ' ').strip()
+
+class BPETok:         # older models: Moses tokenisation + BPE codes (as in Argos Translate)
+    def __init__(self, path, lang):
+        import codecs
+        from sacremoses import MosesTokenizer, MosesDetokenizer, MosesPunctNormalizer
+        from subword_nmt.apply_bpe import BPE
+        self.norm, self.tok, self.detok = MosesPunctNormalizer(lang=lang), MosesTokenizer(lang=lang), MosesDetokenizer(lang='en')
+        self.bpe = BPE(codecs.open(path, encoding='utf-8'), merges=-1, separator='@@')
+    def encode(self, t):
+        return self.bpe.segment_tokens(self.tok.tokenize(self.norm.normalize(t), escape=False))
+    def decode(self, toks):
+        return self.detok.detokenize(' '.join(toks).replace('@@ ', '').replace('@@', '').split())
 
 def translate_batch(l, titles):
     e = engine(l)
     if not e: return [None] * len(titles)
-    tr, sp = e
-    toks = [sp.encode(t, out_type=str) for t in titles]
+    tr, tok = e
+    toks = [tok.encode(t) for t in titles]
     res = tr.translate_batch(toks, beam_size=4, max_decoding_length=256, max_batch_size=32)
     out = []
     for r in res:
-        s = sp.decode(r.hypotheses[0]).replace('▁', ' ').strip()
+        s = tok.decode(r.hypotheses[0]).strip()
         out.append(s or None)
     return out
 

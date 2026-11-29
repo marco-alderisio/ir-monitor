@@ -53,7 +53,7 @@ jobs:
 
       - name: Install the translator
         if: steps.guard.outputs.skip == '0'
-        run: pip install -q ctranslate2 sentencepiece langid || echo "::warning::translator not installed (headlines stay in their language)"
+        run: pip install -q ctranslate2 sentencepiece langid sacremoses subword-nmt || echo "::warning::translator not installed (headlines stay in their language)"
 
       - name: Restore translation models
         id: models
