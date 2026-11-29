@@ -145,8 +145,9 @@ def text(s):
     s = html.unescape(TAG_RE.sub(' ', str(s)))
     return re.sub(r'\s+', ' ', s).strip()
 
-def iso(v):
-    """Any date (ISO, RFC 822, epoch) -> ISO 8601 UTC string, or ''."""
+def iso(v, tz=None):
+    """Any date (ISO, RFC 822, epoch) -> ISO 8601 UTC string, or ''.
+    A date without a time zone is read in `tz` (the source's own local time, e.g. 'Europe/Luxembourg'), otherwise as UTC."""
     if not v: return ''
     if isinstance(v, (int, float)):
         return dt.datetime.fromtimestamp(v / (1000 if v > 1e11 else 1), dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -162,9 +163,14 @@ def iso(v):
             m = re.match(r'(\d{4}-\d{2}-\d{2})', s)
             if not m: return ''
             d = dt.datetime.fromisoformat(m.group(1))
-    if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
+    if d.tzinfo is None:
+        try:
+            from zoneinfo import ZoneInfo
+            d = d.replace(tzinfo=ZoneInfo(tz) if tz else dt.timezone.utc)
+        except Exception:
+            d = d.replace(tzinfo=dt.timezone.utc)
     d = d.astimezone(dt.timezone.utc)
-    if d > NOW + dt.timedelta(hours=6): d = NOW      # clamp bad future dates
+    if d > NOW + dt.timedelta(minutes=5): d = NOW    # a date in the future is a time-zone error at the source: use the collection time
     return d.strftime('%Y-%m-%dT%H:%M:%SZ')
 
 def norm(s): return re.sub(r'[^a-z0-9]+', '', text(s).lower())
@@ -305,7 +311,7 @@ def src_sec():
 # ---------------------------------------------------------------- RansomLook (second, independent leak-site tracker)
 def src_rlook():
     data = json.loads(fetch('https://www.ransomlook.io/api/recent'))
-    return [claim(x.get('post_title'), x.get('group_name'), x.get('discovered'), '', '', '', x.get('description'),
+    return [claim(x.get('post_title'), x.get('group_name'), iso(x.get('discovered'), 'Europe/Luxembourg'), '', '', '', x.get('description'),
                   'https://www.ransomlook.io/group/' + urllib.parse.quote(str(x.get('group_name') or '')), 'rlook')
             for x in data if str(x.get('private')).lower() != 'true']
 
@@ -549,6 +555,7 @@ def main():
         x.pop('_tk', None)
         for f in [f for f, v in x.items() if v in ('', [], None)]: x.pop(f)
         if not x.get('t'): x['t'] = x.get('seen', now_s)
+        elif x.get('seen') and x['t'] > x['seen']: x['t'] = x['seen']   # cannot have happened after we found it (time-zone error at the source)
     allr.sort(key=lambda x: (x.get('seen', ''), x.get('t', '')), reverse=True)
     try:                                    # English headlines (offline translation on the runner)
         import translate
