@@ -9,7 +9,7 @@ An abstract is (re)written when a story first has 2+ reports, and again when it 
 (at most every 3 hours). Time budget per collection cycle: IR_ABS_BUDGET seconds (default 300).
 Abstracts are kept in $IR_PREV's folder (abstracts.json) and published in the manifest ("stories").
 """
-import datetime as dt, json, os, sys, time
+import datetime as dt, json, os, re, sys, time
 
 MODEL_DIR = os.environ.get('IR_LLM', 'llm')
 MODEL_NAME = 'Phi-4-mini-instruct'
@@ -58,6 +58,26 @@ def prompt(members, srcname):
     body = '\n\n'.join(f'[{i}] ' + src_line(r, srcname) for i, r in enumerate(m, 1))
     return f"{len(m)} reports about one incident:\n\n{body}\n\nWrite the abstract."
 
+SENT = re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9"“])')
+NAMING = re.compile(r'\b(reported|published|covered|according to|cited|stated in|carried)\b', re.I)
+def clean(text, members, srcname):
+    """remove the sentences that only say which outlets reported the incident (the page lists the sources)"""
+    pubs = {((r.get('srcs') or [{}])[0].get('pub') or srcname.get((r.get('srcs') or [{}])[0].get('k'), '') or '').lower() for r in members}
+    pubs = {p for p in pubs if len(p) >= 3}
+    out = []
+    for sen in SENT.split(text.strip()):
+        # "<outlet> reported (on <date>) that <fact>" -> "<fact>": keep the fact, drop the attribution
+        for p in sorted(pubs, key=len, reverse=True):
+            m = re.search(r'(?i)(^|,\s*)(on [^,]{3,25},\s*)?' + re.escape(p) + r'\s+(also\s+)?(reported|stated|said|wrote|noted)(\s+on\s+[^,]{3,25}?)?\s+that\s+', sen)
+            if m:
+                rest = sen[m.end():]
+                sen = sen[:m.start()] + (m.group(1) or '') + (rest[:1].upper() + rest[1:] if not m.group(1) else rest)
+                break
+        low = sen.lower()
+        if NAMING.search(sen) and (any(p in low for p in pubs) or re.search(r'\b(multiple|several|various) (sources|outlets|reports)\b', low)): continue
+        out.append(sen)
+    return ' '.join(out) if out else text
+
 def run(stories, prev_path, now, srcname):
     """stories: {cid: [records]} → returns {cid: {a, n, at, m}} for the manifest"""
     store_f = os.path.join(os.path.dirname(prev_path) or '.', 'abstracts.json')
@@ -92,6 +112,8 @@ def run(stories, prev_path, now, srcname):
             except Exception as e:
                 log(f'abstracts: {cid}: {e}')
         info['seconds'] = round(time.time() - t0, 1)
+    for cid, v in store.items():          # applied to every abstract, old ones included
+        if cid in stories: v['a'] = clean(v['a'], stories[cid], srcname)
     keep = (now - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     store = {k: v for k, v in store.items() if v.get('at', '') >= keep}
     try:
