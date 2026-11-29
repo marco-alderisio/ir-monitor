@@ -542,6 +542,11 @@ def main():
         for f in [f for f, v in x.items() if v in ('', [], None)]: x.pop(f)
         if not x.get('t'): x['t'] = x.get('seen', now_s)
     allr.sort(key=lambda x: (x.get('seen', ''), x.get('t', '')), reverse=True)
+    try:                                    # English headlines (offline translation on the runner)
+        import translate
+        status['translation'] = translate.run(allr, NOW)
+    except Exception as e:
+        log(f'translate: {type(e).__name__}: {e}'); status['translation'] = {'ok': False, 'error': f'{type(e).__name__}: {str(e)[:160]}'}
     status['built_utc'] = now_s
     sf = os.path.join(os.path.dirname(PREV) or '.', 'started.txt')   # first run of the collector: press/SEC/CERT coverage starts here
     try: status['since'] = open(sf).read().strip()

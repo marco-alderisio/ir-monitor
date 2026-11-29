@@ -51,12 +51,36 @@ jobs:
           key: ir-cache-${{ github.run_id }}
           restore-keys: ir-cache-
 
+      - name: Install the translator
+        if: steps.guard.outputs.skip == '0'
+        run: pip install -q ctranslate2 sentencepiece langid || echo "::warning::translator not installed (headlines stay in their language)"
+
+      - name: Restore translation models
+        id: models
+        if: steps.guard.outputs.skip == '0'
+        uses: actions/cache/restore@v4
+        with:
+          path: models
+          key: argos-models-v1
+
+      - name: Download translation models (first run only)
+        if: steps.guard.outputs.skip == '0' && steps.models.outputs.cache-hit != 'true'
+        run: cd scripts && IR_MODELS=../models python3 -c "import translate; translate.ensure_models(translate.CORE)" || true
+
+      - name: Keep translation models
+        if: steps.guard.outputs.skip == '0' && steps.models.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: models
+          key: argos-models-v1
+
       - name: Collect every 15 minutes
         id: loop
         if: steps.guard.outputs.skip == '0'
         env:
           IR_OUT: out
           IR_PREV: cache/incidents.json
+          IR_MODELS: models
           IR_UA: ${{ vars.IR_UA }}            # optional: "<name>/1.0 (contact: you@yourdomain)" — SEC EDGAR asks for a contact
           RL_BASE: ${{ vars.RL_BASE }}        # optional: ransomware.live API base
           RL_HEADER: ${{ secrets.RL_HEADER }} # optional: "Header-Name: token" for a ransomware.live token
