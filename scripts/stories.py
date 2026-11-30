@@ -24,7 +24,16 @@ def ttl(r):
     t = r.get('title_en') or r.get('title') or ''
     for _ in range(2): t = PUBSUF.sub('', t)
     return t
-def toks(t): return {w for w in re.findall(r"[a-z0-9][a-z0-9'&.-]*[a-z0-9]|[a-z0-9]", t.lower().replace('’', "'")) if w not in STOP and len(w) > 1}
+# words that mean the same thing in headlines (translations vary): one form for matching
+SYN = {'fridge': 'refrigeration', 'refrigerator': 'refrigeration', 'refrigerated': 'refrigeration', 'cooling': 'refrigeration', 'freezer': 'refrigeration',
+       'blame': 'blame', 'blames': 'blame', 'blamed': 'blame', 'attribute': 'blame', 'attributes': 'blame', 'attributed': 'blame', 'accuses': 'blame', 'accused': 'blame', 'assigns': 'blame',
+       'grocer': 'supermarket', 'grocery': 'supermarket', 'retailer': 'supermarket', 'store': 'shop', 'stores': 'shop', 'shops': 'shop',
+       'pension': 'pension', 'pensions': 'pension', 'welfare': 'pension', 'hospital': 'hospital', 'hospitals': 'hospital', 'clinic': 'hospital'}
+def stem(w):
+    w = SYN.get(w, w)
+    if len(w) > 4 and w.endswith('s') and not w.endswith('ss'): w = SYN.get(w[:-1], w[:-1])
+    return w
+def toks(t): return {stem(w) for w in re.findall(r"[a-z0-9][a-z0-9'&.-]*[a-z0-9]|[a-z0-9]", t.lower().replace('’', "'")) if w not in STOP and len(w) > 1}
 def names(r):
     if r['type'] in ('claim', 'disclosure'):
         s = {(r.get('victim') or r.get('title') or '').lower().strip()}
@@ -35,6 +44,7 @@ def names(r):
         w = re.sub(r"'s$", '', m.group(1).strip(".'")).lower()
         if len(w) < 3 or w in STOP or w in GENERIC or all(x in GENERIC or x in STOP for x in w.split()): continue
         out.add(w)
+        break               # the headline's first name is its subject; later names (round-ups, "hours after X") do not link stories
     return out
 def ts(r):
     try: return dt.datetime.fromisoformat((r.get('t') or r.get('seen')).replace('Z', '+00:00')).timestamp()
@@ -67,9 +77,9 @@ def assign(records, now, days=30):
     for a in range(len(press)):
         i = press[a]
         for j in press[a + 1:]:
-            if abs(S[i] - S[j]) > 5 * 86400: continue
+            if abs(S[i] - S[j]) > WINDOW: continue
             I = len(T[i] & T[j])
-            if I >= 3 and I / len(T[i] | T[j]) >= 0.5: par[f(i)] = f(j)
+            if I >= 3 and I / len(T[i] | T[j]) >= 0.4: par[f(i)] = f(j)
     g = collections.defaultdict(list)
     for i in range(len(X)): g[f(i)].append(X[i])
     out = {}
