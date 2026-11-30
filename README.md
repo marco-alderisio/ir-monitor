@@ -11,8 +11,8 @@ ransomware.live), SEC Form 8-K cyber disclosures, cybersecurity and food-industr
 searches, and government CERT feeds (CISA, CERT-FR, NCSC). Edit the lists at the top of `scripts/build.py`.
 
 Non-English headlines get an English version (`title_en`, source language in `tl`), translated on the runner
-with open-source Argos Translate models (CTranslate2): offline, no translation service, each headline translated once.
-Models are downloaded once and kept in the Actions cache (`scripts/translate.py`).
+with an open-source AI model (Qwen3-4B-Instruct, Apache 2.0, llama.cpp; Argos Translate as fallback): offline, no translation
+service, each headline translated once. Models are downloaded once and kept in the Actions cache (`scripts/translate.py`).
 
 Reports of the same incident (several outlets and languages, a leak-site claim and its press coverage) are grouped
 into a story (`cid`, `scripts/stories.py`). For each story an open-source model (Microsoft Phi-4-mini-instruct, MIT,

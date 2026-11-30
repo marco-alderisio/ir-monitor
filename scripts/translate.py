@@ -135,6 +135,42 @@ def translate_batch(l, titles):
         out.append(s or None)
     return out
 
+# ---- primary engine: Qwen3-4B-Instruct (Apache 2.0) run with llama.cpp on the runner; Argos is the fallback.
+# Chosen after a benchmark on 43 real headlines in 12 languages (fewest meaning errors; Argos reversed meanings).
+LLM_DIR = os.environ.get('IR_LLM_TR', 'llm-tr')
+LLM_REPO, LLM_NAME = 'unsloth/Qwen3-4B-Instruct-2507-GGUF', 'qwen3-4b'
+LLM_BUDGET = float(os.environ.get('IR_TR_BUDGET', '240'))
+LLM_SYS = ("Translate the news headline into English. Keep the exact meaning, names and numbers; do not add or explain anything. "
+           "Reply with the English headline only.")
+_llm = None
+def llm_path():
+    if os.path.isdir(LLM_DIR):
+        for f in os.listdir(LLM_DIR):
+            if f.endswith('.gguf'): return os.path.join(LLM_DIR, f)
+    return None
+def fetch_llm():
+    if llm_path(): return llm_path()
+    from huggingface_hub import list_repo_files, hf_hub_download
+    f = next(x for x in list_repo_files(LLM_REPO) if x.endswith('.gguf') and 'Q4_K_M' in x)
+    os.makedirs(LLM_DIR, exist_ok=True)
+    return hf_hub_download(LLM_REPO, f, local_dir=LLM_DIR)
+def llm():
+    global _llm
+    if _llm is None:
+        _llm = False
+        try:
+            from llama_cpp import Llama
+            _llm = Llama(model_path=fetch_llm(), n_ctx=1024, n_threads=os.cpu_count() or 4, verbose=False)
+        except Exception as e:
+            ERRORS['llm'] = f'{type(e).__name__}: {str(e)[:120]}'; log(f'translate: LLM unavailable: {e}')
+    return _llm or None
+def llm_translate(title):
+    m = llm()
+    if not m: return None
+    r = m.create_chat_completion(messages=[{'role': 'system', 'content': LLM_SYS}, {'role': 'user', 'content': title}], temperature=0, max_tokens=90)
+    out = (r['choices'][0]['message']['content'] or '').strip().split('\n')[0].strip().strip('"“”')
+    return out if out and len(out) < 3 * len(title) + 40 else None
+
 def run(records, now):
     """add title_en/tl to the recent non-English headlines that do not have one yet"""
     try:
@@ -146,27 +182,41 @@ def run(records, now):
     todo = {}
     for x in records:
         if x.get('type') not in TYPES or not x.get('title'): continue
-        if x.get('tl'): continue          # done (or known English); titles do not change after collection
+        if x.get('tl') == 'en' or (x.get('tl') and x.get('tm') == LLM_NAME): continue   # done; titles do not change after collection
         if (x.get('seen') or x.get('t') or '') < lim: continue
+        if x.get('tl') and x.get('title_en'): todo.setdefault(x['tl'], []).append(x); continue   # Argos result: improve with the LLM
         try: l = lang_of(x)
         except Exception: continue
         if l == 'en' or l not in LANGS:
             x['tl'] = 'en'; continue
         todo.setdefault(l, []).append(x)
     # newest first, capped per run (a large backlog is spread over a few cycles)
-    flat = sorted((x for v in todo.values() for x in v), key=lambda x: x.get('seen', ''), reverse=True)[:MAX_PER_RUN]
+    flat = sorted((x for v in todo.values() for x in v), key=lambda x: (0 if not x.get('title_en') else 1, '~' if not x.get('seen') else ''.join(chr(255 - ord(c)) for c in x['seen'])))[:MAX_PER_RUN]   # untranslated first, then newest first
     keep = {id(x) for x in flat}
     todo = {l: [x for x in v if id(x) in keep] for l, v in todo.items()}
     todo = {l: v for l, v in todo.items() if v}
-    ensure_models(list(todo))
     n = 0; by = {}
+    # 1) LLM, newest first, within the time budget
+    t1 = time.time()
+    for x in flat:
+        if time.time() - t1 > LLM_BUDGET: break
+        try: en = llm_translate(x['title'])
+        except Exception as e: ERRORS['llm'] = f'{type(e).__name__}: {str(e)[:120]}'; en = None
+        if not en and not llm(): break      # no LLM on this run: Argos below
+        if en:
+            l = x.get('tl') or next((k for k, v in todo.items() if any(y is x for y in v)), '')
+            x['title_en'] = en; x['tl'] = l; x['tm'] = LLM_NAME; n += 1; by[l] = by.get(l, 0) + 1
+    # 2) Argos for whatever is still untranslated (fallback)
+    todo = {l: [x for x in v if not x.get('title_en')] for l, v in todo.items()}
+    todo = {l: v for l, v in todo.items() if v}
+    ensure_models(list(todo))
     for l, xs in todo.items():
         try: outs = translate_batch(l, [x['title'] for x in xs])
         except Exception as e:
             ERRORS[l] = f'{type(e).__name__}: {str(e)[:120]}'; log(f'translate: {l} failed: {type(e).__name__}: {e}'); continue
         for x, en in zip(xs, outs):
             if not en: continue
-            x['title_en'] = en; x['tl'] = l; n += 1
+            x['title_en'] = en; x['tl'] = l; x['tm'] = 'argos'; n += 1
         by[l] = len(xs)
     sec = time.time() - t0
     log(f'translate: {n} headlines in {sec:.0f}s ' + ' '.join(f'{k}:{v}' for k, v in sorted(by.items())))

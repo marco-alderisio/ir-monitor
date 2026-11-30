@@ -102,6 +102,25 @@ jobs:
           path: llm
           key: phi4mini-q4km-v1
 
+      - name: Restore the translation model
+        id: llmtr
+        if: steps.guard.outputs.skip == '0'
+        uses: actions/cache/restore@v4
+        with:
+          path: llm-tr
+          key: qwen3-4b-q4km-v1
+
+      - name: Download the translation model (first run only)
+        if: steps.guard.outputs.skip == '0' && steps.llmtr.outputs.cache-hit != 'true'
+        run: cd scripts && IR_LLM_TR=../llm-tr python3 -c "import translate; print(translate.fetch_llm())" || true
+
+      - name: Keep the translation model
+        if: steps.guard.outputs.skip == '0' && steps.llmtr.outputs.cache-hit != 'true' && hashFiles('llm-tr/*.gguf') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: llm-tr
+          key: qwen3-4b-q4km-v1
+
       - name: Collect every 15 minutes
         id: loop
         if: steps.guard.outputs.skip == '0'
@@ -110,6 +129,7 @@ jobs:
           IR_PREV: cache/incidents.json
           IR_MODELS: models
           IR_LLM: llm
+          IR_LLM_TR: llm-tr
           IR_UA: ${{ vars.IR_UA }}            # optional: "<name>/1.0 (contact: you@yourdomain)" — SEC EDGAR asks for a contact
           RL_BASE: ${{ vars.RL_BASE }}        # optional: ransomware.live API base
           RL_HEADER: ${{ secrets.RL_HEADER }} # optional: "Header-Name: token" for a ransomware.live token
