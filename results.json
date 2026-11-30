@@ -1,0 +1,535 @@
+{
+ "models": [
+  {
+   "name": "Phi-4-mini-instruct",
+   "rows": [
+    {
+     "en": "France attributes the cyberattack against supermarket refrigeration to Iran",
+     "s": 3.01
+    },
+    {
+     "en": "FIFA confirms it was a victim of a cyberattack",
+     "s": 1.99
+    },
+    {
+     "en": "Apple Reference Stores in Mallorca Hit by Cyberattack with Theft of Thousands of Customer Data",
+     "s": 2.63
+    },
+    {
+     "en": "SQL Injection in CabinPaq of Don Hierro",
+     "s": 1.61
+    },
+    {
+     "en": "FIFA suffers a cyberattack where personal and business information was accessed.",
+     "s": 2.49
+    },
+    {
+     "en": "Multiple vulnerabilities found in HP Poly PrivateConnect",
+     "s": 1.47
+    },
+    {
+     "en": "Joomla! Security Vulnerabilities",
+     "s": 1.15
+    },
+    {
+     "en": "Security updates for MongoDB products",
+     "s": 1.19
+    },
+    {
+     "en": "Cyberattack at Planzer, stolen customer data from Galaxus",
+     "s": 2.05
+    },
+    {
+     "en": "WatchGuard product vulnerabilities exposed",
+     "s": 1.58
+    },
+    {
+     "en": "Gmail and Outlook, new malware stealing emails from browsers",
+     "s": 2.0
+    },
+    {
+     "en": "Artex: Cyber attackers intensify the use of offensive AI agents",
+     "s": 2.16
+    },
+    {
+     "en": "BlackHat Sector: Offensive AI for Hire at 500 €",
+     "s": 1.98
+    },
+    {
+     "en": "Inmac Warehouse: Cyberattack ongoing, orders and deliveries disrupted — Info Leaks",
+     "s": 2.53
+    },
+    {
+     "en": "Cyberattack on Ipsos: Qilin Group Claims Data Breach",
+     "s": 2.1
+    },
+    {
+     "en": "Multiple vulnerabilities found in F5 NGINX (November 18, 2026)",
+     "s": 2.61
+    },
+    {
+     "en": "Cyberattack on Supply Chain: How Logistics Companies Can Limit Damages",
+     "s": 2.15
+    },
+    {
+     "en": "Cyberattack on Swiss Cooling Plants: How Safe is Switzerland's Supply?",
+     "s": 2.08
+    },
+    {
+     "en": "Data breach at Cleverbridge: Credit card data stolen",
+     "s": 1.73
+    },
+    {
+     "en": "Cyberattack - Hackers cripple refrigeration systems in European supermarkets again",
+     "s": 3.19
+    },
+    {
+     "en": "Malware government of Chile replicates every 10 minutes-Incidents",
+     "s": 2.19
+    },
+    {
+     "en": "Cyberattack affects seven Intermarché stores in Portugal",
+     "s": 1.74
+    },
+    {
+     "en": "Increase in demand for cyber attack insurance by companies",
+     "s": 1.61
+    },
+    {
+     "en": "Criminal forums fragment, leaks increase 15% Trends",
+     "s": 1.97
+    },
+    {
+     "en": "'Low-hanging fruit misused in cyberattacks by AI agents'",
+     "s": 2.37
+    },
+    {
+     "en": "Companies still trying to hide and downplay data breaches",
+     "s": 1.84
+    },
+    {
+     "en": "Security vulnerability resolved in Drupal core 2026-0507 [1.00] [M/H]",
+     "s": 3.26
+    },
+    {
+     "en": "Europe Begins Wary of Cyber Attack: Three Days Without Electricity, Water, Internet? - daily.disway.id",
+     "s": 3.56
+    },
+    {
+     "en": "Binance Tightens Security System After October 2026 Trading Halts",
+     "s": 2.23
+    },
+    {
+     "en": "Ransomware Attacks in Indonesia Rise 87% in 2026, Government and Banks Targeted",
+     "s": 3.0
+    },
+    {
+     "en": "Financial Aid Profile at the University of the Philippines, Student Registration Attacked by Cyber Attack during College Application Season, Says Company",
+     "s": 3.71
+    },
+    {
+     "en": "Cyberattack on audio broadcasting server in Kakegawa City, Shiga Prefecture: Recovery outlook uncertain｜Kyoto News Digital (Kyoto & Shiga News Site)",
+     "s": 5.25
+    },
+    {
+     "en": "Security News: Security Measures Lab Reports Ransomware-Infected Access to Keio Research Institute, Potential Leak of Personal Information of About 3,200 People, Including Customer Support System IDs and Encrypted Passwords | Keio Security News",
+     "s": 7.18
+    },
+    {
+     "en": "Digital Inc.: Digital Inc. Announces Production Halt Due to Ransomware Attack (First Report) November 18, 2026 (Timely Disclosure) - Nikkei News Network",
+     "s": 6.07
+    },
+    {
+     "en": "Cyberattack on US subsidiary of Japanese steel manufacturer; Data leak unconfirmed - Nikkei Business News",
+     "s": 3.37
+    },
+    {
+     "en": "Air Alert Restores Operations Gradually After Cyber Attack - Developers | Meduza",
+     "s": 2.33
+    },
+    {
+     "en": "Right to Silence",
+     "s": 0.6
+    },
+    {
+     "en": "[Breached] \"Hospital Hit Hard\" by Ransomware Hijack",
+     "s": 2.66
+    },
+    {
+     "en": "ElavieBio, overseas ransomware attack sparks…“Critical Researcher Assets Security”",
+     "s": 2.91
+    },
+    {
+     "en": "CIA's cyberattack! Security breach at US intelligence network",
+     "s": 2.88
+    },
+    {
+     "en": "Kaspersky and VDC Strategy: Ransomware attacks could cost companies over $470,000 per incident",
+     "s": 3.28
+    },
+    {
+     "en": "Deichmann Data Breach. Company Warns Against Fraudsters",
+     "s": 2.13
+    },
+    {
+     "en": "FIFA hacked - over 12 gigabytes of data stolen, including documents related to Infantino?",
+     "s": 3.4
+    }
+   ]
+  },
+  {
+   "name": "Qwen3-4B-Instruct-2507",
+   "rows": [
+    {
+     "en": "France blames Iran for cyberattack on supermarket refrigeration",
+     "s": 3.9
+    },
+    {
+     "en": "Now it was the FIFA: The football organization confirms it was a victim of a cyberattack",
+     "s": 3.13
+    },
+    {
+     "en": "Apple's reference stores in Mallorca suffer a cyberattack with theft of thousands of customer data",
+     "s": 3.33
+    },
+    {
+     "en": "SQL Injection in CabinPaq by Don Hierro",
+     "s": 1.79
+    },
+    {
+     "en": "FIFA suffers a cyberattack in which personal and business information has been accessed",
+     "s": 2.91
+    },
+    {
+     "en": "Multiple vulnerabilities in HP Poly PrivateConnect",
+     "s": 1.57
+    },
+    {
+     "en": "Joomla! Vulnerabilities Fixed",
+     "s": 1.43
+    },
+    {
+     "en": "Security updates for MongoDB products",
+     "s": 1.37
+    },
+    {
+     "en": "Cyberattack on Planzer, customer data of Galaxus stolen",
+     "s": 2.44
+    },
+    {
+     "en": "WatchGuard Products Vulnerabilities Resolved",
+     "s": 1.42
+    },
+    {
+     "en": "Gmail and Outlook, new malware stealing email from the browser",
+     "s": 2.27
+    },
+    {
+     "en": "Artex: Cyberattackers intensify use of offensive AI agents",
+     "s": 2.86
+    },
+    {
+     "en": "BlackHat Sector: An Offensive AI Available for Rent at 500 €",
+     "s": 2.62
+    },
+    {
+     "en": "Inmac Wstore: cyberattack ongoing, orders and deliveries disrupted — Leaked Info",
+     "s": 3.09
+    },
+    {
+     "en": "Cyberattack on Ipsos: the Qilin group claims breach of sensitive data",
+     "s": 3.03
+    },
+    {
+     "en": "Multiple vulnerabilities in F5 NGINX (November 18, 2026)",
+     "s": 4.32
+    },
+    {
+     "en": "Cyberattack on the cold chain: How logistics companies can limit damage",
+     "s": 2.77
+    },
+    {
+     "en": "Cyberattack on cooling systems: How secure is supply in Switzerland?",
+     "s": 2.41
+    },
+    {
+     "en": "Data breach at Cleverbridge: Credit card data stolen",
+     "s": 2.24
+    },
+    {
+     "en": "Cyberattack - Hackers once again disable refrigeration units in European supermarkets",
+     "s": 2.86
+    },
+    {
+     "en": "Malware in Chile government replicates every 10 minutes - Incidents",
+     "s": 2.6
+    },
+    {
+     "en": "Cyberattack affects seven Intermarché stores in Portugal",
+     "s": 2.33
+    },
+    {
+     "en": "Demand for corporate cyberattack insurance rises",
+     "s": 1.73
+    },
+    {
+     "en": "Criminal forums fragment, leaks grow 15% - Trends",
+     "s": 2.56
+    },
+    {
+     "en": "'Especially low-hanging fruit misused in cyberattacks by AI agents'",
+     "s": 2.88
+    },
+    {
+     "en": "'Companies still trying to conceal and downplay data leaks'",
+     "s": 2.59
+    },
+    {
+     "en": "NCSC-2026-0507 [1.00] [M/H] Vulnerabilities patched in Drupal core",
+     "s": 4.49
+    },
+    {
+     "en": "Europe Beginning to Worry About Cyber Attacks: Ready for Three Days Without Electricity, Water, Internet? - harian.disway.id",
+     "s": 4.24
+    },
+    {
+     "en": "Binance Tightens System Security After October 2026 Hack",
+     "s": 2.68
+    },
+    {
+     "en": "Indonesia Ransomware Attacks Increase by 87% in 2026, Government and Banks Become Targets",
+     "s": 3.93
+    },
+    {
+     "en": "Higher Education Board's financial aid profile, student registration hit by cyberattack during university admission season, company says",
+     "s": 4.34
+    },
+    {
+     "en": "Cyber attack on voice broadcasting system server in Kamo City, Shiga Prefecture; recovery outlook not yet established | Kyodo News Digital Kyoto-Shiga News Site",
+     "s": 5.47
+    },
+    {
+     "en": "Ransomware attack on Tekkoyu Manufacturing, suspected leakage of personal information of about 3,200 people, customer support system ID and encrypted password also affected | Security News' Security Countermeasures Lab",
+     "s": 8.56
+    },
+    {
+     "en": "Osaki Electric Industrial [6644]: Announcement Regarding Production Shutdown Due to Ransomware Cyber Attack (First Report) November 18, 2026 (Timely Disclosure): Nikkei Company Information DIGITAL: Nikkei Economic Newspaper",
+     "s": 8.72
+    },
+    {
+     "en": "Cyberattack on U.S. subsidiary of Japan-Europe Steel; information leak \"not confirmed as of now\" - Nikkei Asia",
+     "s": 4.71
+    },
+    {
+     "en": "Air Alert Gradually Resumes Operations After Cyberattack - Developers | Mежа",
+     "s": 2.72
+    },
+    {
+     "en": "Securities Options",
+     "s": 0.8
+    },
+    {
+     "en": "[Exclusive] \"Even Hospitals Have Been Compromised\"… Ransomware Hack Causes Medical Services to Cease",
+     "s": 3.7
+    },
+    {
+     "en": "AbleBio Alerts on Overseas Ransomware Attack... \"Safety of Core Research Assets",
+     "s": 3.61
+    },
+    {
+     "en": "Cyber attack on the CIA! Security breach at the U.S. intelligence network",
+     "s": 2.74
+    },
+    {
+     "en": "Kaspersky and VDC Strategy: The cost of Fidye software attacks can exceed 470 thousand dollars per company",
+     "s": 4.18
+    },
+    {
+     "en": "Deichmann customer data leak. Company warns against fraudsters",
+     "s": 2.36
+    },
+    {
+     "en": "FIFA threatened by hacker attack – over 12 gigabytes of data stolen, including documents related to Infantino?",
+     "s": 4.21
+    }
+   ]
+  },
+  {
+   "name": "Gemma-3-4B-it",
+   "rows": [
+    {
+     "en": "France blames Iran for cyberattack on supermarket refrigeration",
+     "s": 3.19
+    },
+    {
+     "en": "Now FIFA has confirmed that it was the victim of a cyberattack.",
+     "s": 2.44
+    },
+    {
+     "en": "Apple’s flagship stores in Mallorca suffer a cyberattack with theft of thousands of customer data",
+     "s": 3.05
+    },
+    {
+     "en": "SQL Injection in CabinPaq of Don Hierro",
+     "s": 1.69
+    },
+    {
+     "en": "FIFA suffers a cyberattack in which “personal and business information” has been accessed.",
+     "s": 3.82
+    },
+    {
+     "en": "Multiple vulnerabilities in HP Poly PrivateConnect",
+     "s": 1.54
+    },
+    {
+     "en": "Vulnerabilities Resolved in Joomla!",
+     "s": 1.43
+    },
+    {
+     "en": "Security updates for MongoDB products",
+     "s": 1.24
+    },
+    {
+     "en": "Cyberattack on Planzer, customer data of Galaxus stolen",
+     "s": 2.18
+    },
+    {
+     "en": "Vulnerabilities Resolved in WatchGuard Products",
+     "s": 1.53
+    },
+    {
+     "en": "Gmail and Outlook, the new malware that steals emails from the browser",
+     "s": 2.14
+    },
+    {
+     "en": "Artex: Cyberattackers Intensify Use of Offensive AI Agents",
+     "s": 2.28
+    },
+    {
+     "en": "BlackHat Sector: an offensive AI for rent for 500 €",
+     "s": 2.35
+    },
+    {
+     "en": "Inmac Wstore: cyberattack in progress, orders and deliveries disrupted — Leaks Info",
+     "s": 2.99
+    },
+    {
+     "en": "Cyberattack against Ipsos: the Qilin group claims a theft of sensitive data",
+     "s": 2.51
+    },
+    {
+     "en": "Multiple vulnerabilities in F5 NGINX (November 18, 2026)",
+     "s": 3.11
+    },
+    {
+     "en": "Cyberattack on the Cold Chain: This is how logistics companies can limit damage",
+     "s": 2.42
+    },
+    {
+     "en": "Cyberattack on cooling systems: How secure is the supply in Switzerland?",
+     "s": 2.17
+    },
+    {
+     "en": "Data Leak at Cleverbridge: Credit Card Data Compromised",
+     "s": 1.71
+    },
+    {
+     "en": "Cyberattack - Hacker paralyze cooling systems in European supermarkets again",
+     "s": 2.13
+    },
+    {
+     "en": "Malware in the government of Chile replicates every 10 minutes-Incidents",
+     "s": 2.49
+    },
+    {
+     "en": "Cyberattack affects seven Intermarché stores in Portugal",
+     "s": 1.9
+    },
+    {
+     "en": "Companies' Demand for Cyberattack Insurance Grows",
+     "s": 1.56
+    },
+    {
+     "en": "Criminal Forums Fragment, Leaks Grow 15%-Trends",
+     "s": 2.25
+    },
+    {
+     "en": "Low-hanging fruit misused in cyberattacks by AI agents",
+     "s": 2.17
+    },
+    {
+     "en": "Companies are still trying to conceal and downplay data leaks",
+     "s": 2.15
+    },
+    {
+     "en": "NCSC-2026-0507 [1.00] [M/H] Vulnerabilities Resolved in Drupal core",
+     "s": 4.33
+    },
+    {
+     "en": "Europe Beginning to Worry About Cyber Attacks: Ready for Three Days Without Electricity, Water, Internet?",
+     "s": 3.43
+    },
+    {
+     "en": "Binance Tightens Security of System After October 2026 Hack",
+     "s": 2.5
+    },
+    {
+     "en": "Ransomware Attacks in Indonesia Rise 87% in 2026, Government and Banks Targeted",
+     "s": 4.53
+    },
+    {
+     "en": "Financial aid program, student registration hit by cyber attack during college application season, says company",
+     "s": 2.85
+    },
+    {
+     "en": "Cyberattack on audio broadcast system server in Kōka City, Shiga Prefecture; recovery unlikely | Kyoto Shimbun Digital",
+     "s": 3.97
+    },
+    {
+     "en": "Techin Corporation Experiences Ransomware Attack, Risk of Leak of Approximately 3,200 Personal Information | Security News Security Measures Lab",
+     "s": 4.6
+    },
+    {
+     "en": "Oasaki Electric Industry [6644]: Announcement Regarding Production Halt Due to Ransomware Cyberattack (First Report) November 18, 2026 (Time-sensitive Disclosure) : Nikkei Company Information DIGITAL: Nikkei Newspapers",
+     "s": 7.08
+    },
+    {
+     "en": "Cyberattack on Japanese-U.S. Steel Subsidiary; Data Leak \"Not Confirmed at Present\" - Nikkei Asian Review",
+     "s": 3.69
+    },
+    {
+     "en": "Air Alert Gradually Restored After Cyberattack - Developer",
+     "s": 1.91
+    },
+    {
+     "en": "Exchange-traded options",
+     "s": 0.83
+    },
+    {
+     "en": "[Exclusive] \"Hospital Also Breached\"‥ Ransomware Attack Causes Treatment Disruption",
+     "s": 2.83
+    },
+    {
+     "en": "AVLBio on Alert Over Foreign Ransomware Attack…“Safety of Core Research Assets”",
+     "s": 3.02
+    },
+    {
+     "en": "CIA under cyberattack! Security breach in the US intelligence network",
+     "s": 2.21
+    },
+    {
+     "en": "Kaspersky and VDC Strategy: Ransomware Attacks' Company-Level Costs May Exceed $470,000",
+     "s": 3.78
+    },
+    {
+     "en": "Data Leak of Customers of Deichmann. Company Warns Against Scammers",
+     "s": 2.43
+    },
+    {
+     "en": "FIFA exposed to hacking attack – over 12 gigabytes of data stolen, including documents relating to Infantino?",
+     "s": 3.62
+    }
+   ]
+  }
+ ]
+}
