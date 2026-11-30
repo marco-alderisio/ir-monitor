@@ -150,6 +150,11 @@ jobs:
             T0=$(date +%s)
             echo "::group::Collect $(date -u +%FT%TZ)"
             if python3 scripts/build.py; then publish || echo "::warning::publish failed"; else echo "::warning::collect failed"; fi
+            # CVE Radar AI enrichment: cheap check (no model) at most every 30 min; start the AI job only when there is new work
+            if [ $(( $(date +%s) - ${CVE_CHECKED:-0} )) -ge 1800 ]; then
+              CVE_CHECKED=$(date +%s)
+              if python3 scripts/cve_ai.py pending; then gh workflow run cve-ai.yml --ref "${{ github.ref_name }}" || echo "::warning::could not start CVE AI"; fi
+            fi
             echo "::endgroup::"
             NEXT=$(( T0 + 900 ))
             if [ "$NEXT" -ge "$END" ]; then echo "chain=1" >> "$GITHUB_OUTPUT"; break; fi

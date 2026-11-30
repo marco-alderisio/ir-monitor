@@ -1,0 +1,386 @@
+[
+ {
+  "id": "CVE-2026-126088",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-126088",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-323-01"
+  ],
+  "source": "CVE: CVE-2026-126088\nPublished: 2026-11-19\nTitle: Concurrent Execution using Shared Resource with Improper Synchronization in Autonomy Logic OpenPLC Runtime\nDescription: In Autonomy Logic OpenPLC Runtime versions 4.2.4 and prior, a race condition allows multiple concurrent requests to pass the existence check before any user is committed, resulting in several unauthenticated admin accounts being created.\nAffected (CVE record): vendor: Autonomy Logic; product: OpenPLC Runtime; version 0 up to and including 4.2.4 (affected); default status: unaffected\nSolution: Update to OpenPLC Runtime version 4.3.0 or later.\nCISA ICS advisory ICSA-26-323-01: Autonomy Logic OpenPLC Runtime\nAdvisory products: OpenPLC Runtime\nAdvisory description: In Autonomy Logic OpenPLC Runtime versions 4.2.4 and prior, a race condition allows multiple concurrent requests to pass the existence check before any user is committed, resulting in several unauthenticated admin accounts being created.\nAdvisory vendor fix: Update to OpenPLC Runtime version 4.3.0 or later."
+ },
+ {
+  "id": "CVE-2026-59082",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-59082",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-09"
+  ],
+  "source": "CVE: CVE-2026-59082\nPublished: 2026-11-10\nDescription: A vulnerability has been identified in SIMATIC WinCC V7.5 (All versions), SIMATIC WinCC V8.0 (All versions), SIMATIC WinCC V8.1 (All versions). Affected devices implicitly execute active content when opening files. This could allow an attacker to make the user execute arbitrary code on the device.\nAffected (CVE record): vendor: Siemens; product: SIMATIC WinCC V7.5; version 0 less than * (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: SIMATIC WinCC V8.0; version 0 less than * (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: SIMATIC WinCC V8.1; version 0 less than * (affected); default status: unknown\nCISA ICS advisory ICSA-26-321-09: Siemens SIMATIC WinCC\nAdvisory products: SIMATIC WinCC V7.5; SIMATIC WinCC V8.0; SIMATIC WinCC V8.1\nAdvisory description: Affected devices implicitly execute active content when opening files. This could allow an attacker to make the user execute arbitrary code on the device.\nAdvisory mitigation: The affected product may be operated only by personnel qualified for the specific task in accordance with the relevant documentation, in particular its warning notices and safety instructions. Qualified personnel are those who, based on their training and experience, are capable of identifying risks and avoiding potential hazards when working with the affected product. Also make sure to only open files from trusted sources.\nAdvisory none available: Currently no fix is available"
+ },
+ {
+  "id": "CVE-2026-64629",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-64629",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-10",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-225-10"
+  ],
+  "source": "CVE: CVE-2026-64629\nPublished: 2026-08-11\nDescription: A vulnerability has been identified in Parasolid V38.0 (All versions < V38.0.235), Parasolid V38.1 (All versions < V38.1.230), Simcenter Femap (All versions < V2606.0002). The affected applications contains an out of bounds read vulnerability while parsing specially crafted X_T files. This could allow an attacker to execute code in the context of the current process.\nAffected (CVE record): vendor: Siemens; product: Parasolid V38.0; version 0 less than V38.0.235 (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: Parasolid V38.1; version 0 less than V38.1.230 (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: Simcenter Femap; version 0 less than V2606.0002 (affected); default status: unknown\nCISA ICS advisory ICSA-26-321-10: Siemens Simcenter Femap\nAdvisory products: Simcenter Femap\nAdvisory description: The affected applications contains an out of bounds read vulnerability while parsing specially crafted X_T files. This could allow an attacker to execute code in the context of the current process.\nAdvisory vendor fix: Update to V2606.0002 or later version\nCISA ICS advisory ICSA-26-225-10: Siemens Parasolid\nAdvisory products: Parasolid V38.0; Parasolid V38.1\nAdvisory description: The affected applications contains an out of bounds read vulnerability while parsing specially crafted X_T files. This could allow an attacker to execute code in the context of the current process.\nAdvisory vendor fix: Update to V38.0.235 or later version\nAdvisory vendor fix: Update to V38.1.230 or later version"
+ },
+ {
+  "id": "CVE-2026-112136",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-112136",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-05"
+  ],
+  "source": "CVE: CVE-2026-112136\nPublished: 2026-11-10\nDescription: A vulnerability has been identified in Mendix Studio Pro 11 (All versions >= V11.15.0 < V11.16.0), Mendix Studio Pro 11.12 (All versions >= V11.12.6 < V11.12.7). The affected products MCP Server does not properly restrict its HTTP listener to the loopback interface, leaving it potentially exposed to remote systems. This could allow an attacker with network access to interact with the MCP Server remotely.\nAffected (CVE record): vendor: Siemens; product: Mendix Studio Pro 11; version V11.15.0 less than V11.16.0 (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: Mendix Studio Pro 11.12; version V11.12.6 less than V11.12.7 (affected); default status: unknown\nCISA ICS advisory ICSA-26-321-05: Siemens Mendix Studio Pro\nAdvisory products: Mendix Studio Pro 11; Mendix Studio Pro 11.12\nAdvisory description: The affected products MCP Server does not properly restrict its HTTP listener to the loopback interface, leaving it potentially exposed to remote systems. This could allow an attacker with network access to interact with the MCP Server remotely.\nAdvisory mitigation: Maintain strict inbound firewall policies (such as Windows Defender Firewall) blocking external traffic on port 7782. This is already the case by default on standard Windows installations. If remote access is required, restrict traffic via a secure, authenticated channel (e.g., a VPN or SSH tunnel) rather than opening direct inbound firewall rules.\nAdvisory vendor fix: Update to V11.12.7 or later version\nAdvisory vendor fix: Update to V11.16.0 or later version"
+ },
+ {
+  "id": "CVE-2026-63017",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-63017",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-307-01"
+  ],
+  "source": "CVE: CVE-2026-63017\nPublished: 2026-11-06\nTitle: Subnet Solutions PowerSYSTEM Center Incorrect Authorization\nDescription: Incorrect authorization in PowerSYSTEM Center allows a low-privileged, authenticated user to access resources normally limited to administrators.\nAffected (CVE record): vendor: Subnet Solutions; product: PowerSYSTEM Center 2020; version 0 up to and including 5.29.x (affected); version Update 30 (unaffected); default status: unaffected\nAffected (CVE record): vendor: Subnet Solutions; product: PowerSYSTEM Center 2024; version 6.0.x up to and including 6.2.x (affected); version PowerSYSTEM Center 2026 Update 1.1 (unaffected); default status: unaffected\nAffected (CVE record): vendor: Subnet Solutions; product: PowerSYSTEM Center 2026; version 7.0.x up to and including 7.1.x (affected); version Update 1.1 (unaffected); default status: unaffected\nSolution: For users who are currently using PowerSYSTEM Center 2024, Subnet Solutions recommends users upgrade to PowerSYSTEM Center 2026 Update 1.1. For assistance in upgrading, users should contact the Subnet Solutions System Integration team or customer support team at (403) 270-8885 or by email at support@subnet.com.\nSolution: Subnet Solutions recommends users update to PowerSYSTEM Center 2020 Update 30. For assistance in upgrading, users should contact the Subnet Solutions System Integration team or customer support team at (403) 270-8885 or by email at support@subnet.com.\nWorkaround: If unable to update to the latest version, Subnet Solutions recommends users monitor user activity records to ensure users are following acceptable usage policies of the application. Subnet Solutions also recommends disabling PowerSYSTEM Center Client Access Server users' ability to access the browser's F12 Developer Tools.\nCISA ICS advisory ICSA-26-307-01: Subnet Solutions PowerSYSTEM Center\nAdvisory products: PowerSYSTEM Center 2020; PowerSYSTEM Center 2024; PowerSYSTEM Center 2026\nAdvisory description: Incorrect authorization in PowerSYSTEM Center allows a low-privileged, authenticated user to access resources normally limited to administrators.\nAdvisory mitigation: For users who are currently using PowerSYSTEM Center 2024, Subnet Solutions recommends users upgrade to PowerSYSTEM Center 2026 Update 1.1. For assistance in upgrading, users should contact the Subnet Solutions System Integration team or customer support team at (403) 270-8885 or by email at support@subnet.com. If unable to update to the latest version, Subnet Solutions recommends users monitor user activity records to ensure users are following acceptable usage policies of the application. Subnet Solutions also recommends disabling PowerSYSTEM Center Client Access Server users' ability to access the browser's F12 Developer Tools.\nAdvisory mitigation: Subnet Solutions recommends users update to PowerSYSTEM Center 2020 Update 30. For assistance in upgrading, users should contact the Subnet Solutions System Integration team or customer support team at (403) 270-8885 or by email at support@subnet.com. If unable to update to the latest version, Subnet Solutions recommends users monitor user activity records to ensure users are following acceptable usage policies of the application. Subnet Solutions also recommends disabling PowerSYSTEM Center Client Access Server users' ability to access the browser's F12 Developer Tools.\nAdvisory mitigation: Subnet Solutions recommends users update to PowerSYSTEM Center 2026 Update 1.1. For assistance in upgrading, users should contact the Subnet Solutions System Integration team or customer support team at (403) 270-8885 or by email at support@subnet.com. If unable to update to the latest version, Subnet Solutions recommends users monitor user activity records to ensure users are following acceptable usage policies of the application. Subnet Solutions also recommends disabling PowerSYSTEM Center Client Access Server users' ability to access the browser's F12 Developer Tools."
+ },
+ {
+  "id": "CVE-2026-10756",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-10756",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-302-02"
+  ],
+  "source": "CVE: CVE-2026-10756\nPublished: 2026-10-27\nDescription: TRO600 contains a vulnerability that allows an authenticated attacker to bypass network access restrictions and access services intended to be reachable only from localhost. By leveraging port forwarding, an attacker can interact with locally bound ports and services, resulting in unauthorized access to sensitive functionality and confidential information, and causing availability impact.\nAffected (CVE record): vendor: Hitachi Energy; product: TRO600 Series Firmware; version 9.0.0.0 up to and including 9.2.1.6 (affected); default status: unaffected\nCISA ICS advisory ICSA-26-302-02: Hitachi Energy TRO600 series products\nAdvisory products: TRO600\nAdvisory description: TRO600 contains a vulnerability that allows an authenticated attacker to bypass network access restrictions and access services intended to be reachable only from localhost. By leveraging port forwarding, an attacker can interact with locally bound ports and services, resulting in unauthorized access to sensitive functionality and confidential information, and causing availability impact.\nAdvisory vendor fix: Update to version 9.2.2.1"
+ },
+ {
+  "id": "CVE-2026-8065",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-8065",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-06"
+  ],
+  "source": "CVE: CVE-2026-8065\nPublished: 2026-09-29\nDescription: An authentication bypass vulnerability in the firmware update endpoint of Hitachi Energy RTU500 end-of-life versions allows an unauthenticated attacker to upload arbitrary firmware through a crafted POST request. Successful exploitation could allow the attacker to modify device functionality or compromise the integrity or availability of the device.\nAffected (CVE record): vendor: Hitachi Energy; product: RTU500 series CMU firmware; version 9.0 less than 12.0 (affected); default status: unaffected\nCISA ICS advisory ICSA-26-279-06: Hitachi Energy RTU500\nAdvisory products: RTU500 series CMU Firmware\nAdvisory description: An authentication bypass vulnerability in the firmware update endpoint of Hitachi Energy RTU500 allows an unauthenticated attacker to upload arbitrary firmware through a crafted POST request. Successful exploitation could allow the attacker to modify device functionality or compromise the integrity or availability of the device.\nAdvisory vendor fix: Upgrade to version 12.7.8 or 13.9.1 or latest"
+ },
+ {
+  "id": "CVE-2024-8176",
+  "group": "OT",
+  "has_cpe": true,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2024-8176",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-062-03",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-05",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-155-02",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-25-226-07"
+  ],
+  "source": "CVE: CVE-2024-8176\nPublished: 2025-03-14\nTitle: Libexpat: expat: improper restriction of xml entity expansion depth in libexpat\nDescription: A stack overflow vulnerability exists in the libexpat library due to the way it handles recursive entity expansion in XML documents. When parsing an XML document with deeply nested entity references, libexpat can be forced to recurse indefinitely, exhausting the stack space and causing a crash. This issue could lead to denial of service (DoS) or, in some cases, exploitable memory corruption, depending on the environment and library usage.\nAffected (CVE record): vendor: ; product: ; version 0 less than 2.7.0 (affected); default status: unaffected\nAffected (CVE record): vendor: Red Hat; product: Red Hat Enterprise Linux 10; version 0:2.7.1-1.el10_0 less than * (unaffected); default status: affected\nAffected (CVE record): vendor: Red Hat; product: Red Hat Enterprise Linux 8; version 0:2.2.5-17.el8_10 less than * (unaffected); default status: affected\nAffected (CVE record): vendor: Red Hat; product: Red Hat Enterprise Linux 8; version 0:1.51.0-11.el8_10 less than * (unaffected); default status: affected\nAffected (CVE record): vendor: Red Hat; product: Red Hat Enterprise Linux 8.2 Advanced Update Support; version 0:2.2.10-1.el8_2 less than * (unaffected); default status: affected\nAffected (CVE record): vendor: Red Hat; product: Red Hat Enterprise Linux 8.2 Advanced Update Support; version 0:1.51.0-5.el8_2.2 less than * (unaffected); default status: affected\nWorkaround: Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base or stability.\nReferences tagged: https://access.redhat.com/errata/RHSA-2025:13681 [vendor-advisory] ; https://access.redhat.com/errata/RHSA-2025:22033 [vendor-advisory] ; https://access.redhat.com/errata/RHSA-2025:22034 [vendor-advisory] ; https://access.redhat.com/errata/RHSA-2025:22035 [vendor-advisory] ; https://access.redhat.com/errata/RHSA-2025:22607 [vendor-advisory]\nCISA ICS advisory ICSA-26-062-03: Hitachi Energy RTU500 Product (Update A)\nAdvisory products: RTU500 series CMU Firmware\nAdvisory description: A stack overflow vulnerability exists in the libexpat library due to the way it handles recursive entity expansion in XML documents. When parsing an XML document with deeply nested entity references, libexpat can be forced to recurse indefinitely, exhausting the stack space and causing a crash. This issue could lead to denial of service (DoS) or, in some cases, exploitable memory corruption, depending on the environment and library usage. Product is only affected if IEC61850 functionality is configured.\nAdvisory vendor fix: Update to CMU Firmware version 12.7.8\nAdvisory mitigation: Follow general mitigation factors/workarounds\nAdvisory vendor fix: Update to CMU Firmware version 13.7.8 or latest\nAdvisory vendor fix: Update to CMU Firmware version 13.8.2\nCISA ICS advisory ICSA-26-279-05: Hitachi Energy REB500\nAdvisory products: REB500\nAdvisory description: A stack overflow vulnerability exists in the libexpat library used by the IEC61850 functionality supported by REB500 product. An authenticated malicious user with local access could use a crafted IEC 61850 message to exploit the vulnerability in the libexpat library. This issue could lead to denial of service (DoS) or, in some cases, exploitable memory corruption, depending on the environment and library usage.\nAdvisory vendor fix: Update to version 8.3.4.0\nCISA ICS advisory ICSA-26-155-02: Hitachi Energy ITT600 Explorer\nAdvisory products: ITT600 Explorer\nAdvisory description: A stack overflow vulnerability exists in the libexpat library used by the IEC61850 functionality supported by the product. A malicious user with local access could use a crafted IEC61850 message to exploit the vulnerability in the libexpat library. This issue could lead to denial of service (DoS) or, in some cases, exploitable memory corruption, depending on the environment and library usage.\n\nProduct is only affected if IEC61850 server simulation is used.\nAdvisory vendor fix: Update to version 2.1 SP6 HF1\nAdvisory vendor fix: Upgrade to version 2.2 when available\nCISA ICS advisory ICSA-25-226-07: Siemens Third-Party Components in SINEC OS\nAdvisory products: RUGGEDCOM RST2428P (6GK6242-6PA00); SCALANCE XC-300/XR-300/XC-400/XR-500WG/XR-500 family; SCALANCE XCM-/XRM-/XCH-/XRH-300 family\nAdvisory description: A stack overflow vulnerability exists in the libexpat library due to the way it handles recursive entity expansion in XML documents. When parsing an XML document with deeply nested entity references, libexpat can be forced to recurse indefinitely, exhausting the stack space and causing a crash. This issue could lead to denial of service (DoS) or, in some cases, exploitable memory corruption, depending on the environment and library usage.\nAdvisory vendor fix: Update to V3.2 or later version\nAdvisory vendor fix: See Section Additional Information.\nAdvisory vendor fix: Update to V3.2 or later version"
+ },
+ {
+  "id": "CVE-2026-15952",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-15952",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-274-03"
+  ],
+  "source": "CVE: CVE-2026-15952\nPublished: 2026-09-28\nTitle: Improper Permission Assignment in Scheduler Service\nDescription: Incorrect Permission Assignment for Critical Resource vulnerability in ABB Protection and control IED manager (PCM600).\n\nThis issue affects Protection and control IED manager (PCM600): through 2.14.\nAffected (CVE record): vendor: ABB; product: Protection and control IED manager (PCM600); version 0 up to and including 2.14 (affected); default status: unaffected\nCISA ICS advisory ICSA-26-274-03: ABB Protection and Control IED Manager PCM600\nAdvisory products: Protection and Control IED Manager PCM600\nAdvisory description: A vulnerability exists in the Scheduler Service installed with PCM600. The service executes under the LocalSystem account while permissions are granted to standard PCM600 users through membership in the local users group. An attacker with local access and valid user credentials may exploit this vulnerability to elevate privileges and obtain control of the affected host.\nAdvisory mitigation: ABB recommends the following workaround. Although this workaround does not correct the underlying vulnerability, it reduces the risk of privilege escalation.\nAdvisory mitigation: Configure the appropriate ABBPCMSchedulerService instance to run using the same Windows account that is used to operate PCM600:\nAdvisory mitigation: Open Services.msc.\nAdvisory mitigation: Locate the ABBPCMSchedulerService corresponding to the installed PCM600 version."
+ },
+ {
+  "id": "CVE-2026-109812",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-109812",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-293-03"
+  ],
+  "source": "CVE: CVE-2026-109812\nPublished: 2026-10-16\nTitle: Missing Authorization on Secret Endpoints\nDescription: A missing authorization vulnerability exists in the internal API `/api/v1/secrets/` of some of Moxa's industrial computing products. A low-privileged authenticated attacker with adjacent network access could exploit this vulnerability to access sensitive information, potentially resulting in the disclosure of confidential data, including cryptographic key material.\nAffected (CVE record): vendor: Moxa; product: AIG-302 Series; version 1.0.0 up to and including 1.4.0 (affected); version 1.4.1 (unaffected); default status: unaffected\nSolution: Please refer to Moxa Security Advisory: https://www.moxa.com/en/support/product-support/security-advisory/mpsa-262560-cve-2026-109812,-cve-2026-109813-vulnerabilities-in-industrial-computing-products\nReferences tagged: https://www.moxa.com/en/support/product-support/security-advisory/mpsa-262560-cve-2026-109812,-cve-2026-109813-vulnerabilities-in-industrial-computing-products [vendor-advisory]\nCISA ICS advisory ICSA-26-293-03: Moxa AIG-302 ThingsPro Edge\nAdvisory products: Moxa AIG-302 ThingsPro Edge firmware\nAdvisory description: A missing authorization vulnerability exists in the internal API /api/v1/secrets/ for some of Moxa's industrial computing products. A privileged authenticated attacker with adjacent network access could exploit this vulnerability to access sensitive information, potentially resulting in the disclosure of confidential data, including cryptographic key material.\nAdvisory mitigation: Moxa has provided a fix for the vulnerability in v1.4.1. Users are encouraged to obtain and apply the update through one of the following methods:\nAdvisory mitigation: If the AIG-302 has Internet access, login to the AIG-302 Web Console, go to Maintenance > Software Upgrades, and click Check for upgrades to check for and obtain the update.\nAdvisory mitigation: Users can download the v1.4.1 patch manually from either the official AIG-302 product website or the Moxa Software Release Service. Then, log in to the AIG-302 Web Console, navigate to Maintenance > Software Upgrades, and select Package Upload to upload the patch.\nAdvisory mitigation: Users can download the v1.4.1 patch manually from either the official AIG-302 product website or the Moxa Software Release Service. Then, log in to the AIG-302 Web Console, navigate to Maintenance > Software Upgrades, and select Package Upload to upload the patch."
+ },
+ {
+  "id": "CVE-2026-100730",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-100730",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-281-02"
+  ],
+  "source": "CVE: CVE-2026-100730\nPublished: 2026-10-09\nTitle: Grid Protection Alliance openPDC and openHistorian Deserialization of Untrusted Data\nDescription: A service console interface on openPDC and openHistorian deserializes a client-supplied data structure. On systems using Windows Authentication, an attacker must already be authenticated to reach this function; on systems without Windows Authentication, this is reachable by an unauthenticated network attacker. This allows an attacker to trigger deserialization of an arbitrary object graph, which could allow remote code execution under the privileges of the affected service account.\nAffected (CVE record): vendor: Grid Protection Alliance; product: openPDC; version 0 less than 2.9.477 (affected); version 0 less than 2.9.482 (affected); version 2.9.482 (unaffected); default status: unaffected\nAffected (CVE record): vendor: Grid Protection Alliance; product: openPDC (Docker image); version 0 less than 2.9.477 (affected); version 0 less than 2.9.482 (affected); default status: unaffected\nAffected (CVE record): vendor: Grid Protection Alliance; product: openHistorian; version 0 less than 2.8.580 (affected); version 0 less than 2.8.585 (affected); version 2.8.585 (unaffected); default status: unaffected\nSolution: Grid Protection Alliance has added additional validation into serialization logic in openPDC version 2.9.482 and later and openHistorian version 2.8.585 and later. Systems using Windows Authentication are additionally protected, as they require the attacker to already be authenticated to reach this function.\nWorkaround: Grid Protection Alliance does not recommend production use of published Docker images in any case. The fix for this vulnerability has not been published to the Docker image.\nCISA ICS advisory ICSA-26-281-02: Grid Protection Alliance openPDC and openHistorian\nAdvisory products: openPDC; openPDC (Docker image); openHistorian\nAdvisory description: A service console interface on openPDC and openHistorian deserializes a client-supplied data structure. On systems using Windows Authentication, an attacker must already be authenticated to reach this function; on systems without Windows Authentication, this is reachable by an unauthenticated network attacker. This allows an attacker to trigger deserialization of an arbitrary object graph, which could allow remote code execution under the privileges of the affected service account.\nAdvisory vendor fix: Grid Protection Alliance has added additional validation into serialization logic in openPDC version 2.9.482 and later and openHistorian version 2.8.585 and later. Systems using Windows Authentication are additionally protected, as they require the attacker to already be authenticated to reach this function.\nAdvisory no fix planned: Grid Protection Alliance does not recommend production use of published Docker images in any case. The fix for this vulnerability has not been published to the Docker image."
+ },
+ {
+  "id": "CVE-2026-32645",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-32645",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-281-01"
+  ],
+  "source": "CVE: CVE-2026-32645\nPublished: 2026-10-09\nTitle: Red Lion Controls N-Tron 700 Series Use of Hard-Coded Credentials\nDescription: Default factory credentials with administrative access are enabled and persist even after configuring other administrator accounts.\nAffected (CVE record): vendor: Red Lion Controls; product: 700 Series; version 0 less than Firmware Versions 3.11.0 (affected); version 0 less than Bootloader Versions 2.0.6.1 (affected); version 3.11.1 (unaffected); default status: unaffected\nSolution: Red Lion controls recommends the following upgrades for the N-Tron 700 Series: \n\n\n  *  Upgrade to firmware version 3.11.1 or greater\n  *  Configure or disable the SNMP communities\n  *  Disable access to the web GUI\n\n\n\n\n\nThe upgrade procedure document can be viewed  here https://www.hms-networks.com/ .\n\n\n\n\nThe advisory issued by HMS Networks regarding these vulnerabilities can be viewed  here https://www.hms-networks.com/cybersecurity .\nCISA ICS advisory ICSA-26-281-01: Red Lion Controls N-Tron 700 Series - Update A\nAdvisory products: 700 Series; 700 Series\nAdvisory description: Default factory credentials with administrative access are enabled and persist even after configuring other administrator accounts. \nAdvisory vendor fix: Red Lion controls recommends users upgrade the N-Tron 700 Series to version 3.11.1 or greater.Red Lion controls recommends users configure or disable the SNMP communities.Red Lion controls recommends users disable access to the web GUI.\nAdvisory mitigation: The upgrade procedure document can be found at https://www.hms-networks.com/.\nAdvisory mitigation: The advisory issued by HMS Networks regarding these vulnerabilities can be found at https://www.hms-networks.com/cybersecurity."
+ },
+ {
+  "id": "CVE-2026-92817",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-92817",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-286-01"
+  ],
+  "source": "CVE: CVE-2026-92817\nPublished: 2026-10-13\nTitle: Inductive Automation Ignition Software Incorrect Authorization\nDescription: The Ignition Perspective module does not properly validate session privileges when determining Designer-level access. An authenticated user with access to a Vision project could provide their valid Vision session identifier and gain Designer-level privileges. An attacker could exploit these elevated privileges to execute arbitrary code in the context of the Ignition Gateway process.\nAffected (CVE record): vendor: Inductive Automation; product: Ignition; version 8.1.0 up to and including 8.1.54 (affected); version 8.1.55 (unaffected); version 8.3.0 up to and including 8.3.8 (affected); version 8.3.9 (unaffected); default status: unaffected\nSolution: Inductive Automation released version 8.3.9 in August 2025 and version 8.1.55 in September 2026 to address this issue. Users are recommended to update to the newest version available.\n\n\n\n\n\nFor more information, see the publication at the Inductive Automation Trust Center:  https://security.inductiveautomation.com/?tcuUid=34477620-731d-4b70-b22b-9450f9a659a3\nCISA ICS advisory ICSA-26-286-01: Inductive Automation Ignition Software\nAdvisory products: Ignition; Ignition\nAdvisory description: The Ignition Perspective module does not properly validate session privileges when determining Designer-level access. An authenticated user with access to a Vision project could provide their valid Vision session identifier and gain Designer-level privileges. An attacker could exploit these elevated privileges to execute arbitrary code in the context of the Ignition Gateway process.\nAdvisory mitigation: Inductive Automation released version 8.3.9 in August 2025 and version 8.1.55 in September 2026 to address this issue. Users are recommended to update to the newest version available.\nAdvisory mitigation: For more information, see the publication at the Inductive Automation Trust Center."
+ },
+ {
+  "id": "CVE-2026-15688",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-15688",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-260-02"
+  ],
+  "source": "CVE: CVE-2026-15688\nPublished: 2026-09-17\nTitle: Password Authentication Bypass Vulnerability in GX Works3 and Motion Control Setting\nDescription: Incorrect Implementation of Authentication Algorithm Vulnerability in Mitsubishi Electric GX Works3 and Motion Control Setting allows a local attacker to successfully authenticate even with an invalid block password by executing the affected product and modifying part of the executable module in memory, and thereby may be able to view, tamper with, destroy, or delete control programs.\nAffected (CVE record): vendor: Mitsubishi Electric Corporation; product: GX Works3; version All versions (affected); default status: unaffected\nAffected (CVE record): vendor: Mitsubishi Electric Corporation; product: Motion Control Setting; version All versions (affected); default status: unaffected\nReferences tagged: https://www.mitsubishielectric.com/psirt/vulnerability/pdf/2026-007_en.pdf [vendor-advisory]\nCISA ICS advisory ICSA-26-260-02: Mitsubishi Electric GX Works3 and Motion Control Settings\nAdvisory products: Mitsubishi Electric GX Works3; Mitsubishi Electric Motion Control Settings (Software packaged with GX Works3)\nAdvisory description: Incorrect Implementation of Authentication Algorithm (CWE-303) vulnerability in the affected products allows a local attacker to successfully authenticate even with an invalid block password by executing the affected product and modify part of the executable module in memory, and thereby allows the attacker to view, tamper with, destroy, or delete control programs.\nAdvisory workaround: For customers using GX Works3, please download version 1.096A or later from the link https://www.mitsubishielectric.com/fa/download/software/detailsearch.page?mode=software&kisyu=/plceng&shiryoid=1000001411&lang=2&select=0&softid=1&infostatus=1_2_1&viewradio=0&viewstatus=&viewpos=, install it, and set the security version for projects to \"2\". Please refer to “15.9 Preventing Illegal Access to/Falsification of Data (Security Version)” in “GX Works3 Operating Manual” for details. For more information about the workaround, refer to the Mitsubishi Electric security advisory available at \"https://www.mitsubishielectric.com/psirt/vulnerability/pdf/2026-007_en.pdf\".\nAdvisory workaround: For customers using Motion Control Settings (Software packaged with GX Works3), Please download version 1.070Y or later from the link \"https://www.mitsubishielectric.com/fa/download/software/detailsearch.page?mode=software&kisyu=/ssc&shiryoid=1000000803&lang=2&select=0&softid=1&infostatus=1_8_1&viewradio=0&viewstatus=&viewpos=\", install it, and set the security version for projects to \"2\". Please refer to “12.5 Preventing Illegal Access to/Falsification of Data (Security Version)” in “Motion Control Setting Function Help” for details. For more information about the workaround, refer to the Mitsubishi Electric security advisory at \"https://www.mitsubishielectric.com/psirt/vulnerability/pdf/20\nAdvisory mitigation: For customers of the affected products, Mitsubishi Electric recommends using a computer with the affected product within a LAN and blocking remote logins from untrusted networks, hosts, and users, to minimize the risk of exploiting this vulnerability.\nAdvisory mitigation: For customers of the affected products, Mitsubishi Electric recommends using a firewall, virtual private network (VPN), etc., to prevent unauthorized access, and allowing remote login only to trusted users when connecting a computer with the affected product to the Internet, to minimize the risk of exploiting this vulnerability."
+ },
+ {
+  "id": "CVE-2026-73807",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-73807",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-258-03"
+  ],
+  "source": "CVE: CVE-2026-73807\nPublished: 2026-09-15\nTitle: mySCADA myPRO Manager Missing Authorization\nDescription: The mySCADA myPRO Manager command API does not properly enforce authentication for privileged functions. An unauthenticated attacker with network access to the affected API could exploit this vulnerability to access privileged management functions.\nAffected (CVE record): vendor: mySCADA Technologies; product: mySCADA myPRO; version 0 up to and including 2.1 (affected); version 2.2 (unaffected); default status: unaffected\nSolution: mySCADA Technologies has addressed this issue in Version 2.2 and recommends that users update to the latest version. Users are notified in mySCADA Pro Manager about the availability of a new version if the device is connected to the internet. Otherwise, users can download the mySCADA Pro Manager from the webpage.\n https://www.myscada.org/downloads/mySCADAPROManager/\nCISA ICS advisory ICSA-26-258-03: mySCADA myPRO Manager\nAdvisory products: mySCADA myPRO Manager\nAdvisory description: The mySCADA myPRO Manager command API does not properly enforce authentication for privileged functions. An unauthenticated attacker with network access to the affected API could exploit this vulnerability to access privileged management functions.\nAdvisory mitigation: mySCADA Technologies has addressed these issues in Version 2.2 and recommends that users update to the latest version. Users are notified in mySCADA Pro Manager about the availability of a new version if the device is connected to the internet. Otherwise, users can download the mySCADA Pro Manager from the webpage."
+ },
+ {
+  "id": "CVE-2026-27872",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-27872",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-01"
+  ],
+  "source": "CVE: CVE-2026-27872\nPublished: 2026-10-01\nTitle: EasyIO FG\nDescription: - Improper Privilege Management vulnerability in Johnson Controls Easy IO FG allows (Brute Force).\n\nThis issue affects Easy IO FG: before 2.0b52.\nAffected (CVE record): vendor: Johnson Controls; product: Easy IO FG; version 0 less than 2.0b52 (affected); default status: unaffected\nCISA ICS advisory ICSA-26-279-01: Johnson Controls EasyIO FG\nAdvisory products: EasyIO FG firmware\nAdvisory description: A vulnerability exists in EasyIO FG relating to an attacker gaining unauthorized access to the system through hard-coded credentials and improper privilege management, potentially resulting in full device compromise. Successful exploitation could result in technical or operational impact.\nAdvisory mitigation: Johnson Controls has determined that the EasyIO FG Series has reached End-of-Life (EOL) and End-of-Support (EOS) status. The product has not been manufactured or sold since prior to 2019, and the source code is no longer available. As a result, no firmware patch or code-level fix will be issued. Users are advised to migrate to supported current-generation products (e.g., EasyIO Neo R1 Series).\nAdvisory mitigation: Deploy devices only within isolated BAS/OT networks\nAdvisory mitigation: Ensure no direct Internet exposure\nAdvisory mitigation: Enforce strict VLAN segmentation from enterprise IT networks"
+ },
+ {
+  "id": "CVE-2026-84409",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-84409",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-01"
+  ],
+  "source": "CVE: CVE-2026-84409\nPublished: 2026-09-29\nTitle: Lantronix G520 Series Cellular Gateway Cross-site Scripting\nDescription: The device's update mechanism retrieves metadata for software updates over an unencrypted HTTP connection and stores portions of that metadata for later use. A management interface subsequently returns this stored value in a JSON response, and the web interface responsible for displaying update information inserts that value directly into the page as HTML. This behavior allows attacker‑controlled metadata to be interpreted as script content. In addition, the same authenticated origin provides an interface capable of executing system‑level commands with root privileges. An attacker able to influence update metadata could exploit these conditions to execute arbitrary code within the administrative context of the device.\nAffected (CVE record): vendor: Lantronix; product: G520 Series; version 2.6.0.4R6 stable (affected); default status: unaffected\nSolution: Lantronix has addressed the reported issues with release version 2.6.0.7R6 which is available on their website.\n https://ltrxdev.atlassian.net/wiki/spaces/LTRXTS/pages/1889828865/Latest+firmware+for+the+G520+Series+G526+G526RP+G527+G528 \n\n\n\n\n\n\n\nFor more information, see the Lantronix Vulnerability Library.\n https://www.lantronix.com/technical-support/security-updates/vulnerability-disclosure-policy/vulnerability-library/ \n\n\n\nFor more information or technical assistance, contact Lantronix support: Support@lantronix.com\n mailto:Support@lantronix.com\nCISA ICS advisory ICSA-26-272-01: Lantronix G520 Series Cellular Gateway\nAdvisory products: G520 Series\nAdvisory description: The device's update mechanism retrieves metadata for software updates over an unencrypted HTTP connection and stores portions of that metadata for later use. A management interface subsequently returns this stored value in a JSON response, and the web interface responsible for displaying update information inserts that value directly into the page as HTML. This behavior allows attacker‑controlled metadata to be interpreted as script content. In addition, the same authenticated origin provides an interface capable of executing system‑level commands with root privileges. An attacker able to influence update metadata could exploit these conditions to execute arbitrary code within the administrative context of the device.\nAdvisory mitigation: Lantronix has addressed the reported issues with release version 2.6.0.7R6 which is available on their website.\nAdvisory mitigation: For more information, see the Lantronix Vulnerability Library.\nAdvisory mitigation: For more information or technical assistance, contact Lantronix support: Support@lantronix.com"
+ },
+ {
+  "id": "CVE-2026-63350",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-63350",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-14"
+  ],
+  "source": "CVE: CVE-2026-63350\nPublished: 2026-10-13\nDescription: Affected devices do not properly restrict executable content contained in imported trace files.\r\n\r\nThis could allow an attacker to social engineer an authorized user who holds the function right “Read diagnostics” into importing a specially crafted trace file. Successful exploitation could allow attacker-controlled JavaScript to execute in the user’s browser session and perform PLC operations through the web server within the scope of the user’s authorization.\nAffected (CVE record): vendor: Siemens; product: SIMATIC Drive Controller CPU 1504D TF; version 0 less than * (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: SIMATIC Drive Controller CPU 1507D TF; version 0 less than * (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: SIMATIC ET 200SP CPU 1510SP F-1 PN; version 0 less than * (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: SIMATIC ET 200SP CPU 1510SP F-1 PN; version 0 less than * (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: SIMATIC ET 200SP CPU 1510SP-1 PN; version 0 less than * (affected); default status: unknown\nAffected (CVE record): vendor: Siemens; product: SIMATIC ET 200SP CPU 1510SP-1 PN; version 0 less than * (affected); default status: unknown\nCISA ICS advisory ICSA-26-295-14: Siemens SIMATIC S7 PLCs Web Server\nAdvisory products: SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0); SIMATIC Drive Controller CPU 1507D TF (6ES7615-7DF10-0AB0); SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SJ01-0AB0); SIMATIC ET 200SP CPU 1510SP F-1 PN (6ES7510-1SK03-0AB0); SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DJ01-0AB0); SIMATIC ET 200SP CPU 1510SP-1 PN (6ES7510-1DK03-0AB0); SIMATIC ET 200SP CPU 1512SP F-1 PN (6ES7512-1SK01-0AB0); SIMATIC ET 200SP CPU 1512SP F-1 PN (6ES7512-1SM03-0AB0); SIMATIC ET 200SP CPU 1512SP-1 PN (6ES7512-1DK01-0AB0); SIMATIC ET 200SP CPU 1512SP-1 PN (6ES7512-1DM03-0AB0)\nAdvisory description: Affected devices do not properly restrict executable content contained in imported trace files.\r\n\r\nThis could allow an attacker to social engineer an authorized user who holds the function right “Read diagnostics” into importing a specially crafted trace file. Successful exploitation could allow attacker-controlled JavaScript to execute in the user’s browser session and perform PLC operations through the web server within the scope of the user’s authorization.\nAdvisory mitigation: Disable the webserver if not required on the affected systems. Restrict the access to Port 80/tcp and 443/tcp to trusted IP address only\nAdvisory mitigation: Ensure only qualified personnel is authorized to access the web server\nAdvisory mitigation: Only upload trusted trace files\nAdvisory none available: Currently no fix is available"
+ },
+ {
+  "id": "CVE-2026-84411",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-84411",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-06"
+  ],
+  "source": "CVE: CVE-2026-84411\nPublished: 2026-10-02\nTitle: MikroTik RouterOS Integer Underflow\nDescription: The web management service in affected RouterOS versions contains an integer underflow in its HTTP request body handling that is reachable before authentication. This can be leveraged by an unauthenticated network attacker to achieve arbitrary code execution as root, or to cause a denial of service, using a single crafted request.\nAffected (CVE record): vendor: MikroTik; product: RouterOS; version 0 less than 7.24 (affected); version 7.24 (unaffected); default status: unaffected\nSolution: MikroTik recommends users update RouterOS to version 7.24 or later. The upgrade can be downloaded from the MikroTik website.\n https://mikrotik.com/download\nCISA ICS advisory ICSA-26-272-06: MikroTik RouterOS\nAdvisory products: RouterOS\nAdvisory description: The web management service in affected RouterOS versions contains an integer underflow in its HTTP request body handling that is reachable before authentication. This can be leveraged by an unauthenticated network attacker to achieve arbitrary code execution as root, or to cause a denial of service, using a single crafted request.\nAdvisory vendor fix: MikroTik recommends users update RouterOS to version 7.24 or later. The upgrade can be downloaded from the MikroTik website."
+ },
+ {
+  "id": "CVE-2026-62927",
+  "group": "OT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-62927",
+   "https://www.cisa.gov/news-events/ics-advisories/icsa-26-288-01"
+  ],
+  "source": "CVE: CVE-2026-62927\nPublished: 2026-08-04\nDescription: In Eclipse Milo versions 1.0.0 through 1.1.4, the Call service dispatches the original mixed batch to address-space handlers after calculating authorization, allowing an anonymous or otherwise low-privileged client to execute a denied method by batching it with an allowed method.\nAffected (CVE record): vendor: Eclipse Foundation; product: Eclipse Milo; version 1.0.0 less than 1.1.5 (affected); default status: unaffected\nCISA ICS advisory ICSA-26-288-01: Eclipse Foundation Eclipse Milo\nAdvisory products: Eclipse Milo; Eclipse Milo\nAdvisory description: In Eclipse Milo versions 1.0.0 through 1.1.4, the Call service dispatches the original mixed batch to address-space handlers after calculating authorization, allowing an anonymous or otherwise low-privileged client to execute a denied method by batching it with an allowed method.\nAdvisory vendor fix: The Eclipse Foundation recommends users upgrade to Eclipse Milo 1.1.5 https://github.com/eclipse-milo/milo/releases/tag/v1.1.5.\nAdvisory mitigation: For users on Milo 0.6.x, there are no 0.6.x releases with the fixes, which requires users to migrate to Milo 1.1.5 or later."
+ },
+ {
+  "id": "CVE-2026-81963",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-81963"
+  ],
+  "source": "CVE: CVE-2026-81963\nPublished: 2026-09-08\nTitle: Windows Update Stack Elevation of Privilege Vulnerability\nDescription: Improper link resolution before file access ('link following') in Windows Update Stack allows an authorized attacker to elevate privileges locally.\nAffected (CVE record): vendor: Microsoft; product: Windows 11 version 23H2; platforms: ARM64-based Systems; version 10.0.22631.0 less than 10.0.22631.7582 (affected)\nAffected (CVE record): vendor: Microsoft; product: Windows 11 Version 23H2; platforms: x64-based Systems; version 10.0.22631.0 less than 10.0.22631.7582 (affected)\nAffected (CVE record): vendor: Microsoft; product: Windows 11 Version 24H2; platforms: ARM64-based Systems, x64-based Systems; version 10.0.26100.0 less than 10.0.26100.9445 (affected)\nAffected (CVE record): vendor: Microsoft; product: Windows 11 Version 25H2; platforms: ARM64-based Systems, x64-based Systems; version 10.0.26200.0 less than 10.0.26200.9445 (affected)\nAffected (CVE record): vendor: Microsoft; product: Windows 11 version 26H1; platforms: ARM64-based Systems, x64-based Systems; version 10.0.28000.0 less than 10.0.28000.2954 (affected)\nAffected (CVE record): vendor: Microsoft; product: Windows Server 2025; platforms: x64-based Systems; version 10.0.26100.0 less than 10.0.26100.33438 (affected)\nReferences tagged: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-81963 [vendor-advisory, patch]"
+ },
+ {
+  "id": "CVE-2026-98959",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-98959"
+  ],
+  "source": "CVE: CVE-2026-98959\nPublished: 2026-10-23\nTitle: btrfs: fix xattr replace when multiple xattrs are packed in the same item\nDescription: In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix xattr replace when multiple xattrs are packed in the same item\n\nIf we have a btrfs_dir_item item that packs multiple xattrs and then we\nreplace the value of one of them (with the setxattr(2) family of syscalls)\nwith another value of a different size, we end up not having a fully\ninitialized btrfs_dir_item, resulting in a corruption that the tree\nchecker will detect at extent buffer writeback time.\n\nThis is because in btrfs_setxattr() when we find a btrfs_dir_item with\nmultiple xattrs (due to the crc32c hash of their name being the same)\nwe delete one of the xattr items (btrfs_dir_item) and then insert a new\none, but the deletion and insertion results in shifting existing data in\nthe leaf and therefore when the new value of a xattr has a different size,\nthe new btrfs_dir_item is placed in a leaf section that was not\ninitialized and we only copy the value's data and set the value's length\nin the new btrfs_dir_item, without setting the name, the name's length,\nthe key (which must be all zeroes for xattrs), flags (BTRFS_FT_XATTR) and\ntransaction ID.\n\nThe following script reproduces the issue:\n\n  $ cat test.sh\n  #!/bin/bash\n\n  DEV=/dev/sdi\n  MNT=/mnt/sdi\n\n  mkfs.btrfs -f $DEV\n  mount $DEV $MNT\n\n  touch $MNT/testfile\n\n  # Add two xattrs that, on btrfs, have the same hash (crc32c) for their\n  # name and therefore are packed into the same btrfs_dir_item.\n  setfattr -n user.foobar -v 123 $MNT/testfile\n  setfattr -n user.WvG1c1Td -v qwerty $MNT/testfile\n\n  # Verify the xattrs are present.\n  echo \"xattrs before:\"\n  getfattr --absolute-names --dump $MNT/testfile\n\n  # Now replace the value of the foobar xattr with a significantly larger\n  # value.\n  setfattr -n user.foobar -v abcdefghijklmnopqrstuvwxyz $MNT/testfile\n\n  # Check the xattrs have the expected values.\n  echo \"xattrs after:\"\n  getfattr --absolute-names --dump $MNT/testfile\n\n  umount $MNT\n\nRunning it:\n\n  $ ./test.sh\n  (...)\n  xattrs before:\n  # file: /mnt/sdi/testfile\n  user.WvG1c1Td=\"qwerty\"\n  user.foobar=\"123\"\n\n  xattrs after:\n  # file: /mnt/sdi/testfile\n  user.WvG1c1Td=\"qwerty\"\n\nSo the \"user.foobar\" xattr is missing and there was a transaction abort\nwhen unmounting the fs with the following traces in dmesg:\n\n  $ dmesg\n  [869800.159271] BTRFS warning (device sdi): access to eb bytenr 30474240 len 16384 out of range start 16015 len 25964\n  [869800.159293] ------------[ cut here ]------------\n  [869800.159296] WARNING: fs/btrfs/ex\nAffected (CVE record): vendor: Linux; product: Linux; version 5f5bc6b1e2d5a6f827bc860ef2dc5b6f365d1339 less than 7a53bb4668b319fc6c8a3ce2c21635125c7d2712 (affected); version 5f5bc6b1e2d5a6f827bc860ef2dc5b6f365d1339 less than 5877d7138cc4359d26fd7b010eedfd1b3162348f (affected); version 5f5bc6b1e2d5a6f827bc860ef2dc5b6f365d1339 less than a97114b9b00ed3d05156f3b2ddbf797296260389 (affected); version 5f5bc6b1e2d5a6f827bc860ef2dc5b6f365d1339 less than c1803697a60f22743aa28ad522f805e92d45e3f0 (affected); version 5f5bc6b1e2d5a6f827bc860ef2dc5b6f365d1339 less than 858bee1c77857aabcc2327cd32dd8266332de332 (affected); version 43f2e3615d181a7028ab797114c5960977669b2a (affected); version a873146ce4fb025c0b5c1322af5a6bad042f5363 (affected); version 02590fd855d1690568b2fa439c942e933221b57a (affected); default status: unaffected\nAffected (CVE record): vendor: Linux; product: Linux; version 3.19 (affected); version 0 less than 3.19 (unaffected); version 6.6.160 up to and including 6.6.* (unaffected); version 6.12.113 up to and including 6.12.* (unaffected); version 6.18.57 up to and including 6.18.* (unaffected); version 7.2.11 up to and including 7.2.* (unaffected); version 7.3 up to and including * (unaffected); default status: affected"
+ },
+ {
+  "id": "CVE-2026-76460",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-76460"
+  ],
+  "source": "CVE: CVE-2026-76460\nPublished: 2026-09-16\nTitle: Cisco Identity Services Engine Authentication Bypass Vulnerability\nDescription: A vulnerability in an API of Cisco Identity Services Engine (ISE) could allow an unauthenticated, remote attacker to bypass authentication.\r\n\r\nThis vulnerability is due to insufficient authentication control on an API endpoint. An attacker could exploit this vulnerability by sending a crafted request to an affected API endpoint. A successful exploit could allow the attacker to gain unauthorized access to the affected device by bypassing the web-based management interface.\nAffected (CVE record): vendor: Cisco; product: Cisco Identity Services Engine Software; version 3.1.0 p8 (affected); version 3.1.0 p9 (affected); version 3.3 Patch 2 (affected); version 3.3 Patch 1 (affected); version 3.3 Patch 3 (affected); version 3.4.0 (affected); version 3.2.0 p7 (affected); version 3.3 Patch 4 (affected); default status: unknown\nAffected (CVE record): vendor: Cisco; product: Cisco ISE Passive Identity Connector; version 3.4.0 (affected); version 3.5.0 (affected); default status: unknown"
+ },
+ {
+  "id": "CVE-2026-104286",
+  "group": "IT",
+  "has_cpe": true,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-104286"
+  ],
+  "source": "CVE: CVE-2026-104286\nPublished: 2026-10-01\nDescription: An improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiMail 8.0.0 through 8.0.1, FortiMail 7.6.0 through 7.6.6, FortiMail 7.4.0 through 7.4.8, FortiMail 7.2.0 through 7.2.9, FortiMail 7.0 all versions may allow an unauthenticated attacker to write arbitrary files on the underlying system via crafted HTTP or HTTPS requests.\nAffected (CVE record): vendor: Fortinet; product: FortiMail; version 8.0.0 up to and including 8.0.1 (affected); version 7.6.0 up to and including 7.6.6 (affected); version 7.4.0 up to and including 7.4.8 (affected); version 7.2.0 up to and including 7.2.9 (affected); version 7.0.0 up to and including 7.0.9 (affected); default status: unaffected\nSolution: Upgrade to FortiMail version 8.0.2 or above\nUpgrade to FortiMail version 7.6.7 or above\nUpgrade to FortiMail version 7.4.9 or above\nUpgrade to upcoming  FortiMail version 7.2.10 or above"
+ },
+ {
+  "id": "CVE-2026-123890",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-123890"
+  ],
+  "source": "CVE: CVE-2026-123890\nPublished: 2026-11-19\nTitle: vCenter authentication-bypass vulnerability\nDescription: VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.\nAffected versions: 9.1.x (fixed in 9.1.1.0200); 9.0.x (fixed in 9.0.2.0200); 8.0 (fixed in 8.0 U3m); 5.x (fixed in 5.2.5).\nTelco Cloud Platform 3.0, 4.x, 5.0.x, 5.1.x, 5.2 and Telco Cloud Infrastructure 3.0 are also affected (see KB463116).\nAffected (CVE record): vendor: VMware; product: VMware vCenter; version 9.1.x less than 9.1.1.0200 (affected); version 9.0.x less than 9.0.2.0200 (affected); version 8.0 less than 8.0 U3m (affected); version 5.x less than 5.2.5 (affected); default status: unaffected\nAffected (CVE record): vendor: VMware; product: Telco Cloud Platform; version 3.0 (affected); version 4.x (affected); version 5.0.x (affected); version 5.1.x (affected); version 5.2 (affected); default status: unaffected\nAffected (CVE record): vendor: VMware; product: Telco Cloud Infrastructure; version 3.0 (affected); default status: unaffected"
+ },
+ {
+  "id": "CVE-2026-125350",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-125350"
+  ],
+  "source": "CVE: CVE-2026-125350\nPublished: 2026-11-10\nDescription: Use after free in XML in Google Chrome prior to 157.0.8103.50 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)\nAffected (CVE record): vendor: Google; product: Chrome; version 157.0.8103.50 less than 157.0.8103.50 (affected)"
+ },
+ {
+  "id": "CVE-2026-86950",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-86950"
+  ],
+  "source": "CVE: CVE-2026-86950\nPublished: 2026-09-28\nDescription: An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 18.7.11 and iPadOS 18.7.11, iOS 26.7.1 and iPadOS 26.7.1, macOS Sequoia 15.8.1, macOS Tahoe 26.7.1. Processing a maliciously crafted file may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.\nAffected (CVE record): vendor: Apple; product: iOS and iPadOS; version 0 less than 18.7.11 (affected); version 0 less than 26.7.1 (affected)\nAffected (CVE record): vendor: Apple; product: macOS; version 0 less than 15.8.1 (affected); version 0 less than 26.7.1 (affected)"
+ },
+ {
+  "id": "CVE-2026-85706",
+  "group": "IT",
+  "has_cpe": true,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-85706"
+  ],
+  "source": "CVE: CVE-2026-85706\nPublished: 2026-09-12\nTitle: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in GitLab\nDescription: GitLab has remediated an issue in GitLab CE/EE affecting all versions from 18.7 before 18.11.12, 19.0 before 19.0.9, 19.1 before 19.1.8, 19.2 before 19.2.6, and 19.3 before 19.3.2 that, under certain conditions, an unauthenticated user could have read arbitrary files from the GitLab server due to improper path confinement and missing authentication enforcement in the repository commits API.\nAffected (CVE record): vendor: GitLab; product: GitLab; version 18.7 less than 18.11.12 (affected); version 19.0 less than 19.0.9 (affected); version 19.1 less than 19.1.8 (affected); version 19.2 less than 19.2.6 (affected); version 19.3 less than 19.3.2 (affected); default status: unaffected\nSolution: Upgrade to versions 18.11.12, 19.0.9, 19.1.8, 19.2.6, 19.3.2 or above."
+ },
+ {
+  "id": "CVE-2026-120189",
+  "group": "IT",
+  "has_cpe": true,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-120189"
+  ],
+  "source": "CVE: CVE-2026-120189\nPublished: 2026-11-01\nTitle: D-Link DIR-505 TFTP Upload Filename tftpd mp_upload_file stack-based overflow\nDescription: A vulnerability was identified in D-Link DIR-505 1.10B02. Affected is the function save_upload_file/mp_upload_file of the file /usr/bin/tftpd of the component TFTP Upload Filename Handler. The manipulation leads to stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.\nAffected (CVE record): vendor: D-Link; product: DIR-505; version 1.10B02 (affected)"
+ },
+ {
+  "id": "CVE-2026-104935",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-104935"
+  ],
+  "source": "CVE: CVE-2026-104935\nPublished: 2026-10-13\nDescription: Authentication bypass by spoofing in ICS before version 25.1.3.0 allows a remote unauthenticated attacker to execute arbitrary commands. This does not impact ICS version 22.7R2.14 or prior.\nAffected (CVE record): vendor: Ivanti; product: Connect Secure; version 25.1.3.0 (unaffected); version 25.1.3.1 (unaffected); version 22.8R2.5 (unaffected); version 22.7R2.14 (unaffected); default status: affected"
+ },
+ {
+  "id": "CVE-2026-88771",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-88771"
+  ],
+  "source": "CVE: CVE-2026-88771\nPublished: 2026-09-27\nTitle: A remote code execution vulnerability exists due to improper input validation, which can allow an unauthenticated attacker to execute arbitrary commands\nDescription: Improper input validation vulnerability in Citrix NetScaler ADC and Citrix NetScaler Gateway.\n\nThis issue affects ADC: before 14.1-73.37, before 13.1-64.23, before 14.1-73.37 FIPS, and before 13.1.37.279 FIPS and NDcPP; Gateway: before 14.1-73.37 and before 13.1-64.23 leading to an unauthenticated attacker to execute arbitrary commands.\nAffected (CVE record): vendor: Citrix NetScaler; product: ADC; version 0 less than 14.1-73.37 (affected); version 0 less than 13.1-64.23 (affected); version 0 less than 14.1-73.37 FIPS (affected); version 0 less than 13.1.37.279 FIPS and NDcPP (affected); default status: unaffected\nAffected (CVE record): vendor: Citrix NetScaler; product: Gateway; version 0 less than 14.1-73.37 (affected); version 0 less than 13.1-64.23 (affected); default status: unaffected"
+ },
+ {
+  "id": "CVE-2026-112917",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-112917"
+  ],
+  "source": "CVE: CVE-2026-112917\nPublished: 2026-11-03\nTitle: Docker Desktop WSL2 AF_VSOCK isolation bypass via 32-bit socketcall\nDescription: In Docker Desktop for Windows with the WSL2 backend, an unprivileged Linux container can use 32-bit socketcall to bypass the default seccomp restriction on AF_VSOCK. This can expose host-facing services and Windows files accessible to the logged-in user. The issue affects x86-64 WSL2; LinuxKit-based backends are unaffected. The issue is fully fixed only with Docker Desktop 4.98.0 or later and WSL 3.0.3 or later. Docker Desktop 4.98.0 or later running on an older WSL remains affected.\nAffected (CVE record): vendor: Docker; product: Docker Desktop; platforms: Windows; version 4.98.0 less than * (unaffected); default status: affected\nSolution: Upgrade to Docker Desktop 4.98.0 or later and WSL 3.0.3 or later. Both are required.\nReferences tagged: https://docs.docker.com/desktop/release-notes/#4980 [release-notes] ; https://github.com/microsoft/WSL/releases/tag/3.0.3 [release-notes] ; https://github.com/microsoft/WSL2-Linux-Kernel/releases/tag/linux-msft-wsl-6.18.54.1 [release-notes]"
+ },
+ {
+  "id": "CVE-2026-120017",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-120017"
+  ],
+  "source": "CVE: CVE-2026-120017\nPublished: 2026-11-10\nTitle: Missing Authentication in SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider)\nDescription: SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.\nAffected (CVE record): vendor: SAP_SE; product: SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider); version SAP_BASIS 702 (affected); version SAP_BASIS 731 (affected); version SAP_BASIS 740 (affected); version SAP_BASIS 750 (affected); version SAP_BASIS 751 (affected); version SAP_BASIS 752 (affected); version SAP_BASIS 753 (affected); version SAP_BASIS 754 (affected); default status: unaffected"
+ },
+ {
+  "id": "CVE-2026-103409",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-103409"
+  ],
+  "source": "CVE: CVE-2026-103409\nPublished: 2026-10-28\nTitle: Session Smart Router: An attacker obtains administrative privileges when an unauthenticated internal endpoint is accessed\nDescription: A Missing authentication for critical function vulnerability in Juniper Networks Session Smart Router allows an unauthenticated network-based attacker to obtain administrative privileges by passing crafted URL parameters to an insecure endpoint running as root.\n\nNote that this vulnerability can only be exploited prior to the device being onboarded to Mist/Conductor. The issue can no longer be exploited once a device is onboarded to Mist/Conductor.\nAffected (CVE record): vendor: Juniper Networks; product: Session Smart Router; version 0 less than 7.0.5 (affected); version 7.1.0 less than 7.1.7 (affected); version 7.2.0 less than 7.2.3 (affected); default status: unaffected\nSolution: The following software releases of Session Smart Router have been updated to resolve these specific issues:\n  *  7.0.5 \n\nand all subsequent releases;\n  *  7.1.7 \n\nand all subsequent releases;\n  *  7.2.3 and all subsequent releases.\nWorkaround: There are no known workarounds for this issue.\nReferences tagged: https://supportportal.juniper.net/JSA112183 [vendor-advisory]"
+ },
+ {
+  "id": "CVE-2026-83548",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-83548"
+  ],
+  "source": "CVE: CVE-2026-83548\nPublished: 2026-09-01\nDescription: A Pre-authentication SSRF vulnerability exists in the SMA1000 Appliance Work Place interface due to an unintended alternate access path. A remote unauthenticated attacker could potentially exploit this vulnerability to gain unauthorized access to sensitive functionality and perform unauthorized operations.\nAffected (CVE record): vendor: SonicWall; product: SMA1000; platforms: Linux; version 12.4.3-03453 (platform-hotfix) and older versions (affected); version 12.5.0-02835 (platform-hotfix) and older versions (affected); default status: unknown\nReferences tagged: https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0016 [vendor-advisory]"
+ },
+ {
+  "id": "CVE-2026-108142",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-108142"
+  ],
+  "source": "CVE: CVE-2026-108142\nPublished: 2026-10-27\nDescription: A vulnerability allowing an unauthenticated attacker to bypass authorization on the CDP Coordinator Service.\nAffected (CVE record): vendor: Veeam; product: Backup and Replication; version 13.0 less than 13.0.3 (affected); version 13.1 less than 13.1.2 (affected); default status: unaffected"
+ },
+ {
+  "id": "CVE-2026-117691",
+  "group": "IT",
+  "has_cpe": true,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-117691"
+  ],
+  "source": "CVE: CVE-2026-117691\nPublished: 2026-11-05\nTitle: Keycloak-services: keycloak-services: saml redirect binding signature bypass via percent-encoded parameter names\nDescription: A flaw was found in the SAML HTTP-Redirect binding implementation of Keycloak. The issue occurs because the server processes percent-encoded parameter names (like %53AMLResponse) while the signature verification logic only checks literal parameter names. An attacker can use this discrepancy to provide a crafted, unsigned SAML message that the server processes instead of a legitimately signed one, leading to full account takeover of federated users.\nAffected (CVE record): vendor: Red Hat; product: Red Hat build of Keycloak 26.4; version 26.4.18-1 less than * (unaffected); default status: affected\nAffected (CVE record): vendor: Red Hat; product: Red Hat build of Keycloak 26.4; version 26.4-30 less than * (unaffected); default status: affected\nAffected (CVE record): vendor: Red Hat; product: Red Hat build of Keycloak 26.4; version 26.4-31 less than * (unaffected); default status: affected\nAffected (CVE record): vendor: Red Hat; product: Red Hat build of Keycloak 26.4.18; default status: unaffected\nAffected (CVE record): vendor: Red Hat; product: Red Hat build of Keycloak 26.4.18; default status: unaffected\nAffected (CVE record): vendor: Red Hat; product: Red Hat build of Keycloak 26.6; version 26.6.9-1 less than * (unaffected); default status: affected\nWorkaround: Mitigation for this issue is either not available or the currently available options do not meet the Red Hat Product Security criteria comprising ease of use and deployment, applicability to widespread installation base, or stability.\n\n--- CME Mitigation Guidance (2026-11-06) ---\nDisclaimer: The following mitigation solutions are provided as a courtesy, pending the application of an official patch. This content was generated utilizing AI tools in conjunction with data from https://cmetaxonomy.org. Customers are advised to independently evaluate and test these temporary mitigations within their\nReferences tagged: https://access.redhat.com/errata/RHSA-2026:96037 [vendor-advisory] ; https://access.redhat.com/errata/RHSA-2026:96038 [vendor-advisory] ; https://access.redhat.com/errata/RHSA-2026:96039 [vendor-advisory] ; https://access.redhat.com/errata/RHSA-2026:96040 [vendor-advisory]"
+ },
+ {
+  "id": "CVE-2026-95691",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-95691"
+  ],
+  "source": "CVE: CVE-2026-95691\nPublished: 2026-11-10\nTitle: Retransmitted QUIC CRYPTO Frames Can Cause DoS or One-byte Disclosure\nDescription: Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage\nwhile the TLS record layer retains a direct pointer into that storage causing\nuse after free.\n\nImpact summary: A malicious QUIC server can cause a heap-use-after-free read\nin the OpenSSL QUIC client. The server can also identify one allocator-adjacent\nbyte through the client's protected Handshake response.\n\nCWE: CWE-416: Use After Free\n\nDescription: During CRYPTO stream processing, a pointer into the first frame's\nmemory on the stream is lent to the TLS handshake processing. The memory\nmust remain stable until it is processed and released. However the processing\nof retransmitted CRYPTO frames could release the memory if the retransmitted\nframe fully overlapped the existing frame. This then causes use-after-free read\nwhen the TLS handshake processing continues.\n\nThe use-after-free read can lead to a Denial-of-Service of the client\napplication or a minor leak of information about the heap memory contents\nthat might be overwritten with other data, subsequently allocated by\nthe application, to the peer.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside of\nthe OpenSSL FIPS module boundary.\nAffected (CVE record): vendor: OpenSSL; product: OpenSSL; version 4.1.0 less than 4.1.1 (affected); version 4.0.0 less than 4.0.4 (affected); version 3.5.0 less than 3.5.10 (affected); default status: unaffected\nReferences tagged: https://openssl-library.org/news/secadv/20261110.txt [vendor-advisory] ; https://github.com/openssl/openssl/commit/dd90ceb99a3c2ddba336bb4a00be9ebabd84c2a1 [patch] ; https://github.com/openssl/openssl/commit/ec9d4de9d03989b29db5a3d7efdb4c285deaf386 [patch] ; https://github.com/openssl/openssl/commit/f6244675833e097c2429a40d1b206d95385bd42f [patch]"
+ },
+ {
+  "id": "CVE-2026-119977",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-119977"
+  ],
+  "source": "CVE: CVE-2026-119977\nPublished: 2026-10-31\nTitle: WordPress Core 4.7.0 - 7.1.3 - Unauthenticated Upgrade-Window Staged-Installer Remote Code Execution\nDescription: WordPress Core is vulnerable to Remote Code Execution in versions 4.7 through 7.1.3. This is due to predictable, web-accessible staging paths used during full-package core upgrades. This makes it possible for unauthenticated attackers to execute code on the server during the upgrade window.\nAffected (CVE record): vendor: WordPress Foundation; product: WordPress; version 4.7.0 up to and including 4.7.38 (affected); version 4.8.0 up to and including 4.8.33 (affected); version 4.9.0 up to and including 4.9.34 (affected); version 5.0.0 up to and including 5.0.30 (affected); version 5.1.0 up to and including 5.1.27 (affected); version 5.2.0 up to and including 5.2.29 (affected); version 5.3.0 up to and including 5.3.26 (affected); version 5.4.0 up to and including 5.4.24 (affected); default status: unaffected"
+ },
+ {
+  "id": "CVE-2026-118149",
+  "group": "IT",
+  "has_cpe": false,
+  "links": [
+   "https://www.cve.org/CVERecord?id=CVE-2026-118149"
+  ],
+  "source": "CVE: CVE-2026-118149\nPublished: 2026-11-10\nTitle: Microsoft Exchange Server Remote Code Execution Vulnerability\nDescription: Improper control of generation of code ('code injection') in Microsoft Exchange Server allows an authorized attacker to execute code over a network.\nAffected (CVE record): vendor: Microsoft; product: Microsoft Exchange Server Subscription Edition RTM; platforms: x64-based Systems; version 15.02.0.0 less than 15.02.2562.057 (affected)\nReferences tagged: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118149 [vendor-advisory, patch]"
+ }
+]
