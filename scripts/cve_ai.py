@@ -414,8 +414,12 @@ def candidates(ics_by, days):
     """newest first: CVEs in the radar window (deltaLog), ICS advisory CVEs, recent KEV entries"""
     dates = {}
     try:
-        for e in json.loads(get(DELTA)):
-            for c in (e.get('new') or []) + (e.get('updated') or []):
+        log_ = json.loads(get(DELTA))
+        new = {c['cveId'] for e in log_ for c in (e.get('new') or [])}
+        for e in log_:
+            # updated records count only for CVEs published in the window (e.g. a score added after publication);
+            # old CVEs whose record was merely edited are skipped unless they are in KEV or an ICS advisory (added below)
+            for c in (e.get('new') or []) + [u for u in (e.get('updated') or []) if u['cveId'] in new]:
                 dates[c['cveId']] = max(dates.get(c['cveId'], ''), (c.get('dateUpdated') or e.get('fetchTime') or '')[:10])
     except Exception as ex:
         log('deltaLog unavailable:', ex)
