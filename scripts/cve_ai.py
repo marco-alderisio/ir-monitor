@@ -25,6 +25,7 @@ SCHEMA_VERSION = 3
 # ---------------------------------------------------------------- models (benchmark chooses per task)
 MODELS = {
     'qwen': {'name': 'Qwen3-4B-Instruct-2507 (Q4_K_M)', 'repo': 'unsloth/Qwen3-4B-Instruct-2507-GGUF', 'pattern': 'Q4_K_M', 'dir_env': 'IR_LLM_TR', 'dir': 'llm-tr'},
+    'qwen8': {'name': 'Qwen3-8B (Q4_K_M)', 'repo': 'unsloth/Qwen3-8B-GGUF', 'pattern': 'Q4_K_M', 'dir_env': 'CVE_LLM_8B', 'dir': 'llm-8b', 'no_think': True},
     'phi':  {'name': 'Phi-4-mini-instruct (Q4_K_M)', 'repo': 'bartowski/microsoft_Phi-4-mini-instruct-GGUF', 'pattern': 'Q4_K_M', 'dir_env': 'IR_LLM', 'dir': 'llm'},
 }
 
@@ -284,14 +285,14 @@ def range_text(o):
 class Engine:
     def __init__(self, key, threads=None):
         from llama_cpp import Llama
-        m = MODELS[key]; self.key, self.name = key, m['name']
+        m = MODELS[key]; self.key, self.name, self.no_think = key, m['name'], m.get('no_think', False)
         path = model_path(key)
         if not path: raise RuntimeError(f'model {key} not available')
         self.llm = Llama(model_path=path, n_ctx=4096, n_threads=threads or os.cpu_count(), n_batch=512, seed=0, verbose=False)
 
     def ask(self, text):
         r = self.llm.create_chat_completion(
-            messages=[{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': 'SOURCE TEXT:\n' + text}],
+            messages=[{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': 'SOURCE TEXT:\n' + text + ('\n/no_think' if self.no_think else '')}],
             temperature=0, top_k=1, max_tokens=520, response_format={'type': 'json_object', 'schema': SCHEMA})
         return json.loads(r['choices'][0]['message']['content'])
 
