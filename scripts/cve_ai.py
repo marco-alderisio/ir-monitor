@@ -153,17 +153,20 @@ def cve_url(cid):
 
 # ---------------------------------------------------------------- source text
 def _versions(a):
-    out = []
-    for v in (a.get('versions') or [])[:8]:
+    """affected ranges in plain words; unaffected entries are stated as fixed versions so they are not read as affected"""
+    aff, fixed = [], []
+    for v in (a.get('versions') or [])[:10]:
         if v.get('versionType') == 'git' or re.fullmatch(r'[0-9a-f]{12,40}', str(v.get('version', ''))): continue
-        st = v.get('status', '')
-        lt, le = v.get('lessThan'), v.get('lessThanOrEqual')
-        s = f"version {v.get('version')}"
-        if lt: s += f" less than {lt}"
-        if le: s += f" up to and including {le}"
-        out.append(f"{s} ({st})")
-    if a.get('defaultStatus'): out.append(f"default status: {a['defaultStatus']}")
-    return '; '.join(out)
+        ver, lt, le = str(v.get('version', '')), v.get('lessThan'), v.get('lessThanOrEqual')
+        if v.get('status') == 'affected':
+            s = f"affected: version {ver}" if ver not in ('0', '*', '') else 'affected:'
+            if lt: s += f" less than {lt}"
+            if le: s += f" up to and including {le}"
+            aff.append(s)
+        elif v.get('status') == 'unaffected' and ver not in ('0', '*', ''):
+            fixed.append(f"not affected (fixed) from version {ver}" + (f" within {le}" if le and '*' in str(le) else ''))
+    if a.get('defaultStatus'): aff.append(f"default status: {a['defaultStatus']}")
+    return '; '.join(aff + fixed[:6])
 
 
 def source_from_cve(rec, csaf_items=()):
@@ -463,7 +466,7 @@ def in_scope(cid, rec, ics_by, kev):
 def run_cycle():
     cache = os.environ.get('CVE_AI_CACHE', 'cache-cve-ai'); outdir = os.environ.get('CVE_AI_OUT', 'out-cve-ai')
     budget = float(os.environ.get('CVE_AI_BUDGET', '780')); days = int(os.environ.get('CVE_AI_DAYS', '120'))
-    keys = {t: os.environ.get(f'CVE_AI_MODEL_{t.upper()}', 'qwen8') for t in ('classify', 'extract')}
+    keys = {t: os.environ.get(f'CVE_AI_MODEL_{t.upper()}', 'qwen') for t in ('classify', 'extract')}
     keys['summary'] = os.environ.get('CVE_AI_MODEL_SUMMARY', keys['extract'])
     langs = [l for l in os.environ.get('CVE_AI_LANGS', 'fr,it,es').split(',') if l in TR_SYSTEM]
     tr_key = os.environ.get('CVE_AI_MODEL_TRANSLATE', 'qwen')
@@ -480,6 +483,7 @@ def run_cycle():
             if pubd.get('v') == SCHEMA_VERSION:
                 for c, v in pubd.get('items', {}).items():
                     if c not in store['items'] or v.get('at', '') > store['items'][c].get('at', ''): store['items'][c] = v
+                    store.setdefault('d', {}).setdefault(c, v.get('at', '')[:10])
         except Exception as ex:
             log('published data not read:', ex)
     ics_by = csaf_index(cache)
@@ -559,7 +563,7 @@ def run_cycle():
     keep = set(dates) | set(list(store['items'])[-30000:])
     store['items'] = {c: v for c, v in store['items'].items() if c in keep}
     store['h'] = {c: v for c, v in store['h'].items() if c in store['items']}
-    store['d'] = {c: v for c, v in store['d'].items() if c in store['items']}
+    store['d'] = {c: store['d'].get(c) or v.get('at', '')[:10] for c, v in store['items'].items()}
     store['skip'] = {c: v for c, v in store['skip'].items() if c in dates}
     store['csaf'] = csaf_stamp()
     if shard:
