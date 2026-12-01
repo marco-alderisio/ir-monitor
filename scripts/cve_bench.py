@@ -28,7 +28,7 @@ def score(rec, g):
         if g[k] is not None: out[k] = rec[k] in g[k]
     if g['ast'] is not None: out['ast'] = score_types(rec['ast'], g['ast'])
     if g['plt'] is not None: out['plt'] = score_types(rec['plt'], g['plt'])
-    if g['aff'] is not None: out['aff'] = score_versions(rec['aff'], g['aff'])
+    if g['aff'] is not None: out['aff'] = score_versions([' '.join(o.values()) for o in rec['aff']], g['aff'])
     if g['fix'] is not None: out['fix'] = score_versions(rec['fix'], g['fix'])
     return out
 

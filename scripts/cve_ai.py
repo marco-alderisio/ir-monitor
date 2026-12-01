@@ -20,7 +20,7 @@ RAW = "https://raw.githubusercontent.com"
 DELTA = f"{RAW}/CVEProject/cvelistV5/main/cves/deltaLog.json"
 KEV = f"{RAW}/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
 CSAF_BASE = f"{RAW}/cisagov/CSAF/develop/csaf_files/OT/white/"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 # ---------------------------------------------------------------- models (benchmark chooses per task)
 MODELS = {
@@ -30,41 +30,54 @@ MODELS = {
 
 # ---------------------------------------------------------------- taxonomy (same ids as the page)
 IT_PLATFORMS = {
-    'windows': 'Windows', 'macos': 'macOS', 'linux': 'Linux', 'esxi': 'ESXi (VMware hypervisor)',
-    'net': 'Network Devices (routers, switches, firewalls, VPN appliances)', 'containers': 'Containers (Docker, Kubernetes)',
-    'iaas': 'IaaS (cloud infrastructure)', 'saas': 'SaaS (cloud applications)', 'office': 'Office Suite',
-    'idp': 'Identity Provider (Entra ID, Okta, AD FS)', 'android': 'Android', 'ios': 'iOS / iPadOS',
+    'windows': 'Windows', 'macos': 'macOS', 'linux': 'Linux', 'esxi': 'ESXi (VMware hypervisor, vCenter)',
+    'net': 'Network Devices (routers, switches, firewalls, VPN and security appliances)', 'containers': 'Containers (Docker, Kubernetes)',
+    'iaas': 'IaaS (cloud infrastructure)', 'saas': 'SaaS (cloud applications)', 'office': 'Office Suite (Microsoft 365, Office, Exchange, SharePoint)',
+    'idp': 'Identity Provider (Entra ID, Okta, AD FS, Keycloak)', 'android': 'Android', 'ios': 'iOS / iPadOS',
 }
-ICS_ASSETS = {
-    'A0003': 'Programmable Logic Controller (PLC)', 'A0017': 'Distributed Control System (DCS) controller',
-    'A0018': 'Programmable Automation Controller (PAC)', 'A0010': 'Safety Controller (SIS)',
-    'A0002': 'Human-Machine Interface (HMI, operator panel)', 'A0001': 'Workstation (engineering workstation / engineering or configuration software)',
-    'A0006': 'Data Historian', 'A0007': 'Control Server (SCADA server, MES, building management server)',
-    'A0008': 'Application Server (license, update, reporting, asset-management servers in OT)',
-    'A0009': 'Data Gateway (OPC server, protocol converter, serial device server, industrial edge)',
-    'A0011': 'VPN Server (industrial remote access gateway)', 'A0012': 'Jump Host (remote access / bastion)',
-    'A0013': 'Field I/O (I/O modules, drives, sensors, transmitters, servo/motion)', 'A0004': 'Remote Terminal Unit (RTU)',
-    'A0005': 'Intelligent Electronic Device (IED, protection relay)', 'A0014': 'Router (industrial router, cellular gateway)',
-    'A0015': 'Switch (industrial Ethernet switch)', 'A0016': 'Firewall (industrial firewall)',
+# The model answers with names (it cannot know ATT&CK codes); the script maps them to ATT&CK for ICS asset IDs.
+ICS_ASSET_NAMES = {
+    'PLC': ('A0003', 'programmable logic controller, CPU module, soft-PLC runtime'),
+    'DCS controller': ('A0017', 'distributed control system controller'),
+    'PAC': ('A0018', 'programmable automation controller'),
+    'Safety controller': ('A0010', 'safety instrumented system, F-CPU'),
+    'HMI': ('A0002', 'operator panel, visualization runtime, operator station'),
+    'Engineering workstation': ('A0001', 'engineering / programming / configuration software for automation devices'),
+    'Historian': ('A0006', 'process data historian'),
+    'Control server': ('A0007', 'SCADA server, MES, building management server, device management server'),
+    'Application server': ('A0008', 'licence, update, reporting or asset-management server in OT'),
+    'Data gateway': ('A0009', 'OPC / OPC UA server or SDK, protocol converter, serial device server, IIoT edge gateway'),
+    'VPN server': ('A0011', 'industrial remote-access gateway'),
+    'Jump host': ('A0012', 'remote access host / bastion'),
+    'Field I/O': ('A0013', 'I/O modules, drives, sensors, transmitters, motion'),
+    'RTU': ('A0004', 'remote terminal unit'),
+    'IED': ('A0005', 'intelligent electronic device, protection relay, bay controller'),
+    'Router': ('A0014', 'industrial router, cellular router or gateway'),
+    'Switch': ('A0015', 'industrial Ethernet switch'),
+    'Firewall': ('A0016', 'industrial firewall'),
 }
+ICS_ASSETS = {v[0]: k for k, v in ICS_ASSET_NAMES.items()}
 TRI = ['yes', 'no', 'unknown']
+STR = {'type': 'string'}
 SCHEMA = {
     'type': 'object',
     'properties': {
         'environment': {'type': 'string', 'enum': ['IT', 'OT', 'both']},
-        'it_platforms': {'type': 'array', 'items': {'type': 'string', 'enum': list(IT_PLATFORMS)}, 'maxItems': 4},
-        'ics_assets': {'type': 'array', 'items': {'type': 'string', 'enum': list(ICS_ASSETS)}, 'maxItems': 4},
-        'affected_products': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 5},
-        'affected_versions': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 5},
-        'fixed_versions': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 5},
+        'it_platforms': {'type': 'array', 'items': {'type': 'string', 'enum': list(IT_PLATFORMS)}, 'maxItems': 2},
+        'ics_asset_types': {'type': 'array', 'items': {'type': 'string', 'enum': list(ICS_ASSET_NAMES)}, 'maxItems': 2},
+        'affected_products': {'type': 'array', 'items': STR, 'maxItems': 5},
+        'affected_ranges': {'type': 'array', 'maxItems': 5, 'items': {'type': 'object', 'properties': {
+            'from_version': STR, 'fixed_in_or_below': STR, 'up_to_and_including': STR},
+            'required': ['from_version', 'fixed_in_or_below', 'up_to_and_including']}},
+        'fixed_versions': {'type': 'array', 'items': STR, 'maxItems': 5},
         'patch_available': {'type': 'string', 'enum': TRI},
-        'workaround_available': {'type': 'string', 'enum': TRI},
-        'workaround_quote': {'type': 'string'},
+        'workaround': {'type': 'string', 'enum': ['described', 'source_says_none', 'not_mentioned']},
+        'workaround_quote': STR,
         'attack_vector': {'type': 'string', 'enum': ['network', 'adjacent', 'local', 'physical', 'unknown']},
         'authentication_required': {'type': 'string', 'enum': TRI},
     },
-    'required': ['environment', 'it_platforms', 'ics_assets', 'affected_products', 'affected_versions', 'fixed_versions',
-                 'patch_available', 'workaround_available', 'workaround_quote', 'attack_vector', 'authentication_required'],
+    'required': ['environment', 'it_platforms', 'ics_asset_types', 'affected_products', 'affected_ranges', 'fixed_versions',
+                 'patch_available', 'workaround', 'workaround_quote', 'attack_vector', 'authentication_required'],
 }
 
 SYSTEM = f"""You extract facts about one software vulnerability for a corporate vulnerability-management tool.
@@ -75,31 +88,40 @@ Answer with one JSON object that follows the schema.
 environment — what the affected technology is:
 - "OT": monitors or controls a physical process, machine or facility: PLC, DCS, safety, HMI, SCADA, historian,
   engineering/configuration software for automation, industrial networking and industrial remote access,
-  building and facility automation, drives, field devices, industrial IoT gateways.
+  building and facility automation, drives, field devices, industrial IoT gateways, OPC UA servers and SDKs.
 - "IT": information processing for the business: enterprise and end-user software, browsers, databases,
-  middleware, DevOps and cloud services, web applications and plugins, mobile apps, consumer devices and printers.
+  middleware, DevOps and cloud services, web applications and plugins, mobile apps, CAD/PLM/simulation and
+  low-code tools, consumer devices, home routers and printers.
 - "both": general-purpose technology deployed by design in plant networks as well as corporate ones: operating
-  systems and core components (Windows, Linux, OpenSSL), virtualization, network and security appliances
-  (routers, switches, firewalls, VPN) that are not industrial-specific, remote-access / IT-management / security
-  agents, backup and storage, hardware, firmware and drivers. Also "both" for an IT component that the source
-  says is embedded in an industrial product.
-Judge by the PRODUCT, not by the vendor: an industrial vendor's office software is IT; an IT vendor's
-industrial gateway is OT.
+  systems and core components (Windows, Linux, OpenSSL), virtualization, enterprise network and security
+  appliances (routers, switches, firewalls, VPN gateways) that are not industrial-specific, remote-access /
+  IT-management / security agents, backup and storage, hardware, firmware and drivers. Also "both" for an IT
+  component (library, web server, OS) that the source says is embedded in an industrial product.
+Judge by the PRODUCT, not by the vendor. Examples (not from this text): Siemens Teamcenter PLM -> IT;
+Rockwell FactoryTalk View -> OT; Hirschmann industrial switch -> OT; Cisco IOS XE router -> both;
+Palo Alto GlobalProtect VPN -> both; Netgear home router -> IT; Microsoft SharePoint -> IT; Windows Server -> both;
+zlib used in a Schneider controller -> both.
 
-it_platforms — MITRE ATT&CK Enterprise platforms the product runs on or is (only when environment is IT or both):
+it_platforms — at most 2 MITRE ATT&CK Enterprise platforms that the product IS or runs on, only if the text or the
+product family makes it clear; empty list when environment is OT or when unclear:
 {json.dumps(IT_PLATFORMS)}
-ics_assets — MITRE ATT&CK for ICS asset types the product is (only when environment is OT or both):
-{json.dumps(ICS_ASSETS)}
-Give the most specific types first; empty list when none applies.
+ics_asset_types — at most 2 MITRE ATT&CK for ICS asset types that the product IS (most specific first); empty list
+when environment is IT:
+{json.dumps({k: v[1] for k, v in ICS_ASSET_NAMES.items()})}
 
-affected_products — product names exactly as written in the source text.
-affected_versions — affected version strings copied exactly as written (e.g. "V3.0.1", "before 2.4.1", "< 10.8.1.1").
-fixed_versions — versions that fix the issue, copied exactly as written; empty when none is stated.
+affected_products — product names copied exactly as written in the source text.
+affected_ranges — one entry per affected range. Copy ONLY the version numbers, exactly as written (e.g. "4.2.4",
+  "V3.0.1", "7.0.x", "1.10B02"); never add words or symbols like "before", "<", "or later". Use "" for an empty bound:
+  from_version = first affected version (omit "0"); fixed_in_or_below = the version the range stops before
+  ("less than X", "before X", "prior to X"); up_to_and_including = last affected version ("through X", "X and prior",
+  "up to and including X"). For a single affected version put it in up_to_and_including. If the text says
+  "All versions", put "All versions" in up_to_and_including.
+fixed_versions — version numbers that fix the issue, copied exactly (numbers only, no words); empty if none is stated.
 patch_available — "yes" if the source says a fix, update, patch or fixed version exists; "no" if it says no fix is
   available or planned; otherwise "unknown".
-workaround_available / workaround_quote — "yes" plus ONE sentence copied word for word from the source text that
-  describes a workaround or mitigation other than updating; "no" if the source says none exists; otherwise
-  "unknown" and an empty quote.
+workaround — "described" if the source describes a workaround or mitigation other than updating, and copy ONE
+  sentence or bullet of it word for word into workaround_quote; "source_says_none" only if the source explicitly
+  says no workaround or mitigation exists; otherwise "not_mentioned" with an empty quote. Silence is "not_mentioned".
 attack_vector — how the attacker reaches the product, from the text: "network" (remote, over the network or
   internet), "adjacent" (same local network segment, Bluetooth, Wi-Fi), "local" (local access, logged-in user,
   opening a file), "physical" (physical access), else "unknown".
@@ -198,26 +220,55 @@ def verbatim(items, text, maxlen=100):
     return kept, dropped
 
 
+def quote_ok(q, text):
+    """a workaround quote is kept if each of its fragments (sentences / bullets) appears word for word in the source"""
+    t = norm(text); frags = [f.strip(' .;:*-') for f in re.split(r'(?<=[.;])\s+|\s+\*\s+', norm(q))]
+    frags = [f for f in frags if f]
+    return bool(frags) and all(f in t for f in frags) and len(norm(q)) <= 320
+
+
 def check(raw, text):
-    """apply the guardrails to one model answer -> (clean record, drop counts)"""
+    """apply the guardrails to one model answer -> (clean record, drop counts, extracted counts)"""
     out, drops, tried = {}, {}, {}
     out['env'] = raw.get('environment') if raw.get('environment') in ('IT', 'OT', 'both') else None
-    out['plt'] = [p for p in raw.get('it_platforms', []) if p in IT_PLATFORMS][:4] if out['env'] in ('IT', 'both') else []
-    out['ast'] = [a for a in raw.get('ics_assets', []) if a in ICS_ASSETS][:4] if out['env'] in ('OT', 'both') else []
-    for k, f in (('affected_products', 'prod'), ('affected_versions', 'aff'), ('fixed_versions', 'fix')):
-        kept, dropped = verbatim(raw.get(k, []), text, 100 if f == 'prod' else 80)
-        out[f] = kept; tried[f] = len(kept) + len(dropped); drops[f] = len(dropped)
+    out['plt'] = [p for p in raw.get('it_platforms', []) if p in IT_PLATFORMS][:2] if out['env'] in ('IT', 'both') else []
+    out['ast'] = [ICS_ASSET_NAMES[a][0] for a in raw.get('ics_asset_types', []) if a in ICS_ASSET_NAMES][:2] if out['env'] in ('OT', 'both') else []
+    kept, dropped = verbatim(raw.get('affected_products', []), text, 100)
+    out['prod'] = kept; tried['prod'] = len(kept) + len(dropped); drops['prod'] = len(dropped)
+    t = norm(text); rng, n_try, n_drop = [], 0, 0
+    for r in raw.get('affected_ranges', [])[:5]:
+        o = {}
+        for k, short in (('from_version', 'f'), ('fixed_in_or_below', 'b'), ('up_to_and_including', 't')):
+            v = norm(r.get(k, '')).strip(' .;,')
+            if not v or v == '0': continue
+            n_try += 1
+            if len(v) <= 60 and v in t: o[short] = v
+            else: n_drop += 1
+        if o.get('b') or o.get('t'):
+            if o not in rng: rng.append(o)
+    out['aff'] = rng; tried['aff'] = n_try; drops['aff'] = n_drop
+    kept, dropped = verbatim(raw.get('fixed_versions', []), text, 60)
+    out['fix'] = kept; tried['fix'] = len(kept) + len(dropped); drops['fix'] = len(dropped)
     out['pat'] = raw.get('patch_available') if raw.get('patch_available') in TRI else 'unknown'
-    wq = norm(raw.get('workaround_quote', ''))
-    tried['wtx'] = 1 if wq else 0; drops['wtx'] = 0
-    if wq and (len(wq) > 320 or wq.strip(' .') not in norm(text)):
-        drops['wtx'] = 1; wq = ''
-    out['wrk'] = raw.get('workaround_available') if raw.get('workaround_available') in TRI else 'unknown'
-    if out['wrk'] == 'yes' and not wq: out['wrk'] = 'unknown'      # a workaround claim must be backed by a verbatim quote
-    out['wtx'] = wq if out['wrk'] == 'yes' else ''
+    w = raw.get('workaround'); wq = norm(raw.get('workaround_quote', ''))
+    tried['wtx'] = 1 if (w == 'described' and wq) else 0; drops['wtx'] = 0
+    if w == 'described':
+        if wq and quote_ok(wq, text): out['wrk'], out['wtx'] = 'yes', wq
+        else: out['wrk'], out['wtx'] = 'unknown', ''; drops['wtx'] = 1 if wq else 0     # a claim needs a verbatim quote
+    else:
+        out['wrk'], out['wtx'] = ('no' if w == 'source_says_none' else 'unknown'), ''
     out['av'] = raw.get('attack_vector') if raw.get('attack_vector') in ('network', 'adjacent', 'local', 'physical', 'unknown') else 'unknown'
     out['auth'] = raw.get('authentication_required') if raw.get('authentication_required') in TRI else 'unknown'
     return out, drops, tried
+
+
+def range_text(o):
+    """display form of a checked range: the numbers are verbatim, the operators are added here"""
+    if o.get('t') == 'All versions': return 'All versions'
+    p = [o['f']] if o.get('f') else []
+    if o.get('b'): p.append(f"< {o['b']}")
+    if o.get('t'): p.append(f"≤ {o['t']}" if o.get('f') or o.get('b') else o['t'])
+    return ' → '.join(p) if o.get('f') and len(p) > 1 else ' '.join(p)
 
 
 # ---------------------------------------------------------------- model
