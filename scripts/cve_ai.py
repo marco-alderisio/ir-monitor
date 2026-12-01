@@ -54,12 +54,12 @@ SCHEMA = {
         'environment': {'type': 'string', 'enum': ['IT', 'OT', 'both']},
         'it_platforms': {'type': 'array', 'items': {'type': 'string', 'enum': list(IT_PLATFORMS)}, 'maxItems': 4},
         'ics_assets': {'type': 'array', 'items': {'type': 'string', 'enum': list(ICS_ASSETS)}, 'maxItems': 4},
-        'affected_products': {'type': 'array', 'items': {'type': 'string', 'maxLength': 80}, 'maxItems': 6},
-        'affected_versions': {'type': 'array', 'items': {'type': 'string', 'maxLength': 60}, 'maxItems': 6},
-        'fixed_versions': {'type': 'array', 'items': {'type': 'string', 'maxLength': 60}, 'maxItems': 6},
+        'affected_products': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 5},
+        'affected_versions': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 5},
+        'fixed_versions': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 5},
         'patch_available': {'type': 'string', 'enum': TRI},
         'workaround_available': {'type': 'string', 'enum': TRI},
-        'workaround_quote': {'type': 'string', 'maxLength': 240},
+        'workaround_quote': {'type': 'string'},
         'attack_vector': {'type': 'string', 'enum': ['network', 'adjacent', 'local', 'physical', 'unknown']},
         'authentication_required': {'type': 'string', 'enum': TRI},
     },
@@ -132,6 +132,7 @@ def cve_url(cid):
 def _versions(a):
     out = []
     for v in (a.get('versions') or [])[:8]:
+        if v.get('versionType') == 'git' or re.fullmatch(r'[0-9a-f]{12,40}', str(v.get('version', ''))): continue
         st = v.get('status', '')
         lt, le = v.get('lessThan'), v.get('lessThanOrEqual')
         s = f"version {v.get('version')}"
@@ -150,7 +151,7 @@ def source_from_cve(rec, csaf_items=()):
     if cna.get('title'): L.append(f"Title: {cna['title']}")
     for d in cna.get('descriptions', []):
         if d.get('lang', '').startswith('en'): L.append(f"Description: {d.get('value', '').strip()[:2500]}"); break
-    for a in (cna.get('affected') or [])[:6]:
+    for a in (cna.get('affected') or [])[:5]:
         line = f"Affected (CVE record): vendor: {a.get('vendor', '')}; product: {a.get('product', '')}"
         if a.get('platforms'): line += f"; platforms: {', '.join(map(str, a['platforms'][:6]))}"
         vs = _versions(a)
@@ -174,7 +175,8 @@ def source_from_cve(rec, csaf_items=()):
         L.append(f"CISA ICS advisory {a['id']}: {a['title']}")
         if a.get('products'): L.append(f"Advisory products: {'; '.join(a['products'][:10])}")
         v = a['vuln']
-        if v.get('sum'): L.append(f"Advisory description: {v['sum'][:1200]}")
+        cve_desc = norm(next((d.get('value', '') for d in cna.get('descriptions', []) if d.get('lang', '').startswith('en')), ''))
+        if v.get('sum') and norm(v['sum'])[:200] not in cve_desc: L.append(f"Advisory description: {v['sum'][:1200]}")
         for r in v.get('rem', [])[:4]:
             L.append(f"Advisory {r['cat'].replace('_', ' ')}: {r['txt'][:700]}")
         if a.get('url'): links.append(a['url'])
@@ -186,12 +188,12 @@ _ws = re.compile(r'\s+')
 def norm(s): return _ws.sub(' ', s or '').strip()
 
 
-def verbatim(items, text):
+def verbatim(items, text, maxlen=100):
     """keep only strings that appear in the source text word for word (whitespace-normalised, case-sensitive)"""
     t = norm(text); kept, dropped = [], []
     for s in items:
         s2 = norm(s).strip(' .;,')
-        if s2 and s2 in t and s2 not in kept: kept.append(s2)
+        if s2 and len(s2) <= maxlen and s2 in t and s2 not in kept: kept.append(s2)
         elif s2: dropped.append(s2)
     return kept, dropped
 
@@ -203,12 +205,12 @@ def check(raw, text):
     out['plt'] = [p for p in raw.get('it_platforms', []) if p in IT_PLATFORMS][:4] if out['env'] in ('IT', 'both') else []
     out['ast'] = [a for a in raw.get('ics_assets', []) if a in ICS_ASSETS][:4] if out['env'] in ('OT', 'both') else []
     for k, f in (('affected_products', 'prod'), ('affected_versions', 'aff'), ('fixed_versions', 'fix')):
-        kept, dropped = verbatim(raw.get(k, []), text)
+        kept, dropped = verbatim(raw.get(k, []), text, 100 if f == 'prod' else 80)
         out[f] = kept; tried[f] = len(kept) + len(dropped); drops[f] = len(dropped)
     out['pat'] = raw.get('patch_available') if raw.get('patch_available') in TRI else 'unknown'
     wq = norm(raw.get('workaround_quote', ''))
     tried['wtx'] = 1 if wq else 0; drops['wtx'] = 0
-    if wq and wq.strip(' .') not in norm(text):
+    if wq and (len(wq) > 320 or wq.strip(' .') not in norm(text)):
         drops['wtx'] = 1; wq = ''
     out['wrk'] = raw.get('workaround_available') if raw.get('workaround_available') in TRI else 'unknown'
     if out['wrk'] == 'yes' and not wq: out['wrk'] = 'unknown'      # a workaround claim must be backed by a verbatim quote
@@ -427,15 +429,16 @@ def pending():
         print(json.dumps({'run': True, 'why': 'no published enrichment yet'})); return 0
     d, last = done.get('d', {}), done.get('generated', '')
     new_cve, new_kev = 0, 0
-    try:
-        for e in json.loads(get(DELTA)):
+    try:                                                   # only CVEs that arrived since the last run: the backlog is
+        for e in json.loads(get(DELTA)):                   # worked through by the runs that new items start, not a trigger
+            if (e.get('fetchTime') or '') <= last: continue
             for c in (e.get('new') or []):
                 if c['cveId'] not in d: new_cve += 1
     except Exception:
         pass
     cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).strftime('%Y-%m-%d')
     try:
-        new_kev = sum(1 for k in json.loads(get(KEV)).get('vulnerabilities', []) if k.get('dateAdded', '') >= cut and k['cveID'] not in d)
+        new_kev = sum(1 for k in json.loads(get(KEV)).get('vulnerabilities', []) if k.get('dateAdded', '') >= max(cut, last[:10]) and k['cveID'] not in d)
     except Exception:
         pass
     new_ics = csaf_stamp() > done.get('csaf', '')
