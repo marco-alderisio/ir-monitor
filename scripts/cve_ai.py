@@ -20,7 +20,7 @@ RAW = "https://raw.githubusercontent.com"
 DELTA = f"{RAW}/CVEProject/cvelistV5/main/cves/deltaLog.json"
 KEV = f"{RAW}/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
 CSAF_BASE = f"{RAW}/cisagov/CSAF/develop/csaf_files/OT/white/"
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # ---------------------------------------------------------------- models (benchmark chooses per task)
 MODELS = {
@@ -220,6 +220,13 @@ def verbatim(items, text, maxlen=100):
     return kept, dropped
 
 
+_HEX = re.compile(r'[0-9a-f]{12,40}')
+_WORDS = re.compile(r'\b(less than|before|prior|through|and later|or later|up to|including|version)\b', re.I)
+def version_like(v):
+    """a version token: has a digit, no comparison words, not a commit hash ("All versions" is allowed separately)"""
+    return bool(re.search(r'\d', v)) and not _WORDS.search(v) and not _HEX.fullmatch(v) and v != '*'
+
+
 def quote_ok(q, text):
     """a workaround quote is kept if each of its fragments (sentences / bullets) appears word for word in the source"""
     t = norm(text); frags = [f.strip(' .;:*-') for f in re.split(r'(?<=[.;])\s+|\s+\*\s+', norm(q))]
@@ -240,14 +247,17 @@ def check(raw, text):
         o = {}
         for k, short in (('from_version', 'f'), ('fixed_in_or_below', 'b'), ('up_to_and_including', 't')):
             v = norm(r.get(k, '')).strip(' .;,')
-            if not v or v == '0': continue
+            if not v or v in ('0', '*'): continue
             n_try += 1
-            if len(v) <= 60 and v in t: o[short] = v
+            if len(v) <= 60 and v in t and (version_like(v) or (short == 't' and v == 'All versions')): o[short] = v
             else: n_drop += 1
+        if o.get('b') and o.get('t') == o.get('b'): o.pop('t')            # same number given as both bounds: keep "below"
+        if o.get('f') and o.get('t') == o.get('f') and not o.get('b'): o.pop('f')   # "from X up to X" = the single version X
         if o.get('b') or o.get('t'):
             if o not in rng: rng.append(o)
     out['aff'] = rng; tried['aff'] = n_try; drops['aff'] = n_drop
     kept, dropped = verbatim(raw.get('fixed_versions', []), text, 60)
+    bad = [v for v in kept if not version_like(v)]; kept = [v for v in kept if version_like(v)]; dropped += bad
     out['fix'] = kept; tried['fix'] = len(kept) + len(dropped); drops['fix'] = len(dropped)
     out['pat'] = raw.get('patch_available') if raw.get('patch_available') in TRI else 'unknown'
     w = raw.get('workaround'); wq = norm(raw.get('workaround_quote', ''))
@@ -265,10 +275,9 @@ def check(raw, text):
 def range_text(o):
     """display form of a checked range: the numbers are verbatim, the operators are added here"""
     if o.get('t') == 'All versions': return 'All versions'
-    p = [o['f']] if o.get('f') else []
-    if o.get('b'): p.append(f"< {o['b']}")
-    if o.get('t'): p.append(f"≤ {o['t']}" if o.get('f') or o.get('b') else o['t'])
-    return ' → '.join(p) if o.get('f') and len(p) > 1 else ' '.join(p)
+    hi = f"< {o['b']}" if o.get('b') else (f"≤ {o['t']}" if o.get('f') else o.get('t', ''))
+    if o.get('b') and o.get('t'): hi += f" (≤ {o['t']})"
+    return f"{o['f']} → {hi}" if o.get('f') else hi
 
 
 # ---------------------------------------------------------------- model
