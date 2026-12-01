@@ -1,0 +1,2969 @@
+{
+ "models": {
+  "qwen8": {
+   "name": "Qwen3-8B (Q4_K_M)",
+   "accuracy": {
+    "env": 0.85,
+    "pat": 0.95,
+    "wrk": 0.769,
+    "av": 0.921,
+    "auth": 0.895,
+    "ast": 0.333,
+    "aff": 0.941,
+    "fix": 0.943,
+    "plt": 0.5
+   },
+   "n": {
+    "env": 40,
+    "pat": 40,
+    "wrk": 39,
+    "av": 38,
+    "auth": 38,
+    "ast": 18,
+    "aff": 34,
+    "fix": 35,
+    "plt": 18
+   },
+   "dropped": {
+    "prod": 1,
+    "aff": 27,
+    "fix": 2,
+    "wtx": 2
+   },
+   "extracted": {
+    "prod": 64,
+    "aff": 217,
+    "fix": 66,
+    "wtx": 3
+   },
+   "invalid_json": 2,
+   "sec_per_cve": 79.5,
+   "total_sec": 3320
+  }
+ },
+ "per_cve": {
+  "CVE-2026-126088": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "HMI"
+     ],
+     "affected_products": [
+      "Autonomy Logic OpenPLC Runtime"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "4.2.4",
+       "up_to_and_including": "4.2.4"
+      }
+     ],
+     "fixed_versions": [
+      "4.3.0"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0002"
+     ],
+     "prod": [
+      "Autonomy Logic OpenPLC Runtime"
+     ],
+     "aff": [
+      {
+       "b": "4.2.4"
+      }
+     ],
+     "fix": [
+      "4.3.0"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-59082": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "HMI"
+     ],
+     "affected_products": [
+      "SIMATIC WinCC V7.5",
+      "SIMATIC WinCC V8.0",
+      "SIMATIC WinCC V8.1"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "",
+       "up_to_and_including": "All versions"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "no",
+     "workaround": "source_says_none",
+     "workaround_quote": "",
+     "attack_vector": "local",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0002"
+     ],
+     "prod": [
+      "SIMATIC WinCC V7.5",
+      "SIMATIC WinCC V8.0",
+      "SIMATIC WinCC V8.1"
+     ],
+     "aff": [
+      {
+       "t": "All versions"
+      }
+     ],
+     "fix": [],
+     "pat": "no",
+     "wrk": "no",
+     "wtx": "",
+     "av": "local",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "ast": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-64629": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows",
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Parasolid V38.0",
+      "Parasolid V38.1",
+      "Simcenter Femap"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "V38.0.235",
+       "up_to_and_including": "V38.0.234"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "V38.1.230",
+       "up_to_and_including": "V38.1.229"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "V2606.0002",
+       "up_to_and_including": "V2606.0001"
+      }
+     ],
+     "fixed_versions": [
+      "V38.0.235",
+      "V38.1.230",
+      "V2606.0002"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows",
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "Parasolid V38.0",
+      "Parasolid V38.1",
+      "Simcenter Femap"
+     ],
+     "aff": [
+      {
+       "b": "V38.0.235"
+      },
+      {
+       "b": "V38.1.230"
+      },
+      {
+       "b": "V2606.0002"
+      }
+     ],
+     "fix": [
+      "V38.0.235",
+      "V38.1.230",
+      "V2606.0002"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": false,
+     "auth": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-112136": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Mendix Studio Pro 11",
+      "Mendix Studio Pro 11.12"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "V11.15.0",
+       "fixed_in_or_below": "V11.16.0",
+       "up_to_and_including": "V11.15.9"
+      },
+      {
+       "from_version": "V11.12.6",
+       "fixed_in_or_below": "V11.12.7",
+       "up_to_and_including": "V11.12.6"
+      }
+     ],
+     "fixed_versions": [
+      "V11.12.7",
+      "V11.16.0"
+     ],
+     "patch_available": "yes",
+     "workaround": "source_says_none",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "Mendix Studio Pro 11",
+      "Mendix Studio Pro 11.12"
+     ],
+     "aff": [
+      {
+       "f": "V11.15.0",
+       "b": "V11.16.0"
+      },
+      {
+       "f": "V11.12.6",
+       "b": "V11.12.7",
+       "t": "V11.12.6"
+      }
+     ],
+     "fix": [
+      "V11.12.7",
+      "V11.16.0"
+     ],
+     "pat": "yes",
+     "wrk": "no",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-63017": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "PowerSYSTEM Center 2020",
+      "PowerSYSTEM Center 2024",
+      "PowerSYSTEM Center 2026"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "5.29.x",
+       "up_to_and_including": "5.29.x"
+      },
+      {
+       "from_version": "6.0.x",
+       "fixed_in_or_below": "6.2.x",
+       "up_to_and_including": "6.2.x"
+      },
+      {
+       "from_version": "7.0.x",
+       "fixed_in_or_below": "7.1.x",
+       "up_to_and_including": "7.1.x"
+      }
+     ],
+     "fixed_versions": [
+      "30",
+      "1.1",
+      "1.1"
+     ],
+     "patch_available": "yes",
+     "workaround": "described",
+     "workaround_quote": "monitor user activity records to ensure users are following acceptable usage policies of the application. Subnet Solutions also recommends disabling PowerSYSTEM Center Client Access Server users' ability to access the browser's F12 Developer Tools.",
+     "attack_vector": "network",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "PowerSYSTEM Center 2020",
+      "PowerSYSTEM Center 2024",
+      "PowerSYSTEM Center 2026"
+     ],
+     "aff": [
+      {
+       "b": "5.29.x"
+      },
+      {
+       "f": "6.0.x",
+       "b": "6.2.x"
+      },
+      {
+       "f": "7.0.x",
+       "b": "7.1.x"
+      }
+     ],
+     "fix": [
+      "30",
+      "1.1"
+     ],
+     "pat": "yes",
+     "wrk": "yes",
+     "wtx": "monitor user activity records to ensure users are following acceptable usage policies of the application. Subnet Solutions also recommends disabling PowerSYSTEM Center Client Access Server users' ability to access the browser's F12 Developer Tools.",
+     "av": "network",
+     "auth": "yes"
+    },
+    "score": {
+     "env": false,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": false
+    }
+   }
+  },
+  "CVE-2026-10756": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "Control server"
+     ],
+     "affected_products": [
+      "TRO600 Series Firmware"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "9.0.0.0",
+       "fixed_in_or_below": "9.2.1.6",
+       "up_to_and_including": "9.2.1.6"
+      }
+     ],
+     "fixed_versions": [
+      "9.2.2.1"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0007"
+     ],
+     "prod": [
+      "TRO600 Series Firmware"
+     ],
+     "aff": [
+      {
+       "f": "9.0.0.0",
+       "b": "9.2.1.6"
+      }
+     ],
+     "fix": [
+      "9.2.2.1"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "yes"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-8065": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "RTU"
+     ],
+     "affected_products": [
+      "RTU500 series CMU firmware"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "9.0",
+       "fixed_in_or_below": "12.0",
+       "up_to_and_including": "11.9"
+      }
+     ],
+     "fixed_versions": [
+      "12.7.8",
+      "13.9.1"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0004"
+     ],
+     "prod": [
+      "RTU500 series CMU firmware"
+     ],
+     "aff": [
+      {
+       "f": "9.0",
+       "b": "12.0"
+      }
+     ],
+     "fix": [
+      "12.7.8",
+      "13.9.1"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2024-8176": {
+   "qwen8": {
+    "raw": {
+     "environment": "both",
+     "it_platforms": [
+      "linux"
+     ],
+     "ics_asset_types": [
+      "Data gateway"
+     ],
+     "affected_products": [
+      "Red Hat Enterprise Linux 10",
+      "Red Hat Enterprise Linux 8",
+      "Red Hat Enterprise Linux 8.2 Advanced Update Support",
+      "Hitachi Energy RTU500 Product (Update A)",
+      "Hitachi Energy REB500 Product (Update A)"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.7.0",
+       "up_to_and_including": "2.6.9"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.2.5-17.el8_10",
+       "up_to_and_including": "2.2.5-11.el8_10"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.2.10-1.el8_2",
+       "up_to_and_including": "2.2.10-5.el8_2.2"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.2.5-17.el8_10",
+       "up_to_and_including": "2.2.5-11.el8_10"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.2.10-1.el8_2",
+       "up_to_and_including": "2.2.10-5.el8_2.2"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "unknown",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "both",
+     "plt": [
+      "linux"
+     ],
+     "ast": [
+      "A0009"
+     ],
+     "prod": [
+      "Red Hat Enterprise Linux 10",
+      "Red Hat Enterprise Linux 8",
+      "Red Hat Enterprise Linux 8.2 Advanced Update Support",
+      "Hitachi Energy RTU500 Product (Update A)"
+     ],
+     "aff": [
+      {
+       "b": "2.7.0"
+      },
+      {
+       "b": "2.2.5-17.el8_10"
+      },
+      {
+       "b": "2.2.10-1.el8_2"
+      }
+     ],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": false,
+     "ast": false
+    }
+   }
+  },
+  "CVE-2026-15952": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "IED"
+     ],
+     "affected_products": [
+      "Protection and control IED manager (PCM600)"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.14",
+       "up_to_and_including": "2.14"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "unknown",
+     "workaround": "described",
+     "workaround_quote": "Configure the appropriate ABBPCMSchedulerService instance to run using the same Windows account that is used to operate PCM600: Open Services.msc. Locate the ABBPCMSchedulerService corresponding to the installed PCM600 version.",
+     "attack_vector": "local",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0005"
+     ],
+     "prod": [
+      "Protection and control IED manager (PCM600)"
+     ],
+     "aff": [
+      {
+       "b": "2.14"
+      }
+     ],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "local",
+     "auth": "yes"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-109812": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "Data gateway"
+     ],
+     "affected_products": [
+      "AIG-302 Series"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "1.0.0",
+       "fixed_in_or_below": "1.4.0",
+       "up_to_and_including": "1.4.0"
+      }
+     ],
+     "fixed_versions": [
+      "1.4.1"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "adjacent",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0009"
+     ],
+     "prod": [
+      "AIG-302 Series"
+     ],
+     "aff": [
+      {
+       "f": "1.0.0",
+       "b": "1.4.0"
+      }
+     ],
+     "fix": [
+      "1.4.1"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "adjacent",
+     "auth": "yes"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-100730": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "openPDC",
+      "openPDC (Docker image)",
+      "openHistorian"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.9.477",
+       "up_to_and_including": "2.9.476"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.9.482",
+       "up_to_and_including": "2.9.481"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.8.585",
+       "up_to_and_including": "2.8.584"
+      }
+     ],
+     "fixed_versions": [
+      "2.9.482",
+      "2.8.585"
+     ],
+     "patch_available": "yes",
+     "workaround": "source_says_none",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "openPDC",
+      "openPDC (Docker image)",
+      "openHistorian"
+     ],
+     "aff": [
+      {
+       "b": "2.9.477"
+      },
+      {
+       "b": "2.9.482"
+      },
+      {
+       "b": "2.8.585"
+      }
+     ],
+     "fix": [
+      "2.9.482",
+      "2.8.585"
+     ],
+     "pat": "yes",
+     "wrk": "no",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": false,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-32645": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "HMI"
+     ],
+     "affected_products": [
+      "700 Series"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "3.11.0",
+       "up_to_and_including": "3.11.0"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.0.6.1",
+       "up_to_and_including": "2.0.6.1"
+      }
+     ],
+     "fixed_versions": [
+      "3.11.1"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0002"
+     ],
+     "prod": [
+      "700 Series"
+     ],
+     "aff": [
+      {
+       "b": "3.11.0"
+      },
+      {
+       "b": "2.0.6.1"
+      }
+     ],
+     "fix": [
+      "3.11.1"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-92817": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows",
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Ignition"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "8.1.0",
+       "fixed_in_or_below": "8.1.54",
+       "up_to_and_including": "8.1.54"
+      },
+      {
+       "from_version": "8.3.0",
+       "fixed_in_or_below": "8.3.8",
+       "up_to_and_including": "8.3.8"
+      }
+     ],
+     "fixed_versions": [
+      "8.1.55",
+      "8.3.9"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows",
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "Ignition"
+     ],
+     "aff": [
+      {
+       "f": "8.1.0",
+       "b": "8.1.54"
+      },
+      {
+       "f": "8.3.0",
+       "b": "8.3.8"
+      }
+     ],
+     "fix": [
+      "8.1.55",
+      "8.3.9"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "yes"
+    },
+    "score": {
+     "env": false,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-15688": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "HMI",
+      "Engineering workstation"
+     ],
+     "affected_products": [
+      "GX Works3",
+      "Motion Control Setting"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "All versions",
+       "fixed_in_or_below": "",
+       "up_to_and_including": "All versions"
+      }
+     ],
+     "fixed_versions": [
+      "1.096A",
+      "1.070Y"
+     ],
+     "patch_available": "yes",
+     "workaround": "described",
+     "workaround_quote": "For customers using GX Works3, please download version 1.096A or later from the link https://www.mitsubishielectric.com/fa/download/software/detailsearch.page?mode=software&kisyu=/plceng&shiryoid=1000001411&lang=2&select=0&softid=1&infostatus=1_2_1&viewradio=0&viewstatus=&viewpos=, install it, and set the security version for projects to \"2\". Please refer to “15.9 Preventing Illegal Access to/Falsification of Data (Security Version)” in “GX Works3 Operating Manual” for details. For more information about the workaround, refer to the Mitsubishi Electric security advisory available at \"https://www.mitsubishielectric.com/psirt/vulnerability/pdf/2026-007_en.pdf\".",
+     "attack_vector": "local",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0002",
+      "A0001"
+     ],
+     "prod": [
+      "GX Works3",
+      "Motion Control Setting"
+     ],
+     "aff": [
+      {
+       "t": "All versions"
+      }
+     ],
+     "fix": [
+      "1.096A",
+      "1.070Y"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "local",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": false,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": false
+    }
+   }
+  },
+  "CVE-2026-73807": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "Control server"
+     ],
+     "affected_products": [
+      "mySCADA myPRO"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.1",
+       "up_to_and_including": "2.1"
+      }
+     ],
+     "fixed_versions": [
+      "2.2"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0007"
+     ],
+     "prod": [
+      "mySCADA myPRO"
+     ],
+     "aff": [
+      {
+       "b": "2.1"
+      }
+     ],
+     "fix": [
+      "2.2"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-27872": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "HMI"
+     ],
+     "affected_products": [
+      "Easy IO FG"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "2.0b52",
+       "up_to_and_including": "2.0b51"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "no",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0002"
+     ],
+     "prod": [
+      "Easy IO FG"
+     ],
+     "aff": [
+      {
+       "b": "2.0b52"
+      }
+     ],
+     "fix": [],
+     "pat": "no",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-84409": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "Data gateway"
+     ],
+     "affected_products": [
+      "G520 Series"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "2.6.0.4R6",
+       "fixed_in_or_below": "2.6.0.7R6",
+       "up_to_and_including": ""
+      }
+     ],
+     "fixed_versions": [
+      "2.6.0.7R6"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0009"
+     ],
+     "prod": [
+      "G520 Series"
+     ],
+     "aff": [
+      {
+       "f": "2.6.0.4R6",
+       "b": "2.6.0.7R6"
+      }
+     ],
+     "fix": [
+      "2.6.0.7R6"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "yes"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": false,
+     "ast": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-63350": {
+   "qwen8": {
+    "raw": {
+     "environment": "OT",
+     "it_platforms": [],
+     "ics_asset_types": [
+      "PLC"
+     ],
+     "affected_products": [
+      "SIMATIC Drive Controller CPU 1504D TF",
+      "SIMATIC Drive Controller CPU 1507D TF",
+      "SIMATIC ET 200SP CPU 1510SP F-1 PN",
+      "SIMATIC ET 200SP CPU 1510SP-1 PN",
+      "SIMATIC ET 200SP CPU 1512SP F-1 PN"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "*",
+       "up_to_and_including": "*"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "no",
+     "workaround": "source_says_none",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "OT",
+     "plt": [],
+     "ast": [
+      "A0003"
+     ],
+     "prod": [
+      "SIMATIC Drive Controller CPU 1504D TF",
+      "SIMATIC Drive Controller CPU 1507D TF",
+      "SIMATIC ET 200SP CPU 1510SP F-1 PN",
+      "SIMATIC ET 200SP CPU 1510SP-1 PN",
+      "SIMATIC ET 200SP CPU 1512SP F-1 PN"
+     ],
+     "aff": [],
+     "fix": [],
+     "pat": "no",
+     "wrk": "no",
+     "wtx": "",
+     "av": "network",
+     "auth": "yes"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": false,
+     "ast": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-84411": {
+   "qwen8": {
+    "raw": {
+     "environment": "both",
+     "it_platforms": [
+      "net"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "RouterOS"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "7.24",
+       "up_to_and_including": "7.22"
+      }
+     ],
+     "fixed_versions": [
+      "7.24"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "both",
+     "plt": [
+      "net"
+     ],
+     "ast": [],
+     "prod": [
+      "RouterOS"
+     ],
+     "aff": [
+      {
+       "b": "7.24"
+      }
+     ],
+     "fix": [
+      "7.24"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-62927": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Eclipse Milo"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "1.0.0",
+       "fixed_in_or_below": "1.1.5",
+       "up_to_and_including": "1.1.4"
+      }
+     ],
+     "fixed_versions": [
+      "1.1.5"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "Eclipse Milo"
+     ],
+     "aff": [
+      {
+       "f": "1.0.0",
+       "b": "1.1.5",
+       "t": "1.1.4"
+      }
+     ],
+     "fix": [
+      "1.1.5"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": false,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "ast": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-81963": {
+   "qwen8": {
+    "raw": {},
+    "kept": {
+     "env": null,
+     "plt": [],
+     "ast": [],
+     "prod": [],
+     "aff": [],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "unknown",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": false,
+     "pat": true,
+     "wrk": true,
+     "av": false,
+     "auth": false,
+     "plt": false,
+     "aff": false,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-98959": {
+   "qwen8": {
+    "raw": {},
+    "kept": {
+     "env": null,
+     "plt": [],
+     "ast": [],
+     "prod": [],
+     "aff": [],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "unknown",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": false,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": false
+    }
+   }
+  },
+  "CVE-2026-76460": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Cisco Identity Services Engine Software",
+      "Cisco ISE Passive Identity Connector"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "3.1.0 p8",
+       "fixed_in_or_below": "3.1.0 p9",
+       "up_to_and_including": "3.1.0 p8"
+      },
+      {
+       "from_version": "3.1.0 p9",
+       "fixed_in_or_below": "3.3 Patch 1",
+       "up_to_and_including": "3.1.0 p9"
+      },
+      {
+       "from_version": "3.3 Patch 1",
+       "fixed_in_or_below": "3.3 Patch 3",
+       "up_to_and_including": "3.3 Patch 1"
+      },
+      {
+       "from_version": "3.3 Patch 3",
+       "fixed_in_or_below": "3.4.0",
+       "up_to_and_including": "3.3 Patch 3"
+      },
+      {
+       "from_version": "3.4.0",
+       "fixed_in_or_below": "3.5.0",
+       "up_to_and_including": "3.4.0"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "unknown",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [],
+     "ast": [],
+     "prod": [
+      "Cisco Identity Services Engine Software",
+      "Cisco ISE Passive Identity Connector"
+     ],
+     "aff": [
+      {
+       "f": "3.1.0 p8",
+       "b": "3.1.0 p9",
+       "t": "3.1.0 p8"
+      },
+      {
+       "f": "3.1.0 p9",
+       "b": "3.3 Patch 1",
+       "t": "3.1.0 p9"
+      },
+      {
+       "f": "3.3 Patch 1",
+       "b": "3.3 Patch 3",
+       "t": "3.3 Patch 1"
+      },
+      {
+       "f": "3.3 Patch 3",
+       "b": "3.4.0",
+       "t": "3.3 Patch 3"
+      },
+      {
+       "f": "3.4.0",
+       "b": "3.5.0",
+       "t": "3.4.0"
+      }
+     ],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-104286": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows",
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "FortiMail"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "8.0.0",
+       "fixed_in_or_below": "8.0.1",
+       "up_to_and_including": "8.0.1"
+      },
+      {
+       "from_version": "7.6.0",
+       "fixed_in_or_below": "7.6.6",
+       "up_to_and_including": "7.6.6"
+      },
+      {
+       "from_version": "7.4.0",
+       "fixed_in_or_below": "7.4.8",
+       "up_to_and_including": "7.4.8"
+      },
+      {
+       "from_version": "7.2.0",
+       "fixed_in_or_below": "7.2.9",
+       "up_to_and_including": "7.2.9"
+      },
+      {
+       "from_version": "7.0.0",
+       "fixed_in_or_below": "7.0.9",
+       "up_to_and_including": "7.0.9"
+      }
+     ],
+     "fixed_versions": [
+      "8.0.2",
+      "7.6.7",
+      "7.4.9",
+      "7.2.10"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows",
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "FortiMail"
+     ],
+     "aff": [
+      {
+       "f": "8.0.0",
+       "b": "8.0.1"
+      },
+      {
+       "f": "7.6.0",
+       "b": "7.6.6"
+      },
+      {
+       "f": "7.4.0",
+       "b": "7.4.8"
+      },
+      {
+       "f": "7.2.0",
+       "b": "7.2.9"
+      },
+      {
+       "f": "7.0.0",
+       "b": "7.0.9"
+      }
+     ],
+     "fix": [
+      "8.0.2",
+      "7.6.7",
+      "7.4.9",
+      "7.2.10"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-123890": {
+   "qwen8": {
+    "raw": {
+     "environment": "both",
+     "it_platforms": [
+      "net"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "VMware vCenter",
+      "Telco Cloud Platform",
+      "Telco Cloud Infrastructure"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "9.1.x",
+       "fixed_in_or_below": "9.1.1.0200",
+       "up_to_and_including": "9.1.x"
+      },
+      {
+       "from_version": "9.0.x",
+       "fixed_in_or_below": "9.0.2.0200",
+       "up_to_and_including": "9.0.x"
+      },
+      {
+       "from_version": "8.0",
+       "fixed_in_or_below": "8.0 U3m",
+       "up_to_and_including": "8.0"
+      },
+      {
+       "from_version": "5.x",
+       "fixed_in_or_below": "5.2.5",
+       "up_to_and_including": "5.x"
+      },
+      {
+       "from_version": "3.0",
+       "fixed_in_or_below": "n/a",
+       "up_to_and_including": "3.0"
+      }
+     ],
+     "fixed_versions": [
+      "9.1.1.0200",
+      "9.0.2.0200",
+      "8.0 U3m",
+      "5.2.5"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "both",
+     "plt": [
+      "net"
+     ],
+     "ast": [],
+     "prod": [
+      "VMware vCenter",
+      "Telco Cloud Platform",
+      "Telco Cloud Infrastructure"
+     ],
+     "aff": [
+      {
+       "f": "9.1.x",
+       "b": "9.1.1.0200",
+       "t": "9.1.x"
+      },
+      {
+       "f": "9.0.x",
+       "b": "9.0.2.0200",
+       "t": "9.0.x"
+      },
+      {
+       "f": "8.0",
+       "b": "8.0 U3m",
+       "t": "8.0"
+      },
+      {
+       "f": "5.x",
+       "b": "5.2.5",
+       "t": "5.x"
+      },
+      {
+       "t": "3.0"
+      }
+     ],
+     "fix": [
+      "9.1.1.0200",
+      "9.0.2.0200",
+      "8.0 U3m",
+      "5.2.5"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-125350": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows",
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Chrome"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "157.0.8103.50",
+       "fixed_in_or_below": "157.0.8103.50",
+       "up_to_and_including": "157.0.8103.50"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "unknown",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows",
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "Chrome"
+     ],
+     "aff": [
+      {
+       "f": "157.0.8103.50",
+       "b": "157.0.8103.50"
+      }
+     ],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": false,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-86950": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "ios",
+      "macos"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "iOS",
+      "iPadOS",
+      "macOS"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "18.7.11",
+       "up_to_and_including": "18.7.11"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "26.7.1",
+       "up_to_and_including": "26.7.1"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "15.8.1",
+       "up_to_and_including": "15.8.1"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "26.7.1",
+       "up_to_and_including": "26.7.1"
+      }
+     ],
+     "fixed_versions": [
+      "18.7.11",
+      "26.7.1",
+      "15.8.1",
+      "26.7.1"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "local",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "ios",
+      "macos"
+     ],
+     "ast": [],
+     "prod": [
+      "iOS",
+      "iPadOS",
+      "macOS"
+     ],
+     "aff": [
+      {
+       "b": "18.7.11"
+      },
+      {
+       "b": "26.7.1"
+      },
+      {
+       "b": "15.8.1"
+      }
+     ],
+     "fix": [
+      "18.7.11",
+      "26.7.1",
+      "15.8.1"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "local",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-85706": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "linux",
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "GitLab"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "18.7",
+       "fixed_in_or_below": "18.11.12",
+       "up_to_and_including": "18.11.11"
+      },
+      {
+       "from_version": "19.0",
+       "fixed_in_or_below": "19.0.9",
+       "up_to_and_including": "19.0.8"
+      },
+      {
+       "from_version": "19.1",
+       "fixed_in_or_below": "19.1.8",
+       "up_to_and_including": "19.1.7"
+      },
+      {
+       "from_version": "19.2",
+       "fixed_in_or_below": "19.2.6",
+       "up_to_and_including": "19.2.5"
+      },
+      {
+       "from_version": "19.3",
+       "fixed_in_or_below": "19.3.2",
+       "up_to_and_including": "19.3.1"
+      }
+     ],
+     "fixed_versions": [
+      "18.11.12",
+      "19.0.9",
+      "19.1.8",
+      "19.2.6",
+      "19.3.2"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "linux",
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "GitLab"
+     ],
+     "aff": [
+      {
+       "f": "18.7",
+       "b": "18.11.12"
+      },
+      {
+       "f": "19.0",
+       "b": "19.0.9"
+      },
+      {
+       "f": "19.1",
+       "b": "19.1.8"
+      },
+      {
+       "f": "19.2",
+       "b": "19.2.6"
+      },
+      {
+       "f": "19.3",
+       "b": "19.3.2"
+      }
+     ],
+     "fix": [
+      "18.11.12",
+      "19.0.9",
+      "19.1.8",
+      "19.2.6",
+      "19.3.2"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-120189": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [],
+     "ics_asset_types": [],
+     "affected_products": [
+      "DIR-505"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "1.10B02",
+       "fixed_in_or_below": "",
+       "up_to_and_including": "1.10B02"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "unknown",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [],
+     "ast": [],
+     "prod": [
+      "DIR-505"
+     ],
+     "aff": [
+      {
+       "t": "1.10B02"
+      }
+     ],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-104935": {
+   "qwen8": {
+    "raw": {
+     "environment": "both",
+     "it_platforms": [
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Connect Secure"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "22.7R2.14",
+       "fixed_in_or_below": "25.1.3.0",
+       "up_to_and_including": "25.1.3.0"
+      }
+     ],
+     "fixed_versions": [
+      "25.1.3.0"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "both",
+     "plt": [
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "Connect Secure"
+     ],
+     "aff": [
+      {
+       "f": "22.7R2.14",
+       "b": "25.1.3.0"
+      }
+     ],
+     "fix": [
+      "25.1.3.0"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": false,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-88771": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "net"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Citrix NetScaler ADC",
+      "Citrix NetScaler Gateway"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "14.1-73.37",
+       "up_to_and_including": "14.1-73.37"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "13.1-64.23",
+       "up_to_and_including": "13.1-64.23"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "14.1-73.37 FIPS",
+       "up_to_and_including": "14.1-73.37 FIPS"
+      },
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "13.1.37.279 FIPS and NDcPP",
+       "up_to_and_including": "13.1.37.279 FIPS and NDcPP"
+      }
+     ],
+     "fixed_versions": [
+      "14.1-73.37",
+      "13.1-64.23",
+      "14.1-73.37 FIPS",
+      "13.1.37.279 FIPS and NDcPP"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "net"
+     ],
+     "ast": [],
+     "prod": [
+      "Citrix NetScaler ADC",
+      "Citrix NetScaler Gateway"
+     ],
+     "aff": [
+      {
+       "b": "14.1-73.37"
+      },
+      {
+       "b": "13.1-64.23"
+      },
+      {
+       "b": "14.1-73.37 FIPS"
+      },
+      {
+       "b": "13.1.37.279 FIPS and NDcPP"
+      }
+     ],
+     "fix": [
+      "14.1-73.37",
+      "13.1-64.23",
+      "14.1-73.37 FIPS",
+      "13.1.37.279 FIPS and NDcPP"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-112917": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Docker Desktop"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "4.98.0",
+       "fixed_in_or_below": "4.98.0",
+       "up_to_and_including": "*"
+      }
+     ],
+     "fixed_versions": [
+      "4.98.0"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "Docker Desktop"
+     ],
+     "aff": [
+      {
+       "f": "4.98.0",
+       "b": "4.98.0"
+      }
+     ],
+     "fix": [
+      "4.98.0"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": false,
+     "auth": true,
+     "plt": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-120017": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows",
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider)"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "702",
+       "fixed_in_or_below": "702",
+       "up_to_and_including": "754"
+      }
+     ],
+     "fixed_versions": [
+      "702",
+      "731",
+      "740",
+      "750",
+      "751"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows",
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider)"
+     ],
+     "aff": [
+      {
+       "f": "702",
+       "b": "702",
+       "t": "754"
+      }
+     ],
+     "fix": [
+      "702",
+      "731",
+      "740",
+      "750",
+      "751"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "aff": false
+    }
+   }
+  },
+  "CVE-2026-103409": {
+   "qwen8": {
+    "raw": {
+     "environment": "both",
+     "it_platforms": [
+      "net"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Session Smart Router"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "0",
+       "fixed_in_or_below": "7.0.5",
+       "up_to_and_including": "7.0.4"
+      },
+      {
+       "from_version": "7.1.0",
+       "fixed_in_or_below": "7.1.7",
+       "up_to_and_including": "7.1.6"
+      },
+      {
+       "from_version": "7.2.0",
+       "fixed_in_or_below": "7.2.3",
+       "up_to_and_including": "7.2.2"
+      }
+     ],
+     "fixed_versions": [
+      "7.0.5",
+      "7.1.7",
+      "7.2.3"
+     ],
+     "patch_available": "yes",
+     "workaround": "source_says_none",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "both",
+     "plt": [
+      "net"
+     ],
+     "ast": [],
+     "prod": [
+      "Session Smart Router"
+     ],
+     "aff": [
+      {
+       "b": "7.0.5"
+      },
+      {
+       "f": "7.1.0",
+       "b": "7.1.7"
+      },
+      {
+       "f": "7.2.0",
+       "b": "7.2.3"
+      }
+     ],
+     "fix": [
+      "7.0.5",
+      "7.1.7",
+      "7.2.3"
+     ],
+     "pat": "yes",
+     "wrk": "no",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": false,
+     "av": true,
+     "auth": true,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-83548": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "SMA1000"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "12.4.3-03453",
+       "fixed_in_or_below": "12.4.3-03453",
+       "up_to_and_including": "12.4.3-03453"
+      },
+      {
+       "from_version": "12.5.0-02835",
+       "fixed_in_or_below": "12.5.0-02835",
+       "up_to_and_including": "12.5.0-02835"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "unknown",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "SMA1000"
+     ],
+     "aff": [
+      {
+       "f": "12.4.3-03453",
+       "b": "12.4.3-03453"
+      },
+      {
+       "f": "12.5.0-02835",
+       "b": "12.5.0-02835"
+      }
+     ],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-108142": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Backup and Replication"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "13.0",
+       "fixed_in_or_below": "13.0.3",
+       "up_to_and_including": "13.0.2"
+      },
+      {
+       "from_version": "13.1",
+       "fixed_in_or_below": "13.1.2",
+       "up_to_and_including": "13.1.1"
+      }
+     ],
+     "fixed_versions": [
+      "13.0.3",
+      "13.1.2"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "Backup and Replication"
+     ],
+     "aff": [
+      {
+       "f": "13.0",
+       "b": "13.0.3"
+      },
+      {
+       "f": "13.1",
+       "b": "13.1.2"
+      }
+     ],
+     "fix": [
+      "13.0.3",
+      "13.1.2"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-117691": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Red Hat build of Keycloak 26.4",
+      "Red Hat build of Keycloak 26.4.18",
+      "Red Hat build of Keycloak 26.6"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "26.4",
+       "fixed_in_or_below": "26.4.18-1",
+       "up_to_and_including": "26.4-30"
+      },
+      {
+       "from_version": "26.4",
+       "fixed_in_or_below": "26.4.18-1",
+       "up_to_and_including": "26.4-31"
+      },
+      {
+       "from_version": "26.6",
+       "fixed_in_or_below": "26.6.9-1",
+       "up_to_and_including": "26.6.9-1"
+      }
+     ],
+     "fixed_versions": [],
+     "patch_available": "unknown",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "Red Hat build of Keycloak 26.4",
+      "Red Hat build of Keycloak 26.4.18",
+      "Red Hat build of Keycloak 26.6"
+     ],
+     "aff": [
+      {
+       "f": "26.4",
+       "b": "26.4.18-1",
+       "t": "26.4-30"
+      },
+      {
+       "f": "26.4",
+       "b": "26.4.18-1",
+       "t": "26.4-31"
+      },
+      {
+       "f": "26.6",
+       "b": "26.6.9-1"
+      }
+     ],
+     "fix": [],
+     "pat": "unknown",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": false,
+     "plt": false,
+     "fix": true
+    }
+   }
+  },
+  "CVE-2026-95691": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "OpenSSL"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "4.1.0",
+       "fixed_in_or_below": "4.1.1",
+       "up_to_and_including": "4.1.0"
+      },
+      {
+       "from_version": "4.0.0",
+       "fixed_in_or_below": "4.0.4",
+       "up_to_and_including": "4.0.0"
+      },
+      {
+       "from_version": "3.5.0",
+       "fixed_in_or_below": "3.5.10",
+       "up_to_and_including": "3.5.0"
+      }
+     ],
+     "fixed_versions": [
+      "4.1.1",
+      "4.0.4",
+      "3.5.10"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "unknown"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "OpenSSL"
+     ],
+     "aff": [
+      {
+       "f": "4.1.0",
+       "b": "4.1.1",
+       "t": "4.1.0"
+      },
+      {
+       "f": "4.0.0",
+       "b": "4.0.4",
+       "t": "4.0.0"
+      },
+      {
+       "f": "3.5.0",
+       "b": "3.5.10",
+       "t": "3.5.0"
+      }
+     ],
+     "fix": [
+      "4.1.1",
+      "4.0.4",
+      "3.5.10"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "unknown"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true
+    }
+   }
+  },
+  "CVE-2026-119977": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows",
+      "linux"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "WordPress"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "4.7.0",
+       "fixed_in_or_below": "4.7.38",
+       "up_to_and_including": "4.7.38"
+      },
+      {
+       "from_version": "4.8.0",
+       "fixed_in_or_below": "4.8.33",
+       "up_to_and_including": "4.8.33"
+      },
+      {
+       "from_version": "4.9.0",
+       "fixed_in_or_below": "4.9.34",
+       "up_to_and_including": "4.9.34"
+      },
+      {
+       "from_version": "5.0.0",
+       "fixed_in_or_below": "5.0.30",
+       "up_to_and_including": "5.0.30"
+      },
+      {
+       "from_version": "5.1.0",
+       "fixed_in_or_below": "5.1.27",
+       "up_to_and_including": "5.1.27"
+      }
+     ],
+     "fixed_versions": [
+      "4.7.38",
+      "4.8.33",
+      "4.9.34",
+      "5.0.30",
+      "5.1.27"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "no"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows",
+      "linux"
+     ],
+     "ast": [],
+     "prod": [
+      "WordPress"
+     ],
+     "aff": [
+      {
+       "f": "4.7.0",
+       "b": "4.7.38"
+      },
+      {
+       "f": "4.8.0",
+       "b": "4.8.33"
+      },
+      {
+       "f": "4.9.0",
+       "b": "4.9.34"
+      },
+      {
+       "f": "5.0.0",
+       "b": "5.0.30"
+      },
+      {
+       "f": "5.1.0",
+       "b": "5.1.27"
+      }
+     ],
+     "fix": [
+      "4.7.38",
+      "4.8.33",
+      "4.9.34",
+      "5.0.30",
+      "5.1.27"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "no"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "aff": true
+    }
+   }
+  },
+  "CVE-2026-118149": {
+   "qwen8": {
+    "raw": {
+     "environment": "IT",
+     "it_platforms": [
+      "windows"
+     ],
+     "ics_asset_types": [],
+     "affected_products": [
+      "Microsoft Exchange Server Subscription Edition RTM"
+     ],
+     "affected_ranges": [
+      {
+       "from_version": "15.02.0.0",
+       "fixed_in_or_below": "15.02.2562.057",
+       "up_to_and_including": ""
+      }
+     ],
+     "fixed_versions": [
+      "15.02.2562.057"
+     ],
+     "patch_available": "yes",
+     "workaround": "not_mentioned",
+     "workaround_quote": "",
+     "attack_vector": "network",
+     "authentication_required": "yes"
+    },
+    "kept": {
+     "env": "IT",
+     "plt": [
+      "windows"
+     ],
+     "ast": [],
+     "prod": [
+      "Microsoft Exchange Server Subscription Edition RTM"
+     ],
+     "aff": [
+      {
+       "f": "15.02.0.0",
+       "b": "15.02.2562.057"
+      }
+     ],
+     "fix": [
+      "15.02.2562.057"
+     ],
+     "pat": "yes",
+     "wrk": "unknown",
+     "wtx": "",
+     "av": "network",
+     "auth": "yes"
+    },
+    "score": {
+     "env": true,
+     "pat": true,
+     "wrk": true,
+     "av": true,
+     "auth": true,
+     "plt": true,
+     "aff": true,
+     "fix": true
+    }
+   }
+  }
+ }
+}
