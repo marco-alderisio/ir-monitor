@@ -379,14 +379,25 @@ def max_cvss(rec):
     return best
 
 
-SCOPE_MIN_CVSS = float(os.environ.get('CVE_AI_MIN_CVSS', '7.0'))
+SCOPE_MIN_CVSS = float(os.environ.get('CVE_AI_MIN_CVSS', '9.0'))          # critical: any technology
+SCOPE_MIN_CVSS_OT = float(os.environ.get('CVE_AI_MIN_CVSS_OT', '7.0'))    # high: only when the text looks industrial
+# generic, public industrial vocabulary (no Lactalis vendor or supplier list ever goes to the runner)
+OT_TERMS = re.compile(r'\b(plc|scada|hmi|dcs|rtu|ied|historian|ics|industrial|automation|controller|firmware|modbus|profinet|ethernet/ip|'
+                      r'opc[ -]?ua|bacnet|iec ?6\d{4}|dnp3|s7-\d+|simatic|wincc|logix|modicon|ecostruxure|factorytalk|step 7|tia portal|'
+                      r'building management|substation|relay|drive|inverter|robot|ot network)\b', re.I)
+
+
 def in_scope(cid, rec, ics_by, kev):
-    """AI enrichment is spent where it matters: CISA ICS advisory CVEs, KEV entries, CVSS >= 7 (critical/high).
-    WordPress plugins (hidden in the page by default) are left to the existing rules."""
+    """AI time is spent where it matters: CISA ICS advisory CVEs and KEV entries always; critical CVEs (CVSS >= 9);
+    high CVEs (CVSS >= 7) whose text looks industrial. WordPress plugins and themes are left to the existing rules."""
     if cid in ics_by or cid in kev: return True
-    desc = ' '.join(d.get('value', '') for d in rec.get('containers', {}).get('cna', {}).get('descriptions', []))[:600].lower()
-    if re.search(r'wordpress plugin|plugin for wordpress|wordpress theme', desc): return False
-    return max_cvss(rec) >= SCOPE_MIN_CVSS
+    cna = rec.get('containers', {}).get('cna', {})
+    desc = ' '.join(d.get('value', '') for d in cna.get('descriptions', []))[:800]
+    if re.search(r'wordpress plugin|plugin for wordpress|wordpress theme', desc, re.I): return False
+    sc = max_cvss(rec)
+    if sc >= SCOPE_MIN_CVSS: return True
+    prod = ' '.join(f"{a.get('vendor', '')} {a.get('product', '')}" for a in (cna.get('affected') or [])[:3])
+    return sc >= SCOPE_MIN_CVSS_OT and bool(OT_TERMS.search(f'{prod} {desc}'))
 
 
 def run_cycle():
