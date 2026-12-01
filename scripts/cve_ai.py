@@ -281,6 +281,31 @@ def range_text(o):
     return f"{o['f']} → {hi}" if o.get('f') else hi
 
 
+# ---------------------------------------------------------------- plain-language summary (Phase 2, item 5)
+SUM_SCHEMA = {'type': 'object', 'properties': {'what_it_is': STR, 'who_is_affected': STR, 'what_to_do': STR},
+              'required': ['what_it_is', 'who_is_affected', 'what_to_do']}
+SUM_SYSTEM = """You write a short plain-language note about one software vulnerability for IT and OT staff who are not
+security specialists. Use ONLY the SOURCE TEXT; never add facts, products, versions or advice that it does not contain.
+Never mention a severity, a score, CVSS, EPSS, or whether it is exploited: those are shown separately from official data.
+what_it_is: one or two sentences — the weakness and what an attacker could achieve, in everyday words.
+who_is_affected: one sentence — the products and versions concerned, as written in the source.
+what_to_do: one or two sentences — the fix or update, and any workaround the source gives; if the source gives
+none, say to follow the vendor advisory. No preamble, no bullet points."""
+TR_SYSTEM = {'fr': 'French', 'it': 'Italian', 'es': 'Spanish'}
+_FORBID = re.compile(r'\b(cvss|epss|score|kev|severity|sévérité|gravità|gravedad|exploited in the wild|actively exploited)\b', re.I)
+_VTOK = re.compile(r'(?<![\w.])v?\d+(?:\.\d+){1,4}[a-z0-9-]*', re.I)
+
+
+def summary_ok(sm, text):
+    """no score or exploitation claims; every version number and CVE ID it mentions appears in the source text"""
+    t = norm(text); body = ' '.join(sm.values())
+    if not all(len(v.strip()) >= 8 for v in sm.values()) or len(body) > 900: return False
+    if _FORBID.search(body): return False
+    if any(tok not in t for tok in _VTOK.findall(body)): return False
+    if any(c not in t for c in re.findall(r'CVE-\d{4}-\d+', body)): return False
+    return True
+
+
 # ---------------------------------------------------------------- model
 class Engine:
     def __init__(self, key, threads=None):
@@ -295,6 +320,31 @@ class Engine:
             messages=[{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': 'SOURCE TEXT:\n' + text + ('\n/no_think' if self.no_think else '')}],
             temperature=0, top_k=1, max_tokens=520, response_format={'type': 'json_object', 'schema': SCHEMA})
         return json.loads(r['choices'][0]['message']['content'])
+
+    def summary(self, text):
+        r = self.llm.create_chat_completion(
+            messages=[{'role': 'system', 'content': SUM_SYSTEM}, {'role': 'user', 'content': 'SOURCE TEXT:\n' + text + ('\n/no_think' if self.no_think else '')}],
+            temperature=0, top_k=1, max_tokens=360, response_format={'type': 'json_object', 'schema': SUM_SCHEMA})
+        o = json.loads(r['choices'][0]['message']['content'])
+        return {'what': norm(o.get('what_it_is', '')), 'who': norm(o.get('who_is_affected', '')), 'todo': norm(o.get('what_to_do', ''))}
+
+    def translate(self, sm, lang):
+        sys_ = (f"Translate the three fields into {TR_SYSTEM[lang]}. Keep product names, version numbers and CVE IDs exactly; "
+                "do not add, remove or explain anything. Answer in the same JSON shape.")
+        src = json.dumps({'what_it_is': sm['what'], 'who_is_affected': sm['who'], 'what_to_do': sm['todo']}, ensure_ascii=False)
+        r = self.llm.create_chat_completion(
+            messages=[{'role': 'system', 'content': sys_}, {'role': 'user', 'content': src + ('\n/no_think' if self.no_think else '')}],
+            temperature=0, top_k=1, max_tokens=420, response_format={'type': 'json_object', 'schema': SUM_SCHEMA})
+        o = json.loads(r['choices'][0]['message']['content'])
+        return {'what': norm(o.get('what_it_is', '')), 'who': norm(o.get('who_is_affected', '')), 'todo': norm(o.get('what_to_do', ''))}
+
+
+def vendor_advisories(rec):
+    """vendor advisory / patch links from the CVE record (authoritative references, not AI)"""
+    out = []
+    for r in (rec.get('containers', {}).get('cna', {}).get('references') or []):
+        if set(r.get('tags') or []) & {'vendor-advisory', 'patch'} and r.get('url', '').startswith('http') and r['url'] not in out: out.append(r['url'])
+    return out[:3]
 
 
 def model_path(key):
@@ -413,26 +463,44 @@ def in_scope(cid, rec, ics_by, kev):
 def run_cycle():
     cache = os.environ.get('CVE_AI_CACHE', 'cache-cve-ai'); outdir = os.environ.get('CVE_AI_OUT', 'out-cve-ai')
     budget = float(os.environ.get('CVE_AI_BUDGET', '780')); days = int(os.environ.get('CVE_AI_DAYS', '120'))
-    keys = {t: os.environ.get(f'CVE_AI_MODEL_{t.upper()}', 'qwen') for t in ('classify', 'extract')}
+    keys = {t: os.environ.get(f'CVE_AI_MODEL_{t.upper()}', 'qwen8') for t in ('classify', 'extract')}
+    keys['summary'] = os.environ.get('CVE_AI_MODEL_SUMMARY', keys['extract'])
+    langs = [l for l in os.environ.get('CVE_AI_LANGS', 'fr,it,es').split(',') if l in TR_SYSTEM]
+    tr_key = os.environ.get('CVE_AI_MODEL_TRANSLATE', 'qwen')
+    shard = os.environ.get('CVE_AI_SHARD', '')                    # "i/n": catch-up worker i of n (separate output)
+    catchup = os.environ.get('CVE_AI_CATCHUP', '') == '1'
     os.makedirs(cache, exist_ok=True); os.makedirs(outdir, exist_ok=True)
     t0 = time.time()
     store_p = f'{cache}/items.json'
     store = json.load(open(store_p)) if os.path.exists(store_p) else {'v': SCHEMA_VERSION, 'items': {}, 'h': {}}
     if store.get('v') != SCHEMA_VERSION: store = {'v': SCHEMA_VERSION, 'items': {}, 'h': {}}
+    if not shard:      # take in what other jobs (catch-up workers) have published since this cache was saved
+        try:
+            pubd = json.loads(get(f"{RAW}/{os.environ.get('GITHUB_REPOSITORY', 'marco-alderisio/ir-monitor')}/cve-data/cve-ai.json", 120))
+            if pubd.get('v') == SCHEMA_VERSION:
+                for c, v in pubd.get('items', {}).items():
+                    if c not in store['items'] or v.get('at', '') > store['items'][c].get('at', ''): store['items'][c] = v
+        except Exception as ex:
+            log('published data not read:', ex)
     ics_by = csaf_index(cache)
     todo, dates, kev = candidates(ics_by, days)
     store.setdefault('d', {}); store.setdefault('skip', {})
     todo = [c for c in todo if c not in store['skip'] or store['skip'][c] < dates.get(c, '')]
+    if catchup:        # one-off catch-up: the window only, items not enriched yet
+        cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=int(os.environ.get('CVE_AI_CATCHUP_DAYS', '30')))).strftime('%Y-%m-%d')
+        todo = [c for c in todo if dates.get(c, '') >= cut and c not in store['items']]
+    if shard:
+        i, n = map(int, shard.split('/')); todo = [c for c in todo if int(hashlib.sha1(c.encode()).hexdigest(), 16) % n == i]
     log(f'{len(todo)} candidate CVEs, {len(store["items"])} already enriched')
     engines, done, stats = {}, 0, {'drop': {}, 'tried': {}}
     try:
-        for k in set(keys.values()): engines[k] = Engine(k)
+        for k in {keys['classify'], keys['extract'], keys['summary']}: engines[k] = Engine(k)
     except Exception as ex:
         log('::warning::model unavailable, nothing enriched this cycle:', ex)   # the page works as before
         engines = {}
     def enrich_one(cid, rec):
         text, links = source_from_cve(rec, ics_by.get(cid, []))
-        h = hashlib.sha1((text + json.dumps(keys)).encode()).hexdigest()[:16]
+        h = hashlib.sha1((text + json.dumps({k: keys[k] for k in ('classify', 'extract')})).encode()).hexdigest()[:16]
         if store['h'].get(cid) == h: return 0                            # unchanged since last enrichment
         try:
             raw_c = engines[keys['classify']].ask(text)
@@ -444,10 +512,34 @@ def run_cycle():
                 **{k: ext[k] for k in ('prod', 'aff', 'fix', 'pat', 'wrk', 'wtx', 'av', 'auth')},
                 'mc': keys['classify'], 'me': keys['extract'], 'src': links, 'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                 'drop': {k: v for k, v in drops.items() if v}}
+        item['va'] = vendor_advisories(rec)
+        try:                                                          # plain-language summary, checked like the other fields
+            sm = engines[keys['summary']].summary(text)
+            if summary_ok(sm, text):
+                item['sum'] = {'en': sm}; item['ms'] = keys['summary']; stats['sum_ok'] = stats.get('sum_ok', 0) + 1
+                if langs and (cid in ics_by or cid in kev):            # FR/IT/ES for KEV and ICS advisory CVEs
+                    tr = translator()
+                    for l in (langs if tr else []):
+                        try:
+                            t2 = tr.translate(sm, l)
+                            if summary_ok(t2, text): item['sum'][l] = t2
+                        except Exception: pass
+                    if tr: item['mt'] = tr_key
+            else:
+                stats['sum_dropped'] = stats.get('sum_dropped', 0) + 1
+        except Exception as ex:
+            log(cid, 'summary error:', ex)
         store['items'][cid] = item; store['h'][cid] = h; store['d'][cid] = dates.get(cid, '')
         for k, v in drops.items(): stats['drop'][k] = stats['drop'].get(k, 0) + v
         for k, v in tried.items(): stats['tried'][k] = stats['tried'].get(k, 0) + v
         return 1
+    _tr = {}
+    def translator():
+        if 'e' not in _tr:
+            try: _tr['e'] = engines[tr_key] if tr_key in engines else Engine(tr_key)
+            except Exception as ex: log('translator unavailable:', ex); _tr['e'] = None
+        return _tr['e']
+
     def fetch(cid):
         try: return cid, json.loads(get(cve_url(cid)))
         except Exception: return cid, None
@@ -470,6 +562,9 @@ def run_cycle():
     store['d'] = {c: v for c, v in store['d'].items() if c in store['items']}
     store['skip'] = {c: v for c, v in store['skip'].items() if c in dates}
     store['csaf'] = csaf_stamp()
+    if shard:
+        tset = set(todo); json.dump({c: store['items'][c] for c in store['items'] if c in tset}, open(f"{outdir}/shard-{shard.replace('/', '-')}.json", 'w'), separators=(',', ':'))
+        log(f'shard {shard}: {done} enriched, {skipped} out of scope'); return
     json.dump(store, open(store_p, 'w'), separators=(',', ':'))
     pub = {'v': SCHEMA_VERSION, 'models': {k: MODELS[k]['name'] for k in MODELS},
            'generated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'n': len(store['items']),
@@ -482,6 +577,27 @@ def run_cycle():
               'seconds': round(time.time() - t0), 'models': keys, 'drops': stats}
     json.dump(status, open(f'{outdir}/cve-ai-status.json', 'w'), indent=1)
     log(json.dumps(status))
+
+
+def merge(files):
+    """catch-up: fold worker outputs (shard-*.json) into the published cve-ai.json and cve-ai-done.json"""
+    outdir = os.environ.get('CVE_AI_OUT', 'out-cve-ai'); repo = os.environ.get('GITHUB_REPOSITORY', 'marco-alderisio/ir-monitor')
+    try: pub = json.loads(get(f"{RAW}/{repo}/cve-data/cve-ai.json", 120))
+    except Exception: pub = {'v': SCHEMA_VERSION, 'items': {}}
+    try: done = json.loads(get(f"{RAW}/{repo}/cve-data/cve-ai-done.json", 120))
+    except Exception: done = {'d': {}, 'csaf': ''}
+    if pub.get('v') != SCHEMA_VERSION: pub = {'v': SCHEMA_VERSION, 'items': {}}
+    added = 0
+    for f in files:
+        for c, v in json.load(open(f)).items():
+            if c not in pub['items'] or v.get('at', '') > pub['items'][c].get('at', ''):
+                pub['items'][c] = v; done['d'][c] = v.get('at', '')[:10]; added += 1
+    pub.update({'models': {k: MODELS[k]['name'] for k in MODELS}, 'n': len(pub['items']),
+                'generated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+    os.makedirs(outdir, exist_ok=True)
+    json.dump(pub, open(f'{outdir}/cve-ai.json', 'w'), separators=(',', ':'))
+    json.dump({**done, 'generated': done.get('generated', pub['generated'])}, open(f'{outdir}/cve-ai-done.json', 'w'), separators=(',', ':'))
+    log(f'merge: {added} items from {len(files)} workers, {pub["n"]} in total')
 
 
 def csaf_stamp():
@@ -524,6 +640,8 @@ def pending():
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'pending':
         sys.exit(pending())
+    elif len(sys.argv) > 1 and sys.argv[1] == 'merge':
+        merge(sys.argv[2:])
     elif len(sys.argv) > 1 and sys.argv[1] == 'fetch':
         for k in sys.argv[2:] or list(MODELS): print(fetch_model(k))
     else:
