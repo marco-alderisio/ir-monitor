@@ -141,9 +141,11 @@ jobs:
             git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" data
             cd ..
           }
-          newer() {    # a newer run of this workflow has started: hand over to it
+          newer() {    # a newer run of this workflow is actually running: hand over to it
+            # only "in_progress" counts: GitHub sometimes queues a scheduled run and then drops it without starting it,
+            # and handing over to such a run stopped the chain (7 Dec 2026)
             gh api "repos/${{ github.repository }}/actions/workflows/$WF/runs?per_page=30" \
-              --jq ".workflow_runs[] | select(.id > ${{ github.run_id }}) | select(.status==\"in_progress\" or .status==\"queued\" or .status==\"waiting\" or .status==\"pending\") | .id" 2>/dev/null | head -1
+              --jq ".workflow_runs[] | select(.id > ${{ github.run_id }}) | select(.status==\"in_progress\") | .id" 2>/dev/null | head -1
           }
           END=$(( $(date +%s) + 330*60 ))      # about 5 h 30, inside the 6 h job limit
           while :; do
