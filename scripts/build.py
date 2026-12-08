@@ -119,10 +119,21 @@ GNEWS = [
 ]
 SEC_QUERIES = [('"Item 1.05"', {'1.05'}), ('"cybersecurity incident"', {'1.05', '8.01'})]
 
-INCIDENT_RE = re.compile(r"ransom|cyber[\s-]?att?a(?:ck|que)|cyber[\s-]?incident|cyberangriff|hackerangriff|it-angriff|attacco (?:informatico|hacker)|ciberataque|ataque (?:hacker|cibern)|"
-                         r"\bhack(?:ed|ers?|eo|ing)?\b|piratage|piraté|hacké|breach|data (?:leak|theft)|fuite de donn|violazione|brecha|vazamento|datenleck|extortion|extorsion|"
-                         r"stolen data|intrusion|compromis|malware|wiper|ddos|outage|systems? (?:down|offline)|shut ?down|disrupt|incident|"
-                         r"cyberaanval|datalek|cyberatak|atak hakersk|wyciek|ataque inform|serangan siber|peretasan|kebocoran data|siber saldır|fidye|هجوم سيبراني|اختراق|الفدية", re.I)
+# Cyber screening of press items. A STRONG term is enough on its own. A WEAK term (disruption, outage, breach,
+# incident...) also appears in non-cyber news (a supply problem, a plant fire, a breach of contract), so it counts
+# only together with a cyber/IT context word. Example kept out: "service headwinds disrupt yogurt business" (8 Dec 2026).
+CYBER_STRONG = re.compile(r"ransom|cyber[\s-]?att?a(?:ck|que)|cyber[\s-]?incident|cyber[\s-]?security incident|cyberangriff|hackerangriff|it-angriff|attacco (?:informatico|hacker)|ciberataque|ataque (?:hacker|cibern|inform)|"
+                          r"\bhack(?:ed|ers?|eo|ing)?\b|piratage|piraté|hacké|data (?:leak|theft|breach)|fuite de donn|vazamento de dados|datenleck|extortion|extorsion|stolen data|"
+                          r"malware|wiper|ddos|phishing|unauthori[sz]ed access|acc[eè]s non autoris|accesso non autorizzato|acceso no autorizado|unbefugte[nr]? zugriff|\b(?:qilin|akira|lockbit|clop|cl0p|anubis|shinyhunters|scattered spider|medusa|safepay|dragonforce|everest|black ?basta|play ransomware|inc ransom|hunters international|rhysida|8base|lynx)\b|cyberaanval|datalek|cyberatak|atak hakersk|wyciek danych|serangan siber|peretasan|kebocoran data|siber saldır|fidye|"
+                          r"هجوم سيبراني|اختراق|الفدية|サイバー攻撃|ランサム|不正アクセス|情報漏洩|网络攻击|勒索|数据泄露|해킹|랜섬|사이버 공격|개인정보 유출", re.I)
+CYBER_WEAK = re.compile(r"breach|violazione|brecha|intrusion|compromis|outage|systems? (?:down|offline)|shut ?down|disrupt|incident|panne|sabotage|attack|attaque|attacco|ataque|angriff|aanval|atak|serangan|saldırı", re.I)
+CYBER_CONTEXT = re.compile(r"cyber|hacker|\bIT\b|informati|computer|network|server|digital|data|donn[ée]es|\bdati\b|datos|dados|daten|gegevens|dane|online|system|syst[eè]me|sistem|"
+                           r"software|cloud|e-?mail|website|portal|password|account|credential|customer|client|personal|payment|card|patient|employee|notif|encrypt|chiffr|security|sécurité|sicurezza|seguridad|segurança|sicherheit|beveiliging|bezpiecze", re.I)
+GN_PRESS = {'gn_indcyber', 'gn_cybernews', 'gn_rhc', 'gn_cisoadv', 'gn_gov'}   # Google News searches of cyber-security outlets and CERTs
+def is_cyber(text):
+    return bool(CYBER_STRONG.search(text) or (CYBER_WEAK.search(text) and CYBER_CONTEXT.search(text)))
+# cyber-security press: every item is about cyber security, so a broad incident vocabulary is enough
+INCIDENT_RE = re.compile(CYBER_STRONG.pattern + r"|breach|violazione|brecha|intrusion|compromis|outage|systems? (?:down|offline)|shut ?down|disrupt|incident|wyciek|incydent", re.I)
 
 def log(*a): print(*a, file=sys.stderr, flush=True)
 
@@ -410,7 +421,9 @@ def news_items(key, name, cat, lang, url, gnews=False):
             if m: title, pub = m.group(1).strip(), x['pub'] or m.group(2).strip()
             desc = ''   # Google News descriptions only repeat the title
         if not title: continue
-        if cat != 'gov' and not INCIDENT_RE.search(title + ' ' + desc[:300]): continue
+        # cyber press: incident vocabulary; trade press and Google News: must also be about cyber security
+        if cat == 'press' and not INCIDENT_RE.search(title + ' ' + desc[:300]): continue
+        if cat not in ('gov', 'press') and not is_cyber(title + ' ' + desc[:300]): continue
         out.append(rec(id=('g' if cat == 'gov' else 'n') + hid(norm(title)[:90]), type='advisory' if cat == 'gov' else 'news',
                        t=iso(x['date']) or NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), title=title, summary=desc[:500],
                        url=safe_url(x['link']), src=key, lang=lang, pub=pub, rep=1 if REPUBLISHERS.search(pub) else None))
@@ -481,7 +494,7 @@ def main():
     for key, lang, gl, q in GNEWS:
         label = {'gn_indcyber': 'Industrial Cyber (via Google News)', 'gn_cybernews': 'Cybernews (via Google News)', 'gn_rhc': 'Red Hot Cyber (via Google News)',
                  'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_cisoadv': 'CISO Advisor (via Google News)', 'gn_gov': 'NCSC Switzerland, BSI Germany, CCB Belgium, ACSC Australia (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
-        jobs[key] = (label, 'trade' if key.startswith('gn_trade') else 'press' if key in ('gn_indcyber', 'gn_cybernews', 'gn_rhc', 'gn_cisoadv') else 'aggregator', (lambda k=key, l=lang, g=gl, q=q: news_items(k, 'Google News', 'aggregator', l, gnews_url(q, l, g), True)))
+        jobs[key] = (label, 'trade' if key.startswith('gn_trade') else 'press' if key in GN_PRESS else 'aggregator', (lambda k=key, l=lang, g=gl, q=q: news_items(k, 'Google News', 'aggregator', l, gnews_url(q, l, g), True)))
     status = {'sources': {}, 'built_utc': ''}
     def run(item):
         key, (name, cat, fn) = item
@@ -542,6 +555,24 @@ def main():
             x['seen'] = x['t']
     cut = (NOW - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     allr = [x for x in byid.values() if (x.get('t') or x.get('seen', '')) >= cut]
+    cats = {k: c for k, _, c, _, _ in RSS}; cats.update({k: 'press' for k in GN_PRESS})
+    def _noncyber(x):   # trade-press / Google News item that is not about cyber security (screening added 8 Dec 2026)
+        if x.get('type') != 'news': return False
+        ks = [y.get('k', '') for y in x.get('srcs', [])]
+        if any(cats.get(k) == 'press' for k in ks): return False
+        return not is_cyber((x.get('title') or '') + ' ' + (x.get('title_en') or '') + ' ' + (x.get('summary') or '')[:300])
+    gone = [x['id'] for x in allr if _noncyber(x)]
+    if gone:
+        allr = [x for x in allr if not _noncyber(x)]; log(f'screening: {len(gone)} non-cyber press items removed')
+    # ids removed by the screening are published (manifest "removed") so that pages drop copies they already hold
+    rm_f = os.path.join(os.path.dirname(PREV) or '.', 'removed.json')
+    try: removed = json.load(open(rm_f))
+    except Exception: removed = {}
+    for i in gone: removed[i] = now_s
+    keep_rm = (NOW - dt.timedelta(days=120)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    removed = {k: v for k, v in removed.items() if v >= keep_rm}
+    try: json.dump(removed, open(rm_f, 'w'))
+    except Exception as e: log(f'screening: cannot save removed list: {e}')
     for x in allr:
         if x.get('srcs'):                   # one entry per article (Google News editions repeat the same link)
             seen_u, keep = set(), []
@@ -595,7 +626,7 @@ def main():
         with open(os.path.join(cdir, f'm-{m}.json'), 'w') as f: f.write(body)
         chunks.append({'id': m, 'file': f'chunks/m-{m}.json', 'n': len(months[m]), 'h': h, 'bytes': len(body.encode())})
     with open(os.path.join(OUT, 'manifest.json'), 'w') as f:
-        json.dump({'format': 2, 'built_utc': status['built_utc'], 'count': len(allr), 'chunks': chunks, 'status': status, 'stories': stories_pub}, f, separators=(',', ':'), ensure_ascii=False)
+        json.dump({'format': 2, 'built_utc': status['built_utc'], 'count': len(allr), 'chunks': chunks, 'status': status, 'stories': stories_pub, 'removed': sorted(removed)}, f, separators=(',', ':'), ensure_ascii=False)
     with open(os.path.join(OUT, 'status.json'), 'w') as f:
         json.dump(status, f, indent=1)
     if need_history and status['sources'].get('pt', {}).get('history_rows'):
