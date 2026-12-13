@@ -21,7 +21,11 @@ SYS = ("You triage cybersecurity press items for an incident watch. Answer with 
        "on that incident (impact, recovery, data published, investigation, lawsuits about it).\n"
        "kind = news for everything else: vulnerabilities and patches, threat or trend reports, policy, regulation, arrests, "
        "products, advice, and round-ups listing several unrelated incidents.\n"
-       "victim = the main affected organisation as commonly written (no legal suffix, no country), or \"\" if none.")
+       "Rules: an attack campaign or vulnerability exploitation with no named victim organisation is news; an outage stated not to "
+       "be a cyberattack is news; a report about how a rival or customer copes with another company's incident is about that "
+       "other company. victim = the organisation that suffered the incident (not companies affected indirectly, not the software "
+       "vendor whose product was exploited), as commonly written (no legal suffix, no country), or \"\" if none.")
+VERSION = 2   # bump to re-triage every item after a prompt change
 
 def log(*a): print(*a, file=sys.stderr, flush=True)
 
@@ -44,7 +48,7 @@ def ask(title, summary):
 def run(records, now):
     import datetime as dt
     lim = (now - dt.timedelta(days=DAYS)).strftime('%Y-%m-%d')
-    todo = [x for x in records if x.get('type') == 'news' and not x.get('nk') and (x.get('seen') or x.get('t') or '') >= lim]
+    todo = [x for x in records if x.get('type') == 'news' and x.get('nkv') != VERSION and (x.get('seen') or x.get('t') or '') >= lim]
     todo.sort(key=lambda x: x.get('seen') or '', reverse=True)          # newest first; the backlog follows over the next cycles
     t0 = time.time(); n = {'i': 0, 'n': 0}; err = None
     for x in todo:
@@ -54,8 +58,9 @@ def run(records, now):
         if res is None:
             if not translate.llm(): break                               # no model on this run
             continue
-        x['nk'], vic = res
+        x['nk'], vic = res; x['nkv'] = VERSION
         if vic: x['vic'] = vic
+        else: x.pop('vic', None)
         n[res[0]] += 1
     info = {'ok': err is None, 'incidents': n['i'], 'news': n['n'], 'pending': max(0, len(todo) - n['i'] - n['n']), 'seconds': round(time.time() - t0, 1)}
     if err: info['error'] = err
