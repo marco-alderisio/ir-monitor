@@ -65,7 +65,7 @@ def vnorm(name):
 
 def vkeys(r):
     """keys of the affected organisation: AI triage ("vic"), victim of a claim/notice, its web domain, else the headline subject"""
-    if r.get('type') == 'news' and r.get('nk') == 'n': return set()      # cyber news, not an incident
+    if r.get('type') == 'news' and r.get('nk') in ('n', 'x'): return set()      # cyber news (or not cyber), not an incident
     ks = set()
     if r.get('vic'): ks.add(vnorm(r['vic']))
     if r.get('type') in ('claim', 'disclosure', 'attack'):
@@ -84,7 +84,7 @@ def assign(records, now, days=45):
     lim = (now - dt.timedelta(days=days)).strftime('%Y-%m-%d')
     X = [r for r in records if r.get('type') in TYPES and (r.get('seen') or r.get('t') or '') >= lim]
     for r in X: r.pop('cid', None)
-    X = [r for r in X if not (r.get('type') == 'news' and r.get('nk') == 'n')]
+    X = [r for r in X if not (r.get('type') == 'news' and r.get('nk') in ('n', 'x'))]
     par = list(range(len(X)))
     def f(i):
         while par[i] != i: par[i] = par[par[i]]; i = par[i]

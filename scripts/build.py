@@ -134,7 +134,7 @@ CYBER_STRONG = re.compile(r"ransom|cyber[\s-]?att?a(?:ck|que)|cyber[\s-]?inciden
                           r"\bhack(?:ed|ers?|eo|ing)?\b|piratage|piraté|hacké|data (?:leak|theft|breach)|fuite de donn|vazamento de dados|datenleck|extortion|extorsion|stolen data|"
                           r"malware|wiper|ddos|phishing|unauthori[sz]ed access|acc[eè]s non autoris|accesso non autorizzato|acceso no autorizado|unbefugte[nr]? zugriff|\b(?:qilin|akira|lockbit|clop|cl0p|anubis|shinyhunters|scattered spider|medusa|safepay|dragonforce|everest|black ?basta|play ransomware|inc ransom|hunters international|rhysida|8base|lynx)\b|cyberaanval|datalek|cyberatak|atak hakersk|wyciek danych|serangan siber|peretasan|kebocoran data|siber saldır|fidye|"
                           r"هجوم سيبراني|اختراق|الفدية|サイバー攻撃|ランサム|不正アクセス|情報漏洩|网络攻击|勒索|数据泄露|해킹|랜섬|사이버 공격|개인정보 유출", re.I)
-CYBER_WEAK = re.compile(r"breach|violazione|brecha|intrusion|compromis|outage|systems? (?:down|offline)|shut ?down|disrupt|incident|panne|sabotage|attack|attaque|attacco|ataque|angriff|aanval|atak|serangan|saldırı", re.I)
+CYBER_WEAK = re.compile(r"\b(?:breach|violazione|brecha|intrusion|compromis|outage|systems? (?:down|offline)|shut ?down|disrupt|incident|panne|sabotage|attack|attaque|attacco|ataque|angriff|aanval|atak|serangan|saldırı)", re.I)
 CYBER_CONTEXT = re.compile(r"cyber|hacker|\bIT\b|informati|computer|network|server|digital|data|donn[ée]es|\bdati\b|datos|dados|daten|gegevens|dane|online|system|syst[eè]me|sistem|"
                            r"software|cloud|e-?mail|website|portal|password|account|credential|customer|client|personal|payment|card|patient|employee|notif|encrypt|chiffr|security|sécurité|sicurezza|seguridad|segurança|sicherheit|beveiliging|bezpiecze", re.I)
 GN_PRESS = {'gn_indcyber', 'gn_cybernews', 'gn_rhc', 'gn_cisoadv', 'gn_gov'}   # Google News searches of cyber-security outlets and CERTs
@@ -583,6 +583,7 @@ def main():
     allr = [x for x in byid.values() if (x.get('t') or x.get('seen', '')) >= cut]
     cats = {k: c for k, _, c, _, _ in RSS}; cats.update({k: 'press' for k in GN_PRESS})
     def _noncyber(x):   # trade-press / Google News item that is not about cyber security (screening added 8 Dec 2026)
+        if x.get('nk') == 'x': return True      # the AI triage found it is not about cyber security
         if x.get('type') != 'news': return False
         ks = [y.get('k', '') for y in x.get('srcs', [])]
         if any(cats.get(k) == 'press' for k in ks): return False
