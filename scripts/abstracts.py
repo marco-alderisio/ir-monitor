@@ -15,6 +15,7 @@ MODEL_DIR = os.environ.get('IR_LLM', 'llm')
 MODEL_NAME = 'Phi-4-mini-instruct'
 REPO, PATTERN = 'bartowski/microsoft_Phi-4-mini-instruct-GGUF', 'Q4_K_M'
 BUDGET = float(os.environ.get('IR_ABS_BUDGET', '150'))
+MIN_REPORTS = 3        # an abstract is worth writing from 3 reports on (2 reports: the digest lists both sources)
 ACTIVE_DAYS = 14          # stories with a report in the last 14 days get (or update) an abstract
 KEEP_DAYS = 120
 SYS = ("You write incident abstracts for a corporate cybersecurity digest. Use ONLY facts stated in the reports below; "
@@ -50,11 +51,11 @@ def src_line(r, srcname):
     t = r.get('title', '')
     L.append(f"Headline: {t}" + (f"  (English: {r['title_en']})" if r.get('title_en') and r['title_en'] != t else ''))
     if r.get('victim') and r['victim'] != t: L.append(f"Victim: {r['victim']}")
-    if r.get('summary'): L.append(f"Summary: {r['summary'][:500]}")
+    if r.get('summary'): L.append(f"Summary: {r['summary'][:260]}")
     return '\n'.join(L)
 
 def prompt(members, srcname):
-    m = sorted(members, key=lambda r: r.get('t') or '')[:10]
+    m = sorted(members, key=lambda r: r.get('t') or '')[:8]
     body = '\n\n'.join(f'[{i}] ' + src_line(r, srcname) for i, r in enumerate(m, 1))
     return f"{len(m)} reports about one incident:\n\n{body}\n\nWrite the abstract."
 
@@ -89,7 +90,7 @@ def run(stories, prev_path, now, srcname):
     for cid, m in stories.items():
         last = max((r.get('seen') or r.get('t') or '') for r in m)
         old = store.get(cid)
-        if last < act: continue
+        if last < act or len(m) < MIN_REPORTS: continue
         if old and old.get('v') == VERSION and (len(m) < old['n'] + 2 or old.get('at', '') > (now - dt.timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M:%SZ')): continue
         todo.append((0 if not old else 1, -len(m), last, cid, m))
     todo.sort(key=lambda x: (x[0], x[1]))     # new stories first, the most covered first
@@ -99,14 +100,14 @@ def run(stories, prev_path, now, srcname):
         try:
             from llama_cpp import Llama
             path = fetch_model()
-            llm = Llama(model_path=path, n_ctx=4096, n_threads=os.cpu_count() or 4, verbose=False)
+            llm = Llama(model_path=path, n_ctx=2048, n_threads=os.cpu_count() or 4, verbose=False)
         except Exception as e:
             log(f'abstracts: model unavailable: {e}'); info.update(ok=False, error=f'{type(e).__name__}: {str(e)[:160]}'); todo = []
         for _, _, _, cid, m in todo:
             if time.time() - t0 > BUDGET: break
             try:
                 r = llm.create_chat_completion(messages=[{'role': 'system', 'content': SYS}, {'role': 'user', 'content': prompt(m, srcname)}],
-                                               temperature=0.1, max_tokens=200)
+                                               temperature=0.1, max_tokens=160)
                 a = r['choices'][0]['message']['content'].strip()
                 if a: store[cid] = {'a': a, 'n': len(m), 'at': now_s, 'm': MODEL_NAME, 'v': VERSION}; info['written'] += 1
             except Exception as e:
