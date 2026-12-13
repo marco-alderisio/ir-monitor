@@ -90,6 +90,13 @@ def assign(records, now, days=45):
         while par[i] != i: par[i] = par[par[i]]; i = par[i]
         return i
     S = [ts(r) for r in X]; K = [vkeys(r) for r in X]
+    # press items not triaged yet: the best-known affected organisation named in the headline
+    known = collections.Counter(k for r, ks in zip(X, K) if r.get('vic') or r.get('type') != 'news' for k in ks if len(k) >= 4)
+    for i, r in enumerate(X):
+        if r.get('type') == 'news' and not r.get('nk'):
+            h = ' ' + vnorm(ttl(r)) + ' '
+            hit = [k for k in known if ' ' + k + ' ' in h]
+            if hit: K[i] = {max(hit, key=lambda k: known[k])}
     idx = collections.defaultdict(list)
     for i, ks in enumerate(K):
         for k in ks: idx[k].append(i)
