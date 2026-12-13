@@ -1,0 +1,172 @@
+{
+ "niebezp|build": {
+  "error": "TimeoutError: The read operation timed out",
+  "s": 30.1
+ },
+ "niebezp|browser": {
+  "error": "TimeoutError: The read operation timed out",
+  "s": 30.0
+ },
+ "niebezp_www|build": {
+  "error": "TimeoutError: The read operation timed out",
+  "s": 30.1
+ },
+ "niebezp_www|browser": {
+  "error": "TimeoutError: The read operation timed out",
+  "s": 30.0
+ },
+ "ncsc_nl_news|build": {
+  "status": 200,
+  "bytes": 314467,
+  "items": 434,
+  "ctype": "application/xml; charset=utf-8",
+  "s": 0.8
+ },
+ "ncsc_nl_news|browser": {
+  "status": 200,
+  "bytes": 314467,
+  "items": 434,
+  "ctype": "application/xml; charset=utf-8",
+  "s": 0.8
+ },
+ "ncsc_uk|build": {
+  "status": 200,
+  "bytes": 11672,
+  "items": 20,
+  "ctype": "application/rss+xml; charset=utf-8",
+  "s": 0.1
+ },
+ "ncsc_uk|browser": {
+  "status": 200,
+  "bytes": 11672,
+  "items": 20,
+  "ctype": "application/rss+xml; charset=utf-8",
+  "s": 0.0
+ },
+ "foodag_isac|build": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.3
+ },
+ "foodag_isac|browser": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.0
+ },
+ "foodag_isac2|build": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.1
+ },
+ "foodag_isac2|browser": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.1
+ },
+ "enisa|build": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.3
+ },
+ "enisa|browser": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.1
+ },
+ "enisa2|build": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.1
+ },
+ "enisa2|browser": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.1
+ },
+ "itnews_au|build": {
+  "status": 200,
+  "bytes": 10594,
+  "items": 20,
+  "ctype": "application/xml",
+  "s": 1.4
+ },
+ "itnews_au|browser": {
+  "status": 200,
+  "bytes": 10594,
+  "items": 20,
+  "ctype": "application/xml",
+  "s": 1.0
+ },
+ "edairy|build": {
+  "status": 200,
+  "bytes": 76841,
+  "items": 10,
+  "ctype": "application/rss+xml; charset=UTF-8",
+  "s": 1.0
+ },
+ "edairy|browser": {
+  "status": 200,
+  "bytes": 76841,
+  "items": 10,
+  "ctype": "application/rss+xml; charset=UTF-8",
+  "s": 0.0
+ },
+ "agriland|build": {
+  "status": 200,
+  "bytes": 760347,
+  "items": 80,
+  "ctype": "application/rss+xml; charset=utf-8",
+  "s": 1.7
+ },
+ "agriland|browser": {
+  "status": 200,
+  "bytes": 760347,
+  "items": 80,
+  "ctype": "application/rss+xml; charset=utf-8",
+  "s": 1.7
+ },
+ "agroconnect|build": {
+  "status": 200,
+  "bytes": 65728,
+  "items": 0,
+  "ctype": "text/html; charset=utf-8",
+  "s": 0.9
+ },
+ "agroconnect|browser": {
+  "status": 200,
+  "bytes": 66447,
+  "items": 0,
+  "ctype": "text/html; charset=utf-8",
+  "s": 0.9
+ },
+ "ncsc_ie|build": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.7
+ },
+ "ncsc_ie|browser": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.5
+ },
+ "certeu|build": {
+  "error": "HTTPError: HTTP Error 404: NOT FOUND",
+  "s": 0.5
+ },
+ "certeu|browser": {
+  "error": "HTTPError: HTTP Error 404: NOT FOUND",
+  "s": 0.8
+ },
+ "dtc_nl|build": {
+  "status": 200,
+  "bytes": 177097,
+  "items": 310,
+  "ctype": "application/rss+xml; charset=utf-8",
+  "s": 0.7
+ },
+ "dtc_nl|browser": {
+  "status": 200,
+  "bytes": 177097,
+  "items": 310,
+  "ctype": "application/rss+xml; charset=utf-8",
+  "s": 0.6
+ },
+ "infoage_au|build": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.8
+ },
+ "infoage_au|browser": {
+  "error": "HTTPError: HTTP Error 404: Not Found",
+  "s": 0.2
+ }
+}
