@@ -139,7 +139,7 @@ def translate_batch(l, titles):
 # Chosen after a benchmark on 43 real headlines in 12 languages (fewest meaning errors; Argos reversed meanings).
 LLM_DIR = os.environ.get('IR_LLM_TR', 'llm-tr')
 LLM_REPO, LLM_NAME = 'unsloth/Qwen3-4B-Instruct-2507-GGUF', 'qwen3-4b'
-LLM_BUDGET = float(os.environ.get('IR_TR_BUDGET', '240'))
+LLM_BUDGET = float(os.environ.get('IR_TR_BUDGET', '150'))
 LLM_SYS = ("Translate the news headline into English. Keep the exact meaning, names and numbers; do not add or explain anything. "
            "Reply with the English headline only.")
 _llm = None

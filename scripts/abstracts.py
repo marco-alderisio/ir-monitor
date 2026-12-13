@@ -14,7 +14,7 @@ import datetime as dt, json, os, re, sys, time
 MODEL_DIR = os.environ.get('IR_LLM', 'llm')
 MODEL_NAME = 'Phi-4-mini-instruct'
 REPO, PATTERN = 'bartowski/microsoft_Phi-4-mini-instruct-GGUF', 'Q4_K_M'
-BUDGET = float(os.environ.get('IR_ABS_BUDGET', '300'))
+BUDGET = float(os.environ.get('IR_ABS_BUDGET', '150'))
 ACTIVE_DAYS = 14          # stories with a report in the last 14 days get (or update) an abstract
 KEEP_DAYS = 120
 SYS = ("You write incident abstracts for a corporate cybersecurity digest. Use ONLY facts stated in the reports below; "
@@ -22,8 +22,8 @@ SYS = ("You write incident abstracts for a corporate cybersecurity digest. Use O
        "Reports may be in other languages: write in English. The date shown for each report is its publication date, "
        "not necessarily the date of the attack: give an attack date only if a report states it. "
        "Write 2 to 3 sentences, at most 70 words: who was affected, what happened, the impact, and the attacker only if a report names one. "
-       "Do not name or list the outlets that reported it. If reports disagree, say so briefly. No preamble, no bullet points, no headings.")
-VERSION = 2   # bump to rewrite every abstract after a prompt change
+       "Do not name or list the outlets that reported it. If a report names the group that claimed the attack, name it; the date of the first claim or report is the earliest date shown. If reports disagree, say so briefly. No preamble, no bullet points, no headings.")
+VERSION = 3   # bump to rewrite every abstract after a prompt change
 
 def log(*a): print(*a, file=sys.stderr, flush=True)
 

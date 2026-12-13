@@ -40,7 +40,7 @@ def names(r):
         if r.get('domain'): s.add(r['domain'].lower().split('.')[0])
         return {x for x in s if len(x) >= 3}
     out = set()
-    for m in re.finditer(r"\b([A-Z][A-Za-z0-9&'.-]+(?:\s+[A-Z][A-Za-z0-9&'.-]+){0,3})", ttl(r)):
+    for m in re.finditer(r"\b([A-ZÀ-Ý][\w&'.-]+(?:\s+[A-ZÀ-Ý][\w&'.-]+){0,3})", ttl(r)):
         w = re.sub(r"'s$", '', m.group(1).strip(".'")).lower()
         if len(w) < 3 or w in STOP or w in GENERIC or all(x in GENERIC or x in STOP for x in w.split()): continue
         out.add(w)
@@ -50,30 +50,56 @@ def ts(r):
     try: return dt.datetime.fromisoformat((r.get('t') or r.get('seen')).replace('Z', '+00:00')).timestamp()
     except Exception: return 0
 
-def assign(records, now, days=30):
-    """set "cid" on the recent records that share a story; returns {cid: [records]} for stories of 2+ reports"""
+LEGAL = re.compile(r"\b(inc|incorporated|ltd|limited|llc|plc|sa|s\.a|spa|s\.p\.a|ag|gmbh|nv|bv|corp|corporation|co|company|group|groupe|gruppo|holdings?|the)\b\.?", re.I)
+VSTOP = GENERIC | {'government', 'ministry', 'city', 'council', 'hospital', 'police', 'university', 'company', 'retailer', 'supermarket',
+                   'bank', 'school', 'customers', 'users', 'partial', 'unknown', 'none', 'n/a', 'u s', 'ai', 'ai powered', 'breaking', 'exclusive', 'watch', 'revealed'}
+def vnorm(name):
+    """organisation name -> matching key: no accents, legal suffixes or punctuation ("Nestlé S.A." -> "nestle")"""
+    import unicodedata
+    n = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode().lower()
+    n = re.sub(r"\s+-\s+(partial|full|leak|data|update).*$", '', n)          # leak-site suffixes ("Nestle - Partial")
+    n = re.sub(r"'s\b", '', n)
+    n = LEGAL.sub(' ', n)
+    n = re.sub(r"[^a-z0-9]+", ' ', n).strip()
+    return '' if len(n) < 3 or n in VSTOP else n
+
+def vkeys(r):
+    """keys of the affected organisation: AI triage ("vic"), victim of a claim/notice, its web domain, else the headline subject"""
+    if r.get('type') == 'news' and r.get('nk') == 'n': return set()      # cyber news, not an incident
+    ks = set()
+    if r.get('vic'): ks.add(vnorm(r['vic']))
+    if r.get('type') in ('claim', 'disclosure', 'attack'):
+        ks.add(vnorm(r.get('victim') or r.get('title')))
+        if r.get('domain'): ks.add(vnorm(r['domain'].split('.')[0]))
+    if not ks or ks == {''}:
+        ks |= {vnorm(x) for x in names(r)}
+    return {k for k in ks if k}
+
+GAP = 14 * 86400        # reports of one organisation less than 14 days apart form one story
+
+def assign(records, now, days=45):
+    """set "cid" on recent records that share a story; returns {cid: [records]} for stories of 2+ reports.
+    Reports are grouped by the affected organisation (AI triage or victim field), chaining reports less than 14 days
+    apart; items the triage classed as cyber news are never grouped."""
     lim = (now - dt.timedelta(days=days)).strftime('%Y-%m-%d')
     X = [r for r in records if r.get('type') in TYPES and (r.get('seen') or r.get('t') or '') >= lim]
     for r in X: r.pop('cid', None)
+    X = [r for r in X if not (r.get('type') == 'news' and r.get('nk') == 'n')]
     par = list(range(len(X)))
     def f(i):
         while par[i] != i: par[i] = par[par[i]]; i = par[i]
         return i
-    T = [toks(ttl(r)) for r in X]; N = [names(r) for r in X]; S = [ts(r) for r in X]
+    S = [ts(r) for r in X]; K = [vkeys(r) for r in X]
     idx = collections.defaultdict(list)
-    for i, e in enumerate(N):
-        for k in e: idx[k].append(i)
+    for i, ks in enumerate(K):
+        for k in ks: idx[k].append(i)
     for k, l in idx.items():
-        if len(l) > 60: continue                       # a name in too many reports is not an incident key
-        for a in range(len(l)):
-            for b in range(a + 1, len(l)):
-                i, j = l[a], l[b]
-                if abs(S[i] - S[j]) > WINDOW: continue
-                ci, cj = X[i]['type'] in ('claim', 'disclosure'), X[j]['type'] in ('claim', 'disclosure')
-                if ci and cj: continue                 # two leak-site/notice records are separate events
-                J = len(T[i] & T[j]) / max(1, len(T[i] | T[j]))
-                if ci or cj or J >= 0.2: par[f(i)] = f(j)
-    press = [i for i in range(len(X)) if X[i]['type'] in ('news', 'attack') and len(T[i]) >= 3]
+        l.sort(key=lambda i: S[i])
+        for a, b in zip(l, l[1:]):
+            if S[b] - S[a] <= GAP: par[f(a)] = f(b)
+    # items with no organisation at all: close English headlines
+    T = [toks(ttl(r)) if not K[i] else set() for i, r in enumerate(X)]
+    press = [i for i in range(len(X)) if not K[i] and X[i]['type'] == 'news' and len(T[i]) >= 3]
     for a in range(len(press)):
         i = press[a]
         for j in press[a + 1:]:

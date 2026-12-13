@@ -1,4 +1,4 @@
-# One-off: check candidate sources from the runner (no effect on the collector).
+# One-off probes (no effect on the collector).
 name: Source probe
 on:
   push:
@@ -9,11 +9,16 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: python3 probe/src_probe.py
+      - run: pip install -q huggingface_hub && pip install -q llama-cpp-python --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - uses: actions/cache/restore@v4
+        with:
+          path: llm-tr
+          key: qwen3-4b-q4km-v1
+      - run: python3 probe/triage_probe.py
       - if: always()
         run: |
-          mkdir pub && cp probe/results.json pub/ 2>/dev/null; cd pub && git init -q -b probe-src && git add . && git -c user.name=probe -c user.email=actions@users.noreply.github.com commit -q -m results
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-src
+          mkdir pub && cp probe/results.json pub/ 2>/dev/null; cd pub && git init -q -b probe-tri && git add . && git -c user.name=probe -c user.email=actions@users.noreply.github.com commit -q -m results
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-tri

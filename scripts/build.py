@@ -24,7 +24,7 @@ Environment variables (all optional)
   RL_HEADER     extra header for that API, "Name: value" (e.g. a personal api-pro token)
   IR_OFFLINE    comma-separated source keys to skip
 """
-import datetime as dt, email.utils, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
+import socket, datetime as dt, email.utils, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
@@ -70,6 +70,9 @@ RSS = [
   ('foodnav',   'FoodNavigator',         'trade', 'en', 'https://www.foodnavigator.com/arc/outboundfeeds/rss/'),
   ('grocerydive','Grocery Dive',         'trade', 'en', 'https://www.grocerydive.com/feeds/news/'),
   ('foodsafety','Food Safety News',      'trade', 'en', 'https://www.foodsafetynews.com/feed/'),
+  ('edairy',    'eDairy News',           'trade', 'en', 'https://en.edairynews.com/feed/'),
+  ('agriland',  'Agriland',              'trade', 'en', 'https://www.agriland.ie/feed/'),
+  ('itnews_au', 'iTnews (Australia)',    'tech',  'en', 'https://www.itnews.com.au/RSS/rss.ashx'),
   # Government CERTs
   ('cisa',      'CISA advisories',       'gov',   'en', 'https://www.cisa.gov/cybersecurity-advisories/all.xml'),
   ('certfr',    'CERT-FR alertes',       'gov',   'fr', 'https://www.cert.ssi.gouv.fr/alerte/feed/'),
@@ -80,6 +83,8 @@ RSS = [
   ('incibe',    'INCIBE-CERT (Spain)',   'gov',   'es', 'https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed'),
   ('certpl',    'CERT Polska',           'gov',   'en', 'https://cert.pl/en/rss.xml'),
   ('ncsc_nl',   'NCSC Netherlands',      'gov',   'nl', 'https://advisories.ncsc.nl/rss/advisories'),
+  ('ncsc_nl_news','NCSC Netherlands news', 'gov',  'nl', 'https://feeds.ncsc.nl/nieuws.rss'),
+  ('dtc_nl',    'Digital Trust Center (NL)', 'gov', 'nl', 'https://www.digitaltrustcenter.nl/rss.xml'),
   ('ic3',       'FBI IC3 advisories',    'gov',   'en', 'https://www.ic3.gov/PSA/RSS'),
 ]
 # Google News searches: the fastest general aggregator. One query per language/edition.
@@ -115,6 +120,9 @@ GNEWS = [
   ('gn_in', 'en', 'IN', '(cyberattack OR ransomware OR "data breach") (dairy OR milk OR "food company" OR FMCG)'),
   ('gn_id', 'id', 'ID', '("serangan siber" OR ransomware OR peretasan OR "kebocoran data") (susu OR makanan OR "perusahaan makanan")'),
   ('gn_tr', 'tr', 'TR', '("siber saldırı" OR "fidye yazılımı" OR ransomware OR hacker) (süt OR gıda OR peynir)'),
+  # Dutch agrifood & dairy cyber resilience: NCSC partnership "Agrifood Cyberweerbaarheid" (FrieslandCampina, AgroConnect...),
+  # Dutch dairy association NZO / ZuivelNL — no feeds of their own, found through Google News
+  ('gn_nl_agri', 'nl', 'NL', '("Agrifood Cyberweerbaarheid" OR cyberweerbaarheid OR cyberaanval OR ransomware OR cybersecurity OR hack) (zuivel OR agrifood OR ZuivelNL OR "Nederlandse Zuivel Organisatie" OR AgroConnect OR FrieslandCampina OR melkveehouderij)'),
   ('gn_ae', 'ar', 'AE', '("هجوم سيبراني" OR "برامج الفدية" OR اختراق) (ألبان OR حليب OR أغذية)'),
 ]
 SEC_QUERIES = [('"Item 1.05"', {'1.05'}), ('"cybersecurity incident"', {'1.05', '8.01'})]
@@ -137,7 +145,7 @@ INCIDENT_RE = re.compile(CYBER_STRONG.pattern + r"|breach|violazione|brecha|intr
 
 def log(*a): print(*a, file=sys.stderr, flush=True)
 
-def fetch(url, timeout=40, headers=None, tries=2):
+def fetch(url, timeout=25, headers=None, tries=2):
     h = {'User-Agent': UA, 'Accept': '*/*'}
     h.update(headers or {})
     last = None
@@ -147,6 +155,7 @@ def fetch(url, timeout=40, headers=None, tries=2):
                 return r.read()
         except Exception as e:
             last = e
+            if isinstance(e, (TimeoutError, socket.timeout)) or 'timed out' in str(e): break   # a site that lets the read hang is blocking us: do not wait twice
             time.sleep(2 + 3 * i)
     raise last
 
@@ -421,6 +430,8 @@ def news_items(key, name, cat, lang, url, gnews=False):
             if m: title, pub = m.group(1).strip(), x['pub'] or m.group(2).strip()
             desc = ''   # Google News descriptions only repeat the title
         if not title: continue
+        d0 = iso(x['date'])
+        if d0 and d0 < (NOW - dt.timedelta(days=90)).strftime('%Y-%m-%d'): continue   # long archive feeds: recent items only
         # cyber press: incident vocabulary; trade press and Google News: must also be about cyber security
         if cat == 'press' and not INCIDENT_RE.search(title + ' ' + desc[:300]): continue
         if cat not in ('gov', 'press') and not is_cyber(title + ' ' + desc[:300]): continue
@@ -460,6 +471,20 @@ def same_story(x, byid):
     except Exception: pass
     return best
 
+FALLBACK = {}   # source -> reason, when its own feed could not be read and Google News was used instead
+def feed_or_fallback(key, name, cat, lang, url):
+    """read a source's own feed; if the site does not answer (some block cloud addresses such as GitHub's), read the
+    same site's recent articles through a Google News search restricted to it, and say so in the source status"""
+    try: return news_items(key, name, cat, lang, url)
+    except Exception as e:
+        host = urllib.parse.urlparse(url).hostname or ''
+        host = re.sub(r'^(www|feeds?|rss|advisories)\.', '', host)
+        gl = {'pl': 'PL', 'fr': 'FR', 'it': 'IT', 'de': 'DE', 'es': 'ES', 'nl': 'NL'}.get(lang, 'US')
+        out = news_items(key, name, cat, lang, gnews_url(f'site:{host}', lang, gl), True)
+        for x in out: x['pub'] = name
+        FALLBACK[key] = f'own feed unreachable ({type(e).__name__}); read through Google News'
+        return out
+
 def gnews_url(q, lang, gl):
     return 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + ' when:3d', 'hl': lang if lang != 'en' else f'en-{gl}', 'gl': gl, 'ceid': f'{gl}:{lang}'})
 
@@ -490,10 +515,10 @@ def main():
     if need_history: jobs['rw'] = ('ransomwatch archive, before 2022 (history bootstrap)', 'claims', src_rw_archive)
     if need_history: jobs['pt_full'] = (f'ransomware.live history bootstrap, {KEEP_DAYS} days (privtools)', 'claims', src_pt_full)
     for key, name, cat, lang, url in RSS:
-        jobs[key] = (name, cat, (lambda k=key, n=name, c=cat, l=lang, u=url: news_items(k, n, c, l, u)))
+        jobs[key] = (name, cat, (lambda k=key, n=name, c=cat, l=lang, u=url: feed_or_fallback(k, n, c, l, u)))
     for key, lang, gl, q in GNEWS:
         label = {'gn_indcyber': 'Industrial Cyber (via Google News)', 'gn_cybernews': 'Cybernews (via Google News)', 'gn_rhc': 'Red Hot Cyber (via Google News)',
-                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_cisoadv': 'CISO Advisor (via Google News)', 'gn_gov': 'NCSC Switzerland, BSI Germany, CCB Belgium, ACSC Australia (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
+                 'gn_trade_en': 'Food & dairy trade press, EN (via Google News)', 'gn_trade_en2': 'Grocery, food & farm trade press, EN (via Google News)', 'gn_trade_de': 'Lebensmittel- & Agrarpresse, DE (via Google News)', 'gn_cisoadv': 'CISO Advisor (via Google News)', 'gn_nl_agri': 'Dutch agrifood & dairy cyber resilience: NCSC Agrifood Cyberweerbaarheid, NZO, AgroConnect (via Google News)', 'gn_gov': 'NCSC Switzerland, BSI Germany, CCB Belgium, ACSC Australia (via Google News)', 'gn_trade_fr': 'Presse agroalimentaire, FR (via Google News)'}.get(key, f'Google News — {lang.upper()}/{gl}')
         jobs[key] = (label, 'trade' if key.startswith('gn_trade') else 'press' if key in GN_PRESS else 'aggregator', (lambda k=key, l=lang, g=gl, q=q: news_items(k, 'Google News', 'aggregator', l, gnews_url(q, l, g), True)))
     status = {'sources': {}, 'built_utc': ''}
     def run(item):
@@ -511,6 +536,7 @@ def main():
             st = {'name': name, 'cat': cat, 'ok': r is not None, 'rows': len(r or []), 'seconds': round(sec, 1)}
             if err == 'skipped': st['skipped'] = True
             elif err: st['error'] = err
+            if key in FALLBACK: st['note'] = FALLBACK[key]
             if r:
                 ts = [x['t'] for x in r if x['t']]
                 if ts: st['latest'] = max(ts)
@@ -593,6 +619,11 @@ def main():
         status['translation'] = translate.run(allr, NOW)
     except Exception as e:
         log(f'translate: {type(e).__name__}: {e}'); status['translation'] = {'ok': False, 'error': f'{type(e).__name__}: {str(e)[:160]}'}
+    try:                                    # incident or cyber news, and the affected organisation (AI triage)
+        import triage
+        status['triage'] = triage.run(allr, NOW)
+    except Exception as e:
+        log(f'triage: {type(e).__name__}: {e}'); status['triage'] = {'ok': False, 'error': f'{type(e).__name__}: {str(e)[:160]}'}
     stories_pub = {}
     try:                                    # incidents reported by several sources: one story, with an abstract
         import stories, abstracts
