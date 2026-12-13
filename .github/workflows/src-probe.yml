@@ -1,0 +1,19 @@
+# One-off: check candidate sources from the runner (no effect on the collector).
+name: Source probe
+on:
+  push:
+    branches: [main]
+    paths: ['probe/**']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 probe/src_probe.py
+      - if: always()
+        run: |
+          mkdir pub && cp probe/results.json pub/ 2>/dev/null; cd pub && git init -q -b probe-src && git add . && git -c user.name=probe -c user.email=actions@users.noreply.github.com commit -q -m results
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-src
