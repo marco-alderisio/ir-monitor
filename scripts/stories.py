@@ -4,6 +4,8 @@ Rules (no AI): two reports belong to the same incident when, within 10 days, the
 (victim of a claim or notice, or a proper name in the English headline) and their headlines share enough key
 words; or when their English headlines are close enough on their own. Each record gets "cid" = id of the first
 report of its story (only for stories with more than one report).
+A headline that describes the victim without naming it ("Australian supermarket giant") is matched to the named
+organisation it must be (see resolve); the result is kept as "vo" ("" when no single organisation fits).
 """
 import collections, datetime as dt, re
 
@@ -67,6 +69,8 @@ def vkeys(r):
     """keys of the affected organisation: AI triage ("vic"), victim of a claim/notice, its web domain, else the headline subject"""
     if r.get('type') == 'news' and r.get('nk') in ('n', 'x'): return set()      # cyber news (or not cyber), not an incident
     ks = set()
+    if 'vo' in r:                                   # victim described, not named: the organisation it was matched to, if any
+        return {vnorm(r['vo'])} - {''}
     if r.get('vic'): ks.add(vnorm(r['vic']))
     if r.get('type') in ('claim', 'disclosure', 'attack'):
         ks.add(vnorm(r.get('victim') or r.get('title')))
@@ -74,6 +78,93 @@ def vkeys(r):
     if not ks or ks == {''}:
         ks |= {vnorm(x) for x in names(r)}
     return {k for k in ks if k}
+
+
+# ---------- headlines that do not name the organisation ("Australian supermarket giant", "Australia's largest grocer") ----------
+# The triage model then reports a description instead of a name. Such a description is matched to the named organisation
+# whose reports of the previous 3 weeks use the same country and the same kind of business; it must be the only good match
+# (at least 3 times more reports than the next one). Otherwise the item stays unattributed: it is never given a guess.
+GEO = {'australia': 'australia', 'australian': 'australia', 'aus': 'australia', 'aussie': 'australia', 'sydney': 'australia', 'melbourne': 'australia',
+       'france': 'france', 'french': 'france', 'paris': 'france', 'uk': 'uk', 'british': 'uk', 'britain': 'uk', 'england': 'uk', 'scotland': 'uk', 'london': 'uk',
+       'germany': 'germany', 'german': 'germany', 'us': 'us', 'usa': 'us', 'american': 'us', 'america': 'us', 'italy': 'italy', 'italian': 'italy',
+       'spain': 'spain', 'spanish': 'spain', 'canada': 'canada', 'canadian': 'canada', 'nz': 'new zealand', 'zealand': 'new zealand', 'kiwi': 'new zealand',
+       'belgium': 'belgium', 'belgian': 'belgium', 'dutch': 'netherlands', 'netherlands': 'netherlands', 'europe': 'europe', 'european': 'europe',
+       'japan': 'japan', 'japanese': 'japan', 'india': 'india', 'indian': 'india', 'indonesia': 'indonesia', 'indonesian': 'indonesia', 'ireland': 'ireland', 'irish': 'ireland',
+       'switzerland': 'switzerland', 'swiss': 'switzerland', 'poland': 'poland', 'polish': 'poland', 'turkey': 'turkey', 'turkish': 'turkey', 'brazil': 'brazil', 'brazilian': 'brazil',
+       'mexico': 'mexico', 'mexican': 'mexico', 'china': 'china', 'chinese': 'china', 'korea': 'korea', 'korean': 'korea', 'russia': 'russia', 'russian': 'russia'}
+SIZEW = set("""giant giants largest biggest big major top leading main national chain chains network networks group firm company companies operator brand
+multinational popular well known renowned globally global largest second third""".split())
+LINK = {'of', 'the', 'a', 'an', 'in', 'and', 'its', 's', 'one', 'new'}
+KIND = {'supermarket': 'supermarket', 'supermarkets': 'supermarket', 'grocer': 'supermarket', 'grocers': 'supermarket', 'grocery': 'supermarket',
+        'retailer': 'supermarket', 'retailers': 'supermarket', 'retail': 'supermarket', 'hypermarket': 'supermarket', 'hypermarkets': 'supermarket',
+        'store': 'supermarket', 'stores': 'supermarket', 'shop': 'supermarket', 'shops': 'supermarket',
+        'bank': 'bank', 'banks': 'bank', 'lender': 'bank', 'hospital': 'hospital', 'hospitals': 'hospital', 'clinic': 'hospital', 'airline': 'airline', 'airlines': 'airline',
+        'airport': 'airport', 'insurer': 'insurer', 'telco': 'telecom', 'telecom': 'telecom', 'carrier': 'telecom', 'university': 'university', 'council': 'council',
+        'school': 'school', 'schools': 'school', 'brewer': 'brewer', 'brewery': 'brewer', 'dairy': 'dairy', 'food': 'food', 'meat': 'meat', 'processor': 'processor',
+        'manufacturer': 'manufacturer', 'maker': 'manufacturer', 'producer': 'producer', 'distributor': 'distributor', 'logistics': 'logistics', 'pharmacy': 'pharmacy',
+        'utility': 'utility', 'energy': 'energy', 'water': 'water', 'post': 'post', 'postal': 'post', 'carmaker': 'carmaker', 'automaker': 'carmaker'}
+def _w(t): return re.findall(r"[a-z0-9]+", str(t or '').lower().replace("’s", ' ').replace("'s", ' ').replace('’', "'"))
+def descriptor(v):
+    """(countries, kinds of business) when the victim given is a description with no name in it, else None"""
+    geo, kind, size = set(), set(), False
+    for w in _w(v):
+        if w in GEO: geo.add(GEO[w])
+        elif w in KIND: kind.add(KIND[w])
+        elif w in SIZEW: size = True
+        elif w in LINK or w.isdigit(): continue
+        else: return None                                    # a word that is neither: a name ("Perry Local Schools")
+    if not geo and not kind: return None
+    # "Australia Post", "Indian Bank", "Bank of England" are names: a capitalised business word with no "giant", "largest"…
+    # A description has a lower-case or plural business word ("Australian supermarket", "supermarkets") or a size word.
+    if kind and not size:
+        ws = re.findall(r"[A-Za-z]+", str(v))
+        if all(w[0].isupper() for w in ws if w.lower() in KIND and not w.lower().endswith('s')) and any(not w.lower().endswith('s') for w in ws if w.lower() in KIND):
+            return None
+    if not kind and not size and len(_w(v)) > 1: return None
+    return geo, kind
+def profile(r):
+    out = set()
+    for w in _w(ttl(r)):
+        if w in GEO: out.add('g:' + GEO[w])
+        elif w in KIND: out.add('k:' + KIND[w])
+        elif w not in STOP and w not in SIZEW and len(w) > 2: out.add(stem(w))
+    return out
+FILLER = {'cyberattack', 'cyber', 'attack', 'hack', 'hacker', 'after', 'amid', 'online'}
+
+def resolve(X, S):
+    """{index: organisation name} for reports that describe the victim without naming it"""
+    named, disp, desc = collections.defaultdict(list), {}, {}
+    for i, r in enumerate(X):
+        if r.get('type') == 'news':
+            v = r.get('vic')
+            if not v: continue
+            d = descriptor(v)
+            if d is not None: desc[i] = d; continue
+        else: v = r.get('victim') or r.get('title')
+        k = vnorm(v)
+        if k: named[k].append(i); disp.setdefault(k, collections.Counter())[v] += 1
+    P = {i: profile(X[i]) for l in named.values() if len(l) >= 3 for i in l}
+    out = {}
+    for i, (geo, kind) in desc.items():
+        h = profile(X[i])
+        G = {'g:' + g for g in geo} | {w for w in h if w.startswith('g:')}          # the country may be in the headline only
+        K = {'k:' + k for k in kind} or {w for w in h if w.startswith('k:')}    # from the headline, every business named must fit ("banks and supermarkets" fits none)
+        if not G or not K: continue                                                   # "supermarket" alone is too vague
+        best = []
+        for k, l in named.items():
+            l = [j for j in l if S[i] - 21 * 86400 <= S[j] <= S[i] + 86400]
+            if len(l) < 3: continue
+            f = collections.Counter(w for j in l for w in P.get(j, ()))
+            fr = lambda w: f[w] / len(l)
+            if any(fr(w) < 0.08 for w in G) or any(fr(w) < 0.03 for w in K): continue   # same country, same business
+            if any(w.startswith('g:') and fr(w) < 0.03 for w in h - G): continue        # a headline that also names another country
+            ov = sum(1 for w in h - G - K - FILLER if not w.startswith(('g:', 'k:')) and fr(w) >= 0.05)
+            best.append((len(l), ov, k))
+        if not best: continue
+        best.sort(reverse=True)
+        if len(best) > 1 and best[0][0] < 3 * best[1][0]: continue                    # two plausible organisations: no guess
+        out[i] = disp[best[0][2]].most_common(1)[0][0]
+    return out
 
 GAP = 14 * 86400        # reports of one organisation less than 14 days apart form one story
 
@@ -85,11 +176,17 @@ def assign(records, now, days=45):
     X = [r for r in records if r.get('type') in TYPES and (r.get('seen') or r.get('t') or '') >= lim]
     for r in X: r.pop('cid', None)
     X = [r for r in X if not (r.get('type') == 'news' and r.get('nk') in ('n', 'x'))]
+    S = [ts(r) for r in X]
+    for r in X: r.pop('vo', None)
+    R = resolve(X, S)
+    for i, r in enumerate(X):
+        if i in R: r['vo'] = R[i]
+        elif r.get('type') == 'news' and r.get('vic') and descriptor(r['vic']) is not None: r['vo'] = ''
     par = list(range(len(X)))
     def f(i):
         while par[i] != i: par[i] = par[par[i]]; i = par[i]
         return i
-    S = [ts(r) for r in X]; K = [vkeys(r) for r in X]
+    K = [vkeys(r) for r in X]
     # press items not triaged yet: the best-known affected organisation named in the headline
     known = collections.Counter(k for r, ks in zip(X, K) if r.get('vic') or r.get('type') != 'news' for k in ks if len(k) >= 4)
     for i, r in enumerate(X):
