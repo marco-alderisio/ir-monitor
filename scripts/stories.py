@@ -63,7 +63,25 @@ def vnorm(name):
     n = re.sub(r"'s\b", '', n)
     n = LEGAL.sub(' ', n)
     n = re.sub(r"[^a-z0-9]+", ' ', n).strip()
+    n = trim_org(n)
     return '' if len(n) < 3 or n in VSTOP else n
+
+# "Aldi Australia" = "Aldi", "Ahold Delhaize USA" = "Ahold Delhaize": a country or region after the name is dropped, unless
+# what is left is only common words or a government body ("Bank Australia", "Foreign Affairs Canada" stay as they are)
+ORG_GEO = re.compile(r"\s+(australia|new zealand|nz|uk|united kingdom|great britain|ireland|us|usa|united states|america|north america|canada|"
+                     r"france|germany|deutschland|italy|italia|spain|espana|portugal|belgium|netherlands|nederland|switzerland|austria|poland|"
+                     r"india|japan|china|singapore|malaysia|indonesia|philippines|thailand|south africa|brazil|brasil|mexico|argentina|chile|"
+                     r"europe|emea|apac|asia pacific|asia|latam|international|global|worldwide)$")
+ORG_PRE = re.compile(r"^(the)\s+")
+ORG_COMMON = set('bank post university college council hospital airport airline school police government city state museum library insurance '
+                 'telecom energy water health home affairs foreign interior labor labour trade culture defence defense finance justice education '
+                 'department ministry office agency golf'.split())
+def trim_org(n):
+    for rx in (ORG_PRE, ORG_GEO):
+        m = rx.sub('', n).strip()
+        if m != n and len(m) >= 3 and m not in VSTOP and m.split()[-1] not in ('of', 'and', 'the', 'de', 'du', 'des', 'for') and not set(m.split()) & {'department', 'ministry', 'office', 'agency', 'affairs'} and not set(m.split()) <= ORG_COMMON:
+            n = m
+    return n
 
 def vkeys(r):
     """keys of the affected organisation: AI triage ("vic"), victim of a claim/notice, its web domain, else the headline subject"""
