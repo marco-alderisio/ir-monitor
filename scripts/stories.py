@@ -252,7 +252,7 @@ def story_country(m):
     return c1, why[c1]
 
 DATE_PATS = [(re.compile(r"Breach date\(s\):\s*(\d{1,2})/(\d{1,2})/(\d{4})"), lambda g: (int(g[2]), int(g[0]), int(g[1])), 'notice'),
-             (re.compile(r"Breach date\s+(\d{4})-(\d{2})-(\d{2})"), lambda g: (int(g[0]), int(g[1]), int(g[2])), 'notice'),
+             (re.compile(r"Breach date\s+(\d{4})-(\d{2})-(\d{2})"), lambda g: (int(g[0]), int(g[1]), int(g[2])), 'hibp'),     # Have I Been Pwned
              (re.compile(r"Breach known since\s+(\d{4})-(\d{2})-(\d{2})"), lambda g: (int(g[0]), int(g[1]), int(g[2])), 'discovered')]
 def story_date(m):
     """(YYYY-MM-DD, why): the breach date given in a regulator notice, else the earliest dated report of the incident"""

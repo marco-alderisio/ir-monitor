@@ -72,7 +72,7 @@ def prompt(members, srcname):
     body = '\n\n'.join(f'[{i}] ' + src_line(r, srcname) for i, r in enumerate(m, 1))
     head = []
     if m and m[0].get('sc'): head.append(f"Country of the affected organisation: {COUNTRY.get(m[0]['sc'], m[0]['sc'])}")
-    if m and m[0].get('sob') in ('notice', 'discovered'): head.append(("Breach date in the official notice: " if m[0]['sob'] == 'notice' else "Breach known since (official notice): ") + plain_dates(m[0]['so']))
+    if m and m[0].get('sob') in ('notice', 'discovered', 'hibp'): head.append({'notice': 'Breach date in the official notice: ', 'hibp': 'Breach date in Have I Been Pwned: ', 'discovered': 'Breach known since (official notice): '}[m[0]['sob']] + plain_dates(m[0]['so']))
     head = ('\n'.join(head) + '\n\n') if head else ''
     return f"{head}{len(m)} reports about one incident:\n\n{body}\n\nWrite the abstract."
 
@@ -143,7 +143,7 @@ def fact_check(text, members):
         rup = r['type'] == 'news' and bool(ROUNDUP.search(r.get('title_en') or r.get('title') or ''))
         rows.append((rup, t.lower()))
     stated = set().union(*(dates_in(r.get('summary') or '') | dates_in(r.get('title_en') or r.get('title') or '') for r in members)) if members else set()
-    official = members[0].get('so') if members and members[0].get('sob') in ('notice', 'discovered') else None
+    official = members[0].get('so') if members and members[0].get('sob') in ('notice', 'discovered', 'hibp') else None
     if official: stated.add((int(official[5:7]), int(official[8:10])))
     own = {(int(r['t'][5:7]), int(r['t'][8:10])) for r in members if (r.get('t') or '')[:10].count('-') == 2}
     first = min((r['t'][:10] for r in members if r.get('t')), default='')
