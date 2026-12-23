@@ -9,7 +9,7 @@ An abstract is (re)written when a story first has 2+ reports, and again when it 
 (at most every 3 hours). Time budget per collection cycle: IR_ABS_BUDGET seconds (default 300).
 Abstracts are kept in $IR_PREV's folder (abstracts.json) and published in the manifest ("stories").
 """
-import datetime as dt, json, os, re, sys, time
+import collections, datetime as dt, json, os, re, sys, time
 
 MODEL_DIR = os.environ.get('IR_LLM', 'llm')
 MODEL_NAME = 'Phi-4-mini-instruct'
@@ -152,6 +152,10 @@ def fact_check(text, members):
     out, dropped = [], []
     for sen in SENT.split(text.strip()):
         bad = []
+        w = re.findall(r"[\w'’-]+", sen.lower())
+        pairs = collections.Counter(zip(w, w[1:]))
+        if len(w) > 50 or (pairs and pairs.most_common(1)[0][1] >= 3) or not re.search(r"[.!?]['\")”]?$", sen.strip()):
+            dropped.append((sen, ['repetitive, overlong or unfinished'])); continue      # the model looped or was cut off
         for m, d in dates_in(sen):
             if (m, d) in stated: continue
             # a report's own date is accepted only where the sentence says that something was reported, confirmed, claimed… on that day
