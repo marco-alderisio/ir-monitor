@@ -184,12 +184,107 @@ def resolve(X, S):
         out[i] = disp[best[0][2]].most_common(1)[0][0]
     return out
 
-GAP = 14 * 86400        # reports of one organisation less than 14 days apart form one story
+# ---------- what the whole story says about the incident: country of the organisation, date it happened ----------
+NAT = {}
+for cc, words in {
+    'DE': 'germany german deutschland', 'FR': 'france french', 'IT': 'italy italian', 'ES': 'spain spanish', 'PT': 'portugal portuguese',
+    'GB': 'uk britain british england english scotland scottish wales welsh', 'IE': 'ireland irish', 'NL': 'netherlands dutch', 'BE': 'belgium belgian',
+    'LU': 'luxembourg', 'CH': 'switzerland swiss', 'AT': 'austria austrian', 'PL': 'poland polish', 'CZ': 'czech czechia', 'SK': 'slovakia slovak',
+    'HU': 'hungary hungarian', 'RO': 'romania romanian', 'BG': 'bulgaria bulgarian', 'GR': 'greece greek', 'HR': 'croatia croatian', 'SI': 'slovenia slovenian',
+    'RS': 'serbia serbian', 'UA': 'ukraine ukrainian', 'RU': 'russia russian', 'TR': 'turkey turkish türkiye', 'SE': 'sweden swedish', 'NO': 'norway norwegian',
+    'DK': 'denmark danish', 'FI': 'finland finnish', 'EE': 'estonia estonian', 'LV': 'latvia latvian', 'LT': 'lithuania lithuanian', 'IS': 'iceland icelandic',
+    'US': 'u.s. us usa american', 'CA': 'canada canadian', 'MX': 'mexico mexican', 'BR': 'brazil brazilian', 'AR': 'argentina argentine argentinian',
+    'CL': 'chile chilean', 'CO': 'colombia colombian', 'PE': 'peru peruvian', 'EC': 'ecuador ecuadorian', 'VE': 'venezuela venezuelan',
+    'AU': 'australia australian', 'NZ': 'zealand kiwi', 'JP': 'japan japanese', 'KR': 'korea korean', 'CN': 'china chinese', 'TW': 'taiwan taiwanese',
+    'HK': 'hong kong', 'IN': 'india indian', 'PK': 'pakistan pakistani', 'BD': 'bangladesh', 'ID': 'indonesia indonesian', 'MY': 'malaysia malaysian',
+    'SG': 'singapore singaporean', 'TH': 'thailand thai', 'VN': 'vietnam vietnamese', 'PH': 'philippines filipino philippine', 'IL': 'israel israeli',
+    'AE': 'uae emirati', 'SA': 'saudi', 'EG': 'egypt egyptian', 'MA': 'morocco moroccan', 'DZ': 'algeria algerian', 'TN': 'tunisia tunisian',
+    'ZA': 'africa', 'NG': 'nigeria nigerian', 'KE': 'kenya kenyan'}.items():
+    for w in words.split(): NAT[w] = cc
+NAT_RX = re.compile(r"\b(" + '|'.join(sorted((re.escape(w) for w in NAT if ' ' not in w), key=len, reverse=True)) + r"|hong kong|new zealand|south africa|south korea|saudi arabia)\b", re.I)
+NAT2 = {'hong kong': 'HK', 'new zealand': 'NZ', 'south africa': 'ZA', 'south korea': 'KR', 'saudi arabia': 'SA'}
+TLD = {'de': 'DE', 'fr': 'FR', 'it': 'IT', 'es': 'ES', 'pt': 'PT', 'uk': 'GB', 'ie': 'IE', 'nl': 'NL', 'be': 'BE', 'lu': 'LU', 'ch': 'CH', 'at': 'AT',
+       'pl': 'PL', 'cz': 'CZ', 'se': 'SE', 'no': 'NO', 'dk': 'DK', 'fi': 'FI', 'au': 'AU', 'nz': 'NZ', 'jp': 'JP', 'kr': 'KR', 'in': 'IN', 'br': 'BR',
+       'mx': 'MX', 'ar': 'AR', 'cl': 'CL', 'co': 'CO', 'ca': 'CA', 'za': 'ZA', 'sg': 'SG', 'my': 'MY', 'id': 'ID', 'th': 'TH', 'tr': 'TR', 'gr': 'GR',
+       'ro': 'RO', 'hu': 'HU', 'ru': 'RU', 'ua': 'UA', 'il': 'IL', 'ae': 'AE', 'tw': 'TW', 'hk': 'HK', 'vn': 'VN', 'ph': 'PH'}
+REGULATOR = {'ca_ag', 'wa_ag', 'hibp', 'me_ag', 'hhs', 'vt_ag', 'nh_ag', 'tx_ag', 'oag'}       # where the notice was filed, not where the company is
+NOUN = r"(?:company|firm|group|giant|app|maker|manufacturer|producer|retailer|supermarket|chain|brand|bank|insurer|provider|operator|startup|start-up|" \
+       r"supplier|distributor|dairy|food|business|corporation|multinational|subsidiary|hospital|university|airline|carrier|platform|service|developer)"
+def _nat(text):
+    """countries the text gives as the organisation's nationality: "German app", "Australian supermarket giant", "based in Germany" """
+    out = collections.Counter()
+    for m in re.finditer(r"\b([A-Za-zü]+(?:\s[A-Z][a-z]+)?)\s+(?:[a-z-]+\s+){0,2}" + NOUN + r"\b", text):
+        w = m.group(1).lower()
+        cc = NAT2.get(w) or NAT.get(w.split()[-1] if ' ' in w else w)
+        if cc and w not in ('us',): out[cc] += 1
+    for m in re.finditer(r"\b(?:based|headquartered|located)\s+in\s+(?:[A-Z][a-z]+,\s+)?([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)", text):
+        w = m.group(1).lower(); cc = NAT2.get(w) or NAT.get(w)
+        if cc: out[cc] += 2
+    return out
+def story_country(m):
+    """(ISO country, why) of the organisation, from all the reports of its story; None when the signals disagree or are too weak"""
+    v = collections.Counter(); why = {}
+    for r in m:
+        src = r.get('src') or ''
+        if r.get('country') and r['type'] in ('claim', 'attack'):
+            v[r['country']] += 3; why.setdefault(r['country'], 'record')
+        elif r.get('country') and r['type'] == 'disclosure':
+            w = 0.5 if src in REGULATOR else 2                          # an SEC filing gives the business location
+            v[r['country']] += w; why.setdefault(r['country'], 'notice')
+        dom = (r.get('domain') or '').lower()
+        if dom and dom.rsplit('.', 1)[-1] in TLD:
+            cc = TLD[dom.rsplit('.', 1)[-1]]; v[cc] += 2; why.setdefault(cc, 'domain')
+        vg = re.search(r"\s(" + '|'.join(sorted(NAT, key=len, reverse=True)) + r"|new zealand|south africa)$", (r.get('vic') or '').lower())
+        if vg:                                                           # "Aldi Australia": the triage named the national company
+            cc = NAT2.get(vg.group(1)) or NAT[vg.group(1)]; v[cc] += 2; why.setdefault(cc, 'name')
+        if r['type'] == 'news':
+            g = re.search(r"\b(?:on|at|hits?|targets?)\s+[A-Z][\w&'.-]+(?:\s[A-Z][\w&'.-]+){0,2}\s+in\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\b", r.get('title_en') or r.get('title') or '')
+            if g:                                                        # "Cyberattack on Aldi in Australia"
+                w = g.group(1).lower(); cc = NAT2.get(w) or NAT.get(w)
+                if cc: v[cc] += 1; why.setdefault(cc, 'text')
+        if r['type'] == 'news' or r['type'] == 'attack':
+            for cc, n in _nat(' '.join(x for x in (r.get('title_en') or r.get('title'), r.get('summary')) if x)).items():
+                v[cc] += min(n, 2); why.setdefault(cc, 'text')
+    if not v: return None
+    (c1, s1), *rest = v.most_common(2) + [(None, 0)]
+    s2 = rest[0][1]
+    if s1 < 2 or s1 < 1.5 * s2: return None
+    return c1, why[c1]
+
+DATE_PATS = [(re.compile(r"Breach date\(s\):\s*(\d{1,2})/(\d{1,2})/(\d{4})"), lambda g: (int(g[2]), int(g[0]), int(g[1])), 'notice'),
+             (re.compile(r"Breach date\s+(\d{4})-(\d{2})-(\d{2})"), lambda g: (int(g[0]), int(g[1]), int(g[2])), 'notice'),
+             (re.compile(r"Breach known since\s+(\d{4})-(\d{2})-(\d{2})"), lambda g: (int(g[0]), int(g[1]), int(g[2])), 'discovered')]
+def story_date(m):
+    """(YYYY-MM-DD, why): the breach date given in a regulator notice, else the earliest dated report of the incident"""
+    best = None
+    for r in m:
+        if r['type'] != 'disclosure': continue
+        for rx, conv, why in DATE_PATS:
+            g = rx.search(r.get('summary') or '')
+            if g:
+                try: d = dt.date(*conv(g.groups())).isoformat()
+                except ValueError: continue
+                if not best or d < best[0]: best = (d, why)
+    if best: return best
+    t = min((r.get('t') or '')[:10] for r in m if r.get('t'))
+    typ = min((r for r in m if (r.get('t') or '')[:10] == t), key=lambda r: ('attack', 'claim', 'disclosure', 'news').index(r['type']) if r['type'] in ('attack', 'claim', 'disclosure', 'news') else 9)['type']
+    return t, {'attack': 'attack', 'claim': 'claim'}.get(typ, 'reported')
+def story_meta(m):
+    for r in m:
+        for k in ('sc', 'scb', 'so', 'sob'): r.pop(k, None)
+    c = story_country(m)
+    d = story_date(m) if len(m) > 1 or m[0]['type'] == 'disclosure' else None
+    for r in m:
+        if c: r['sc'], r['scb'] = c
+        if d: r['so'], r['sob'] = d
+
+GAP = 14 * 86400        # press reports naming the same organisation less than 14 days apart form one story
+GAP_REC = 30 * 86400    # 30 days when one of the two is an attack record, a leak-site claim or a regulator notice (press often follows weeks later)
 
 def assign(records, now, days=45):
     """set "cid" on recent records that share a story; returns {cid: [records]} for stories of 2+ reports.
     Reports are grouped by the affected organisation (AI triage or victim field), chaining reports less than 14 days
-    apart; items the triage classed as cyber news are never grouped."""
+    apart (30 days when an attack record, claim or notice is involved); items the triage classed as cyber news are never grouped."""
     lim = (now - dt.timedelta(days=days)).strftime('%Y-%m-%d')
     X = [r for r in records if r.get('type') in TYPES and (r.get('seen') or r.get('t') or '') >= lim]
     for r in X: r.pop('cid', None)
@@ -218,7 +313,7 @@ def assign(records, now, days=45):
     for k, l in idx.items():
         l.sort(key=lambda i: S[i])
         for a, b in zip(l, l[1:]):
-            if S[b] - S[a] <= GAP: par[f(a)] = f(b)
+            if S[b] - S[a] <= (GAP_REC if 'news' not in (X[a]['type'], X[b]['type']) or X[a]['type'] != X[b]['type'] else GAP): par[f(a)] = f(b)
     # items with no organisation at all: close English headlines
     T = [toks(ttl(r)) if not K[i] else set() for i, r in enumerate(X)]
     press = [i for i in range(len(X)) if not K[i] and X[i]['type'] == 'news' and len(T[i]) >= 3]
@@ -232,6 +327,7 @@ def assign(records, now, days=45):
     for i in range(len(X)): g[f(i)].append(X[i])
     out = {}
     for m in g.values():
+        story_meta(m)
         if len(m) < 2: continue
         m.sort(key=lambda r: (r.get('t') or '', r['id']))
         cid = m[0]['id']
